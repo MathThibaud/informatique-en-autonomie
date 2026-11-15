@@ -41,7 +41,7 @@ def __executer(src):
         exec(compile(src, "<programme>", "exec"), espace)
     except TempsDepasse:
         sys.settrace(None)
-        print("\\n⏱ Programme arrêté au bout de ${DUREE_MAX} s : boucle infinie ?")
+        print("\\nProgramme arrêté au bout de ${DUREE_MAX} s : boucle infinie ?")
     except BaseException:
         sys.settrace(None)
         t, e, tb = sys.exc_info()
@@ -79,7 +79,7 @@ def __executer(src):
       const res = py.globals.get("__executer")(code);
       zone.textContent = res.trim() ? res.replace(/\s+$/, "")
         : "(aucun affichage : le programme ne fait peut-être que définir des fonctions ; ✎ Modifier pour ajouter un appel)";
-      zone.classList.toggle("erreur", /Traceback|⏱/.test(res));
+      zone.classList.toggle("erreur", /Traceback|Programme arrêté au bout/.test(res));
     } catch (e) {
       zone.textContent = "Erreur : " + e.message;
       zone.classList.add("erreur");
@@ -103,8 +103,8 @@ def __executer(src):
       '<span class="ep-info">exécuté dans votre navigateur</span>' +
       '<button type="button" class="ep-fermer" aria-label="Fermer l\'éditeur">✕</button></div>' +
       '<textarea spellcheck="false" autocapitalize="off" aria-label="Code Python"' +
-      ' placeholder="# Écrivez votre programme ici, puis ▶ Exécuter (Ctrl+Entrée)"></textarea>' +
-      '<div class="ep-actions"><button type="button" class="ep-run">▶ Exécuter</button>' +
+      ' placeholder="# Écrivez votre programme ici, puis ▶\uFE0E Exécuter (Ctrl+Entrée)"></textarea>' +
+      '<div class="ep-actions"><button type="button" class="ep-run">▶\uFE0E Exécuter</button>' +
       '<button type="button" class="ep-vider">Effacer</button></div>' +
       '<pre class="sortie-python" hidden></pre>';
     const ta = p.querySelector("textarea"), zone = p.querySelector("pre");
@@ -128,7 +128,7 @@ def __executer(src):
     const b = document.createElement("button");
     b.id = "ouvrir-editeur";
     b.type = "button";
-    b.textContent = "▶ Python";
+    b.textContent = "▶\uFE0E Python";
     b.title = "Ouvrir l'éditeur Python";
     b.onclick = () => { p.hidden = !p.hidden; if (!p.hidden) ta.focus(); };
     document.body.appendChild(b);
@@ -158,7 +158,7 @@ def __executer(src):
       barre.className = "barre-python";
       const run = document.createElement("button");
       run.type = "button";
-      run.textContent = "▶ Exécuter";
+      run.textContent = "▶\uFE0E Exécuter";
       const mod = document.createElement("button");
       mod.type = "button";
       mod.textContent = "✎ Modifier";

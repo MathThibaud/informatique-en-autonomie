@@ -20,21 +20,21 @@ hide:
   <span class="carte-titre">Seconde</span>
   <span class="carte-long">Sciences numériques et technologie</span>
   <span class="carte-desc">Python, Web, Internet, réseaux sociaux, photo numérique, données, localisation, objets connectés.</span>
-  <span class="carte-nb">9 chapitres →</span>
+  <span class="carte-nb">9 chapitres</span>
 </a>
 <a class="carte-niveau niveau-premiere" href="premiere/">
   <span class="carte-mat">NSI</span>
   <span class="carte-titre">Première</span>
   <span class="carte-long">Numérique et sciences informatiques — spécialité</span>
   <span class="carte-desc">Python, types construits, données en tables, tris, algorithmes, Web, architecture et OS.</span>
-  <span class="carte-nb">14 chapitres →</span>
+  <span class="carte-nb">14 chapitres</span>
 </a>
 <a class="carte-niveau niveau-terminale" href="terminale/">
   <span class="carte-mat">NSI</span>
   <span class="carte-titre">Terminale</span>
   <span class="carte-long">Numérique et sciences informatiques — spécialité</span>
   <span class="carte-desc">Récursivité, POO, structures de données, arbres, graphes, SQL, réseaux, cryptographie.</span>
-  <span class="carte-nb">18 chapitres →</span>
+  <span class="carte-nb">18 chapitres</span>
 </a>
 </div>
 

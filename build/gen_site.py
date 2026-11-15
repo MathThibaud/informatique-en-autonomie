@@ -83,7 +83,7 @@ def home():
   <span class="carte-titre">%s</span>
   <span class="carte-long">%s</span>
   <span class="carte-desc">%s</span>
-  <span class="carte-nb">%d chapitres →</span>
+  <span class="carte-nb">%d chapitres</span>
 </a>''' % (key, key, mat, titre, long_, desc, nb))
     md = '''---
 hide:

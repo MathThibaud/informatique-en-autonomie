@@ -20,7 +20,7 @@ ADM = {
     'etudedoc': ('--c-blue', 'file-document-outline'),
     'passerelle': ('--c-orange', 'puzzle-outline'),
     'navigateur': ('--c-dim', 'monitor'),
-    'projet': ('--c-orange', 'rocket-launch-outline'),
+    'projet': ('--c-orange', 'hammer-wrench'),
     'monaco': ('--c-red', 'flag-variant'),
     'flash': ('--c-yellow', 'lightning-bolt'),
     'testetoi': ('--c-purple', 'help-circle-outline'),
@@ -170,7 +170,7 @@ body { background: var(--fond-image) center / cover fixed, var(--md-default-bg-c
 
 /* Feu tricolore « usage de l'IA » */
 .md-typeset .ia { display: inline-block; vertical-align: middle; font-family: var(--font-mono);
-  font-size: .6rem; font-weight: 700; line-height: 1; border-radius: 99px; padding: .25em .6em;
+  font-size: .6rem; font-weight: 700; line-height: 1; border-radius: 4px; padding: .25em .6em;
   border: 1px solid currentColor; cursor: help; }
 .md-typeset .ia::before { content: "IA"; }
 .md-typeset .ia-rouge { color: var(--c-red); }
@@ -195,8 +195,7 @@ body { background: var(--fond-image) center / cover fixed, var(--md-default-bg-c
 /* --- Cartes --- */
 .md-typeset .grid.cards > ul > li, .md-typeset .grid > .card { background: var(--bg-card);
   border: 1px solid var(--border); border-radius: 6px; }
-.md-typeset .grid.cards > ul > li:hover { border-color: var(--c-blue);
-  box-shadow: none; transform: translateY(-2px); transition: all .15s; }
+.md-typeset .grid.cards > ul > li:hover { border-color: var(--c-blue); box-shadow: none; transition: border-color .15s; }
 .md-typeset .rubriques a { font-weight: 600; }
 .liens-annee { margin: 1em 0; }
 
@@ -209,9 +208,8 @@ body { background: var(--fond-image) center / cover fixed, var(--md-default-bg-c
 .niveaux { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
 .md-typeset a.carte-niveau { display: flex; flex-direction: column; gap: .35rem; padding: 1.3rem;
   border: 1px solid var(--border); border-radius: 8px; background: var(--bg-card); color: var(--text);
-  transition: all .15s; }
-.md-typeset a.carte-niveau:hover { border-color: var(--c-green); transform: translateY(-3px);
-  background: color-mix(in srgb, var(--c-green) 6%, var(--bg-card)); }
+  transition: border-color .15s; }
+.md-typeset a.carte-niveau:hover { border-color: var(--c-green); }
 .carte-mat { font-family: var(--font-mono); color: var(--c-yellow); font-size: .8rem; font-weight: 700; }
 .carte-titre { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--c-green); }
 .carte-long { font-size: .8rem; color: var(--text); font-weight: 600; }
@@ -243,11 +241,11 @@ body { background: var(--fond-image) center / cover fixed, var(--md-default-bg-c
 .sortie-python.erreur { border-color: var(--c-red); }
 #ouvrir-editeur { position: fixed; right: 1rem; bottom: 1rem; z-index: 4; font-family: var(--font-mono);
   font-weight: 700; font-size: .75rem; color: var(--bg); background: var(--c-green); border: 0;
-  border-radius: 99px; padding: .55em 1.1em; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+  border-radius: 6px; padding: .55em 1.1em; cursor: pointer; }
 #editeur-python { position: fixed; right: 1rem; bottom: 3.6rem; z-index: 4; width: min(36rem, calc(100vw - 2rem));
   max-height: calc(100vh - 6rem); display: flex; flex-direction: column; gap: .4rem; padding: .7rem;
   background: var(--bg-card); color: var(--text); border: 1px solid var(--c-green); border-radius: 8px;
-  box-shadow: 0 6px 24px rgba(0,0,0,.4); font-size: .75rem; }
+  font-size: .75rem; }
 #editeur-python[hidden] { display: none; }
 #editeur-python .ep-tete { display: flex; align-items: baseline; gap: .6em; }
 #editeur-python .ep-info { color: var(--text-dim); font-size: .9em; flex: 1; }
