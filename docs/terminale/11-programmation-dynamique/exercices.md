@@ -1070,8 +1070,8 @@ L’algorithme glouton ne renvoie pas toujours une solution optimale. On écrit 
     **3.**
 
     ```python
-    def ratio(self) -> float:
-        return self.prix / self.volume
+        def ratio(self) -> float:
+            return self.prix / self.volume
     ```
 
     **4.** **Démarche :** un accumulateur initialisé à $0$, auquel on ajoute l’attribut `prix` de chaque marchandise.

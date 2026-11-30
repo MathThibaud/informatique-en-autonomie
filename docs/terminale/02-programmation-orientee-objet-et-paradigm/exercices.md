@@ -693,7 +693,10 @@ Exemple :
 ```text
 >>> a, b = Personne("Ada"), Personne("Bob")
 >>> c, d = Personne("Chloé"), Personne("Dan")
->>> a.ajouter_ami(b); a.ajouter_ami(c); b.ajouter_ami(c); c.ajouter_ami(d)
+>>> a.ajouter_ami(b)
+>>> a.ajouter_ami(c)
+>>> b.ajouter_ami(c)
+>>> c.ajouter_ami(d)
 >>> a.ajouter_ami(b)            # deja amis : rien ne change
 >>> a.noms_amis(), c.noms_amis()
 (['Bob', 'Chloé'], ['Ada', 'Bob', 'Dan'])
@@ -862,15 +865,15 @@ for piste in lievre_blanc.get_pistes():
         **Démarche :** une cascade `if` / `elif` / `else`, en partant du seuil le plus élevé : le premier test vrai l’emporte.
 
         ```python
-        def set_couleur(self):
-            if self.denivele >= 100:
-                self.couleur = 'noire'
-            elif self.denivele >= 70:
-                self.couleur = 'rouge'
-            elif self.denivele >= 40:
-                self.couleur = 'bleue'
-            else:
-                self.couleur = 'verte'
+            def set_couleur(self):
+                if self.denivele >= 100:
+                    self.couleur = 'noire'
+                elif self.denivele >= 70:
+                    self.couleur = 'rouge'
+                elif self.denivele >= 40:
+                    self.couleur = 'bleue'
+                else:
+                    self.couleur = 'verte'
         ```
 
         <span class="erreurfreq">▷ Erreur fréquente.</span> Tester les seuils dans l’ordre croissant (`if self.denivele >= 40` en premier) : une piste noire de $120$ m serait classée bleue, car le premier test vrai l’emporte.
@@ -960,8 +963,8 @@ class Aliment:
     4.
 
         ```python
-        def energie_reelle(self, masse):
-            return self.energie * masse / 100
+            def energie_reelle(self, masse):
+                return self.energie * masse / 100
         ```
 
         *(`lait.energie_reelle(245)` renvoie `159.49499999999998`, soit $159{,}495$ à l’erreur d’arrondi des flottants près.)*
@@ -1041,9 +1044,9 @@ class Date:
     4.  **Démarche :** on traduit la règle de l’énoncé avec `and` et `or`, en testant la divisibilité par le reste `%`.
 
         ```python
-        def est_bissextile(self):
-            a = self.annee
-            return (a % 4 == 0 and a % 100 != 0) or (a % 400 == 0)
+            def est_bissextile(self):
+                a = self.annee
+                return (a % 4 == 0 and a % 100 != 0) or (a % 400 == 0)
         ```
 
         *Ainsi 2024 et 2000 sont bissextiles, mais 1900 ne l’est pas.*
@@ -1059,22 +1062,22 @@ class Date:
         **Démarche :** un accumulateur initialisé au jour de la date, auquel on ajoute les jours des mois **précédents** (indices `0` à `self.mois - 2`), puis $1$ si l’année est bissextile et que la date est après février.
 
         ```python
-        def nb_jours_passes(self):
-            total = self.jour                               # INITIALISER
-            for m in range(self.mois - 1):                  # PARCOURIR : mois precedents
-                total = total + self.nb_jours_par_mois[m]   # METTRE A JOUR
-            if self.mois > 2 and self.est_bissextile():     # TESTER
-                total = total + 1                           # METTRE A JOUR : 29 fevrier
-            return total                                    # RENVOYER
+            def nb_jours_passes(self):
+                total = self.jour                              # INITIALISER
+                for m in range(self.mois - 1):                 # PARCOURIR : mois precedents
+                    total = total + self.nb_jours_par_mois[m]  # METTRE A JOUR
+                if self.mois > 2 and self.est_bissextile():    # TESTER
+                    total = total + 1                          # METTRE A JOUR : 29 fevrier
+                return total                                   # RENVOYER
         ```
 
     6.  **Démarche :** on réutilise `est_bissextile` pour connaître le nombre de jours de l’année, puis on retranche `nb_jours_passes()`.
 
         ```python
-        def nb_jours_restants(self):
-            if self.est_bissextile():
-                return 366 - self.nb_jours_passes()
-            return 365 - self.nb_jours_passes()
+            def nb_jours_restants(self):
+                if self.est_bissextile():
+                    return 366 - self.nb_jours_passes()
+                return 365 - self.nb_jours_passes()
         ```
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 19</span> — Colorier une carte (d’après Métropole 2023, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-02-19 }
@@ -1131,14 +1134,14 @@ class Region:
         **Démarche :** chaque méthode lit un attribut de `self` : le premier élément de la liste, sa longueur, ou le test « une couleur a-t-elle été attribuée ? ».
 
         ```python
-        def renvoie_premiere_couleur_disponible(self):
-            return self.tab_couleurs_disponibles[0]
+            def renvoie_premiere_couleur_disponible(self):
+                return self.tab_couleurs_disponibles[0]
 
-        def renvoie_nb_voisines(self):
-            return len(self.tab_voisines)
+            def renvoie_nb_voisines(self):
+                return len(self.tab_voisines)
 
-        def est_coloriee(self):
-            return self.couleur_attribuee is not None
+            def est_coloriee(self):
+                return self.couleur_attribuee is not None
         ```
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 20</span> — Des colis à expédier (d’après Amérique du Nord 2025, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-02-20 }
@@ -1355,15 +1358,15 @@ Dans la suite, les deux joueurs sont notés 1 et 2 (la couleur des pions ne sert
 2.  La méthode `joue(self, colonne, joueur)` tente de placer un pion du joueur `joueur` dans la colonne `colonne`. Si la colonne ne contient pas déjà six pions, le pion est placé au bon endroit et la méthode renvoie `True` ; sinon, elle renvoie simplement `False`. La recherche d’une case libre se fait **de bas en haut**. Recopier et compléter les lignes 4, 6, 7 et 9.
 
     ```python
-    def joue(self, colonne, joueur):
-        ligne = 5    # on part de la rangee la plus basse
-        while ligne != -1 and self.grille[ligne][colonne] != 0:
-            ligne = ...
-        if ligne != -1:
-            self.grille[ligne][colonne] = ...
-            return ...
-        else:
-            return ...
+        def joue(self, colonne, joueur):
+            ligne = 5    # on part de la rangee la plus basse
+            while ligne != -1 and self.grille[ligne][colonne] != 0:
+                ligne = ...
+            if ligne != -1:
+                self.grille[ligne][colonne] = ...
+                return ...
+            else:
+                return ...
     ```
 
 Voici le tableau représentant la grille de jeu à la fin du troisième coup d’une partie :
@@ -1404,8 +1407,8 @@ Le **score** d’une grille s’obtient en **additionnant** les valeurs de toute
     1.
 
         ```python
-        def __init__(self):
-            self.grille = [[0 for j in range(7)] for i in range(6)]
+            def __init__(self):
+                self.grille = [[0 for j in range(7)] for i in range(6)]
         ```
 
         <span class="erreurfreq">▷ Erreur fréquente.</span> Écrire `[[0] * 7] * 6` : on crée six références vers la **même** ligne, et un pion posé dans une ligne apparaîtrait dans les six.
@@ -1436,15 +1439,15 @@ Le **score** d’une grille s’obtient en **additionnant** les valeurs de toute
         **Démarche :** deux boucles imbriquées parcourent les cases ; on ajoute la valeur des cases du joueur 2 et l’on retranche celle des cases du joueur 1.
 
         ```python
-        def score(self):
-            s = 0                                            # INITIALISER
-            for ligne in range(6):                           # PARCOURIR
-                for colonne in range(7):                     # PARCOURIR
-                    if self.grille[ligne][colonne] == 2:     # TESTER
-                        s = s + valeur_case(ligne, colonne)  # METTRE A JOUR
-                    elif self.grille[ligne][colonne] == 1:   # TESTER
-                        s = s - valeur_case(ligne, colonne)  # METTRE A JOUR
-            return s                                         # RENVOYER
+            def score(self):
+                s = 0                                            # INITIALISER
+                for ligne in range(6):                           # PARCOURIR
+                    for colonne in range(7):                     # PARCOURIR
+                        if self.grille[ligne][colonne] == 2:     # TESTER
+                            s = s + valeur_case(ligne, colonne)  # METTRE A JOUR
+                        elif self.grille[ligne][colonne] == 1:   # TESTER
+                            s = s - valeur_case(ligne, colonne)  # METTRE A JOUR
+                return s                                         # RENVOYER
         ```
 
 ### Critiquer une réponse d’IA

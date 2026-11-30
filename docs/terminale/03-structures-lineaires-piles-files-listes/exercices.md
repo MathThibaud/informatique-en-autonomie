@@ -587,28 +587,28 @@ class Processus:
     **2.** Quand la file est vide, `self.contenu` vaut `[]` et `pop(0)` sur une liste vide lève une `IndexError`. On protège la méthode :
 
     ```python
-    def defile(self):
-        if self.contenu == []:
-            return None
-        return self.contenu.pop(0)
+        def defile(self):
+            if self.contenu == []:
+                return None
+            return self.contenu.pop(0)
     ```
 
     **3.** **Démarche :** chaque ligne appelle une méthode de l’interface : on défile le processus élu, on l’exécute un cycle, puis on le réenfile (en fin de file) s’il n’est pas fini.
 
     ```python
-    def ajoute_nouveau_processus(self, proc):
-        self.file.enfile(proc)
+        def ajoute_nouveau_processus(self, proc):
+            self.file.enfile(proc)
 
-    def tourniquet(self):
-        self.temps = self.temps + 1
-        if not self.file.est_vide():
-            proc = self.file.defile()      # (a) le processus elu
-            proc.execute()                 # (b) un cycle consomme
-            if not proc.est_fini():
-                self.file.enfile(proc)     # (c) remis en fin de file
-            return proc.nom
-        else:
-            return None
+        def tourniquet(self):
+            self.temps = self.temps + 1
+            if not self.file.est_vide():
+                proc = self.file.defile()   # (a) le processus elu
+                proc.execute()              # (b) un cycle consomme
+                if not proc.est_fini():
+                    self.file.enfile(proc)  # (c) remis en fin de file
+                return proc.nom
+            else:
+                return None
     ```
 
     **4.** On donne ici le contenu de l’attribut `contenu` (liste Python : la tête est l’indice `0`, donc **à gauche**, à l’inverse de la convention de dessin « tête à droite » de la feuille). File de départ : `[p1(2), p2(1)]`.

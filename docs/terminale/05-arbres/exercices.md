@@ -604,15 +604,15 @@ On considère l’arbre binaire de recherche suivant.
         Ligne 7 : si la racine est plus petite que `x`, dans quel sous-arbre `x` peut-il encore se trouver ? On y relance la même méthode. Ligne 9 : même raisonnement de l’autre côté.
 
     ```python
-    def present(self, x):
-        if self.est_vide():
-            return False
-        elif self.racine() == x:
-            return ...              # ligne 5
-        elif self.racine() < x:
-            return self.sd(). ...   # ligne 7
-        else:
-            return ...              # ligne 9
+        def present(self, x):
+            if self.est_vide():
+                return False
+            elif self.racine() == x:
+                return ...              # ligne 5
+            elif self.racine() < x:
+                return self.sd(). ...   # ligne 7
+            else:
+                return ...              # ligne 9
     ```
 
 ??? corrige "Corrigé"
@@ -785,8 +785,9 @@ class Feuille:
     Dans `Feuille` : `def nb_resultats(self): return 1` (le cas de base). Dans `Noeud` :
 
     ```python
-    def nb_resultats(self):
-        return self.sioui.nb_resultats() + self.sinon.nb_resultats()   # APPEL RECURSIF x 2, COMBINER
+        def nb_resultats(self):
+            # APPEL RECURSIF x 2, COMBINER
+            return self.sioui.nb_resultats() + self.sinon.nb_resultats()
     ```
 
     *Remarque : chaque classe a sa propre version de la méthode ; à l’appel `self.sioui.nb_resultats()`, Python exécute celle de la classe de l’objet (`Feuille` ou `Noeud`). C’est le **polymorphisme**, au-delà du programme.*
@@ -998,25 +999,25 @@ On suppose écrite de même une méthode `colonne_score_max` (fils de score le p
         (`3 - joueur` vaut `2` si `joueur` vaut `1`, et inversement).
 
     ```python
-    def calcule_score(self, niveau, joueur, grille):
-        g = grille.gagnant()
-        if g == 1:
-            self.score = ...
-        elif g == 2:
-            self.score = ...
-        elif niveau == niveau_max:
-            self.score = ...
-        else:
-            for colonne in range(7):
-                grille2 = grille.copie_grille()
-                if grille2.joue(colonne, joueur):
-                    nouveau_noeud = ...
-                    self.suivants.append(...)
-                    nouveau_noeud.calcule_score(...)
-            if joueur == 1:
+        def calcule_score(self, niveau, joueur, grille):
+            g = grille.gagnant()
+            if g == 1:
+                self.score = ...
+            elif g == 2:
+                self.score = ...
+            elif niveau == niveau_max:
                 self.score = ...
             else:
-                self.score = ...
+                for colonne in range(7):
+                    grille2 = grille.copie_grille()
+                    if grille2.joue(colonne, joueur):
+                        nouveau_noeud = ...
+                        self.suivants.append(...)
+                        nouveau_noeud.calcule_score(...)
+                if joueur == 1:
+                    self.score = ...
+                else:
+                    self.score = ...
     ```
 
 2.  Indiquer pourquoi il n’est pas réaliste d’utiliser cet algorithme pour explorer l’ensemble des parties, ce qui correspond à `niveau_max = 42`.
@@ -1062,36 +1063,37 @@ On suppose écrite de même une méthode `colonne_score_max` (fils de score le p
         On cherche le minimum en parcourant la liste des fils (partir d’un score $0$ ferait échouer le cas piège) :
 
         ```python
-        def colonne_score_min(self):
-            meilleur = self.suivants[0]            # INITIALISER : le premier fils
-            for fils in self.suivants:             # PARCOURIR
-                if fils.score < meilleur.score:    # TESTER
-                    meilleur = fils                # METTRE A JOUR
-            return (meilleur.colonne, meilleur.score)   # RENVOYER
+            def colonne_score_min(self):
+                meilleur = self.suivants[0]                # INITIALISER : le premier fils
+                for fils in self.suivants:                 # PARCOURIR
+                    if fils.score < meilleur.score:        # TESTER
+                        meilleur = fils                    # METTRE A JOUR
+                return (meilleur.colonne, meilleur.score)  # RENVOYER
         ```
 
     3.  La méthode est **récursive** : chaque fils calcule son propre score (au niveau suivant et pour l’autre joueur, `3 - joueur`), puis le nœud prend le minimum ou le maximum des scores de ses fils.
 
         ```python
-        def calcule_score(self, niveau, joueur, grille):
-            g = grille.gagnant()
-            if g == 1:                                     # CAS DE BASE : coup gagnant
-                self.score = -(100 + 10 * (niveau_max - niveau))
-            elif g == 2:                                   # CAS DE BASE : coup gagnant
-                self.score = 100 + 10 * (niveau_max - niveau)
-            elif niveau == niveau_max:                     # CAS DE BASE : profondeur maximale
-                self.score = grille.score()
-            else:
-                for colonne in range(7):                   # PARCOURIR : chaque coup possible
-                    grille2 = grille.copie_grille()
-                    if grille2.joue(colonne, joueur):      # TESTER : colonne non pleine
-                        nouveau_noeud = Noeud(colonne)
-                        self.suivants.append(nouveau_noeud)
-                        nouveau_noeud.calcule_score(niveau + 1, 3 - joueur, grille2)   # APPEL RECURSIF
-                if joueur == 1:                            # COMBINER : min ou max des fils
-                    self.score = self.colonne_score_min()[1]
+            def calcule_score(self, niveau, joueur, grille):
+                g = grille.gagnant()
+                if g == 1:                                 # CAS DE BASE : coup gagnant
+                    self.score = -(100 + 10 * (niveau_max - niveau))
+                elif g == 2:                               # CAS DE BASE : coup gagnant
+                    self.score = 100 + 10 * (niveau_max - niveau)
+                elif niveau == niveau_max:                 # CAS DE BASE : profondeur maximale
+                    self.score = grille.score()
                 else:
-                    self.score = self.colonne_score_max()[1]
+                    for colonne in range(7):               # PARCOURIR : chaque coup possible
+                        grille2 = grille.copie_grille()
+                        if grille2.joue(colonne, joueur):  # TESTER : colonne non pleine
+                            nouveau_noeud = Noeud(colonne)
+                            self.suivants.append(nouveau_noeud)
+                            # APPEL RECURSIF
+                            nouveau_noeud.calcule_score(niveau + 1, 3 - joueur, grille2)
+                    if joueur == 1:                        # COMBINER : min ou max des fils
+                        self.score = self.colonne_score_min()[1]
+                    else:
+                        self.score = self.colonne_score_max()[1]
         ```
 
     4.  Chaque nœud a jusqu’à 7 fils : l’arbre complet de profondeur 42 compterait de l’ordre de $7^{42} \approx 3 \times 10^{35}$ nœuds. Ni le temps de calcul ni la mémoire ne le permettent ; on limite donc `niveau_max` à quelques coups.
