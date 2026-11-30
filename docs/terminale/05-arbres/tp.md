@@ -20,7 +20,7 @@
 
     - Le fichier `tp_arbres_depart.py` est **à télécharger** (lien ci-dessus) : la classe `Noeud` et les fonctions `taille` et `hauteur` du cours, le squelette des classes et, en fin de fichier, des **tests**. Relancer le fichier après chaque partie : chaque ligne `[A FAIRE]` doit devenir `[OK]`.
 
-    - **Convention** de hauteur du cours : on compte les nœuds (racine seule $\to$ hauteur $1$, arbre vide $\to$ $0$).
+    - **Convention** de hauteur du cours : on compte les arêtes, comme pour la profondeur (racine seule $\to$ hauteur $0$, arbre vide $\to$ $-1$).
 
     - Usage de l’IA, indiqué sur chaque exercice : <span class="ia ia-rouge" title="Sans IA : le but est l'automatisme lui-même"></span> aucune ; <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> en appui (déboguer, reformuler, vérifier ; la réponse finale est écrite et comprise par vous) ; <span class="ia ia-vert" title="IA intégrée : l'exercice s'appuie sur une réponse d'IA"></span> l’exercice s’appuie sur une réponse d’IA. Voir la [charte d’usage de l’IA](../charte.md).
 
@@ -34,7 +34,7 @@ On enveloppe l’arbre dans une classe `ABR` : l’attribut privé `_racine` dé
 
 2.  Dessiner l’ABR obtenu en insérant les **mêmes** valeurs dans l’ordre croissant `2, 5, 8, 10, 12, 15, 18, 20, 25`. Taille ? Hauteur ? Pourquoi parle-t-on de « peigne » ?
 
-3.  Proposer un ordre d’insertion de ces neuf valeurs qui donne un arbre de hauteur $4$ **différent** de celui de la question 1.
+3.  Proposer un ordre d’insertion de ces neuf valeurs qui donne un arbre de hauteur $3$ **différent** de celui de la question 1.
 
 ??? corrige "Corrigé"
 
@@ -46,11 +46,11 @@ On enveloppe l’arbre dans une classe `ABR` : l’attribut privé `_racine` dé
 
     ![](../figures/e2a87f28bcf12593.svg){ .tikz loading=lazy }
 
-    **1.** Arbre de gauche : taille $9$, hauteur $4$ (chemin `15--8--5--2` ou `15--8--12--10`).
+    **1.** Arbre de gauche : taille $9$, hauteur $3$ (chemin `15--8--5--2` ou `15--8--12--10`).
 
-    **2.** Arbre du milieu : chaque valeur est plus grande que toutes les précédentes, donc elle va toujours à droite. Taille $9$, hauteur **$9$** : chaque nœud n’a qu’un fils, l’arbre est une « dent de peigne », en fait une liste chaînée déguisée.
+    **2.** Arbre du milieu : chaque valeur est plus grande que toutes les précédentes, donc elle va toujours à droite. Taille $9$, hauteur **$8$** : chaque nœud n’a qu’un fils, l’arbre est une « dent de peigne », en fait une liste chaînée déguisée.
 
-    **3.** Par exemple `12, 5, 20, 2, 8, 15, 25, 10, 18` (arbre de droite) : hauteur $4$. Un bon ordre commence par une valeur « médiane », puis les médianes de chaque moitié.
+    **3.** Par exemple `12, 5, 20, 2, 8, 15, 25, 10, 18` (arbre de droite) : hauteur $3$. Un bon ordre commence par une valeur « médiane », puis les médianes de chaque moitié.
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 2</span> — Insérer sans récursivité <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-05-arbres-tp-1-2 }
 
@@ -122,7 +122,7 @@ Le test vérifie aussi que `_taille` est égal à `taille(a._racine)`. Quel est 
     ((True, 1), (True, 4), (False, 3))
     ```
 
-2.  Justifier, sur l’arbre de la question 1 de l’exercice 1, que `a.contient(13)` visite $3$ nœuds. Pourquoi le nombre de visites ne dépasse-t-il jamais la hauteur de l’arbre ?
+2.  Justifier, sur l’arbre de la question 1 de l’exercice 1, que `a.contient(13)` visite $3$ nœuds. Pourquoi le nombre de visites ne dépasse-t-il jamais la hauteur de l’arbre plus $1$ ?
 
 ??? corrige "Corrigé"
 
@@ -143,7 +143,7 @@ Le test vérifie aussi que `_taille` est égal à `taille(a._racine)`. Quel est 
             return False, visites
     ```
 
-    **2.** Pour `13` : `15` (on va à gauche), `8` (à droite), `12` (à droite) : sous-arbre vide, absent, $3$ visites. Chaque visite descend d’un niveau, sur un unique chemin partant de la racine : on visite au plus autant de nœuds que le plus long chemin racine–feuille en contient, c’est-à-dire la hauteur.
+    **2.** Pour `13` : `15` (on va à gauche), `8` (à droite), `12` (à droite) : sous-arbre vide, absent, $3$ visites. Chaque visite descend d’un niveau, sur un unique chemin partant de la racine : on visite au plus autant de nœuds que le plus long chemin racine–feuille en contient, c’est-à-dire la hauteur plus $1$ (la hauteur compte les arêtes de ce chemin, pas ses nœuds).
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 4</span> — Le plus petit et le plus grand <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-05-arbres-tp-1-4 }
 
@@ -244,7 +244,7 @@ Le test vérifie aussi que `_taille` est égal à `taille(a._racine)`. Quel est 
 
 ## Mesurer la hauteur
 
-Le cours affirme qu’un ABR de $n$ valeurs « bien rempli » a une hauteur proche de $\log_2(n)$, mais qu’un ABR déséquilibré peut atteindre une hauteur $n$. Vérifions-le.
+Le cours affirme qu’un ABR de $n$ valeurs « bien rempli » a une hauteur proche de $\log_2(n)$, mais qu’un ABR déséquilibré peut atteindre une hauteur $n - 1$. Vérifions-le.
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 6</span> — Au hasard ou dans l’ordre <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-05-arbres-tp-1-6 }
 
@@ -296,10 +296,10 @@ Le cours affirme qu’un ABR de $n$ valeurs « bien rempli » a une hauteur proc
     | $n$                        |   $10$   |  $100$   | $1\,000$ | $10\,000$ |
     |:---------------------------|:--------:|:--------:|:--------:|:---------:|
     | $\log_2(n)$                | $3{,}3$  | $6{,}6$  | $10{,}0$ | $13{,}3$  |
-    | hauteur moyenne, au hasard | $5{,}45$ | $12{,}8$ | $22{,}3$ | $31{,}05$ |
-    | hauteur, valeurs triées    |   $10$   |  $100$   | $1\,000$ | $10\,000$ |
+    | hauteur moyenne, au hasard | $4{,}45$ | $11{,}8$ | $21{,}3$ | $30{,}05$ |
+    | hauteur, valeurs triées    |   $9$    |   $99$   |  $999$   | $9\,999$  |
 
-    **3.** Au hasard, la hauteur vaut environ **2 à 2,3 fois** $\log_2(n)$ (un peu moins pour les petites valeurs de $n$) : elle n’augmente que de $7$ à $10$ environ quand $n$ est multiplié par $10$ (croissance logarithmique). Avec des valeurs triées, la hauteur vaut $n$ : elle est multipliée par $10$.
+    **3.** Au hasard, la hauteur vaut environ **2 à 2,3 fois** $\log_2(n)$ pour les grandes valeurs de $n$ (nettement moins pour les petites) : elle n’augmente que de $7$ à $10$ environ quand $n$ est multiplié par $10$ (croissance logarithmique). Avec des valeurs triées, la hauteur vaut $n - 1$ : elle est (presque) multipliée par $10$.
 
     **4.**
 
@@ -360,7 +360,7 @@ Le cours affirme qu’un ABR de $n$ valeurs « bien rempli » a une hauteur proc
         print(total / 1000, pire)
     ```
 
-    Arbre au hasard : **11,8** visites en moyenne, **22** au pire (sa hauteur). Arbre trié : **500,5** en moyenne, **1000** au pire — exactement comme une recherche séquentielle dans une liste non triée ($500{,}5$ et $1\,000$). La dichotomie dans une liste triée fait au plus $10$ comparaisons. Un ABR n’est intéressant que s’il reste **peu haut** ; il a alors l’avantage sur la liste triée d’accepter des insertions rapides (pas de décalage).
+    Arbre au hasard : **11,8** visites en moyenne, **22** au pire (sa hauteur vaut $21$ : son plus long chemin porte $22$ nœuds). Arbre trié : **500,5** en moyenne, **1000** au pire — exactement comme une recherche séquentielle dans une liste non triée ($500{,}5$ et $1\,000$). La dichotomie dans une liste triée fait au plus $10$ comparaisons. Un ABR n’est intéressant que s’il reste **peu haut** ; il a alors l’avantage sur la liste triée d’accepter des insertions rapides (pas de décalage).
 
 ## Application : l’index d’un texte
 
@@ -437,7 +437,7 @@ Le cours affirme qu’un ABR de $n$ valeurs « bien rempli » a une hauteur proc
             parcours(self._racine)
     ```
 
-    **3.** L’index contient **77** mots différents ; sa hauteur est **15**, pour $\log_2(77) \approx 6{,}3$. Les mots d’un texte n’arrivent ni triés ni vraiment au hasard : l’arbre est plus haut que le minimum possible ($7$), mais très loin du peigne ($77$).
+    **3.** L’index contient **78** mots différents ; sa hauteur est **14**, pour $\log_2(78) \approx 6{,}3$. Les mots d’un texte n’arrivent ni triés ni vraiment au hasard : l’arbre est plus haut que le minimum possible ($6$), mais très loin du peigne ($77$).
 
     **4.** Ils apparaissent **à la fin**, après `valeurs` : `à`, puis `égale`, `élimine`, `équilibré`, `équilibrés`. Python compare les chaînes caractère par caractère selon leur code : `ord("é")` vaut $233$ et `ord("à")` $224$, bien plus que `ord("z")` $= 122$. Pour un vrai ordre alphabétique, on peut ranger les nœuds selon une **clé sans accents** (fonction qui remplace `é`, `è`, `ê` par `e`, `à` par `a`, etc.) tout en affichant le mot d’origine.
 
@@ -515,7 +515,7 @@ Rédiger, en une dizaine de lignes, un bilan qui répond aux questions suivantes
 
     Éléments attendus :
 
-    - Le coût d’une recherche est au plus la **hauteur** ; il dépend donc de la **forme** de l’arbre, c’est-à-dire de l’ordre d’insertion. Pour $n = 1\,000$ : hauteur $\approx 22$ et $\approx 12$ visites en moyenne au hasard ; hauteur $1\,000$ et $500$ visites en moyenne avec des valeurs triées.
+    - Le coût d’une recherche est au plus la **hauteur** plus $1$ ; il dépend donc de la **forme** de l’arbre, c’est-à-dire de l’ordre d’insertion. Pour $n = 1\,000$ : hauteur $\approx 21$ et $\approx 12$ visites en moyenne au hasard ; hauteur $999$ et $500$ visites en moyenne avec des valeurs triées.
 
     - Valeurs triées en pratique : numéros de dossiers ou d’élèves attribués dans l’ordre, dates d’inscription, identifiants croissants d’une base. Les bases de données utilisent des arbres **équilibrés** (B-arbres) qui se réorganisent pour garder une hauteur petite.
 
@@ -541,7 +541,7 @@ Rédiger, en une dizaine de lignes, un bilan qui répond aux questions suivantes
 
     - Le fichier `tp_morpion_minimax_depart.py` est **à télécharger** (lien ci-dessus) : l’affichage d’une grille, la fonction `adversaire`, une fonction `partie` pour jouer contre la machine, les squelettes des fonctions à écrire et, en fin de fichier, des **tests**. Relancer le fichier après chaque **section** du TP : chaque ligne `[A FAIRE]` doit devenir `[OK]`. Certains tests explorent tout l’arbre du jeu : ils prennent quelques secondes.
 
-    - **Conventions** du cours : la **profondeur** d’un nœud compte les arêtes (racine à la profondeur $0$) ; la **hauteur** d’un arbre compte les nœuds (racine seule $\to$ hauteur $1$).
+    - **Conventions** du cours : la **profondeur** d’un nœud compte les arêtes (racine à la profondeur $0$) ; la **hauteur** d’un arbre compte aussi les arêtes : c’est la profondeur maximale (racine seule $\to$ hauteur $0$).
 
     - Usage de l’IA, indiqué sur chaque exercice : <span class="ia ia-rouge" title="Sans IA : le but est l'automatisme lui-même"></span> aucune ; <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> en appui (déboguer, reformuler, vérifier ; la réponse finale est écrite et comprise par vous) ; <span class="ia ia-vert" title="IA intégrée : l'exercice s'appuie sur une réponse d'IA"></span> l’exercice s’appuie sur une réponse d’IA. Voir la [charte d’usage de l’IA](../charte.md).
 
@@ -694,7 +694,7 @@ On part de la grille `"XOXOOX..."` ; c’est à `X` de jouer.
 
     ![](../figures/004014fb3e4ada2c.svg){ .tikz loading=lazy }
 
-    **2.** Taille : $11$ nœuds. Hauteur : $4$ (par exemple le chemin racine $\to$ `6` $\to$ `8` $\to$ `7` compte $4$ nœuds). Feuilles : $5$, donc $5$ parties différentes possibles.
+    **2.** Taille : $11$ nœuds. Hauteur : $3$ (par exemple le chemin racine $\to$ `6` $\to$ `8` $\to$ `7` compte $3$ arêtes, une par coup). Feuilles : $5$, donc $5$ parties différentes possibles.
 
     **3.** Voir la figure : `X` gagne dans deux parties (coup `8` immédiat ; `7`, `6`, `8`), `O` gagne dans une (`6` puis `7` : colonne du milieu), deux parties sont nulles.
 
@@ -714,7 +714,7 @@ On part maintenant de la grille **vide**.
 
 ??? corrige "Corrigé"
 
-    **1.** La racine a $9$ fils (9 cases libres), chacun d’eux a $8$ fils, etc. Il y a au plus $9$ coups dans une partie : la hauteur de l’arbre est $1 + 9 = 10$ (on compte les nœuds).
+    **1.** La racine a $9$ fils (9 cases libres), chacun d’eux a $8$ fils, etc. Il y a au plus $9$ coups dans une partie : la hauteur de l’arbre est $9$ (on compte les arêtes, c’est-à-dire les coups).
 
     **2.** Il y aurait $9 \times 8 \times 7 \times \dots \times 1 = 9! = 362\,880$ parties.
 
@@ -1106,7 +1106,7 @@ Rédiger, en une dizaine de lignes, un bilan qui répond aux questions suivantes
 
     Éléments attendus :
 
-    - L’arbre de jeu a pour racine la position courante ; chaque nœud est une position, chaque arête un coup, chaque feuille une partie finie. Pour le morpion, depuis la grille vide, sa hauteur est $10$ ; il compte $549\,946$ nœuds et $255\,168$ feuilles.
+    - L’arbre de jeu a pour racine la position courante ; chaque nœud est une position, chaque arête un coup, chaque feuille une partie finie. Pour le morpion, depuis la grille vide, sa hauteur est $9$ (un coup par arête) ; il compte $549\,946$ nœuds et $255\,168$ feuilles.
 
     - Minimax : sur une feuille (condition d’arrêt), on renvoie le score de la partie ; si c’est à MAX de jouer, on renvoie le maximum des valeurs des fils ; si c’est à MIN, leur minimum. L’algorithme est récursif parce que la valeur d’un nœud se définit à partir des valeurs de ses fils, qui sont des sous-arbres de même nature.
 

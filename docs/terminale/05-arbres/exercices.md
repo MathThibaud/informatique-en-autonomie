@@ -8,7 +8,7 @@
 
     - On **admet** l’implémentation par la classe `Noeud` ci-dessous ; l’arbre vide est `None`.
 
-    - **Convention** de hauteur : on compte les **nœuds** (racine seule $\to$ hauteur $1$, arbre vide $\to$ $0$), sauf mention contraire.
+    - **Convention** de hauteur : on compte les **arêtes**, comme pour la profondeur (racine seule $\to$ hauteur $0$, arbre vide $\to$ $-1$), sauf mention contraire.
 
     ```python
     class Noeud:
@@ -28,7 +28,7 @@ On considère l’arbre binaire suivant.
 
 ??? pouce "Coup de pouce"
 
-    Une feuille est un nœud sans fils. Pour la hauteur, chercher le plus long chemin de la racine à une feuille et appliquer la convention du mode d’emploi (on compte les nœuds). Pour la profondeur, relire la définition du cours : que compte-t-on depuis la racine ?
+    Une feuille est un nœud sans fils. Pour la hauteur, chercher le plus long chemin de la racine à une feuille et appliquer la convention du mode d’emploi (on compte les arêtes). Pour la profondeur, relire la définition du cours : que compte-t-on depuis la racine ?
 
 ![](../figures/303d55188bc2fc94.svg){ .tikz loading=lazy }
 
@@ -44,10 +44,10 @@ On considère l’arbre binaire suivant.
 
 ??? corrige "Corrigé"
 
-    **1.** Racine : `A`. Feuilles : `D`, `G`, `F`. **2.** Taille $= 7$ ; hauteur $= 4$ (chemin `A--C--E--G`).  
+    **1.** Racine : `A`. Feuilles : `D`, `G`, `F`. **2.** Taille $= 7$ ; hauteur $= 3$ (chemin `A--C--E--G`, trois arêtes).  
     **3.** Père de `G` : `E`. Fils de `C` : `E` et `F`. **4.** Profondeur de `E` : $2$ (deux arêtes : `A--C--E` ; la racine est à la profondeur $0$). **5.** Sous-arbre de racine `C` : les nœuds `C`, `E`, `F`, `G`.
 
-    <span class="erreurfreq">▷ Erreur fréquente.</span> Donner $3$ pour la hauteur en comptant les arêtes du chemin `A--C--E--G` : la convention de la feuille compte les **nœuds**, d’où $4$. Toujours appliquer la convention de l’énoncé.
+    <span class="erreurfreq">▷ Erreur fréquente.</span> Donner $4$ pour la hauteur en comptant les nœuds du chemin `A--C--E--G` : la convention de la feuille compte les **arêtes**, comme pour la profondeur, d’où $3$. Toujours appliquer la convention de l’énoncé.
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 2</span> — Construire à partir d’une description <span class="ia ia-rouge" title="Sans IA : le but est l'automatisme lui-même"></span> { #ex-05-2 }
 
@@ -61,7 +61,7 @@ On considère l’arbre binaire suivant.
 
     ![](../figures/939d84ef86b7f842.svg){ .tikz loading=lazy }
 
-    Taille $= 5$, hauteur $= 3$.
+    Taille $= 5$, hauteur $= 2$.
 
 ### Parcourir un arbre
 
@@ -265,13 +265,13 @@ L’arbre de l’exercice précédent était **complet** : tous ses niveaux éta
 
 <span class="essentiel">• essentiel</span>
 
-<span class="run" title="À programmer et tester sur machine">▶</span> Écrire une fonction récursive `hauteur(a)` qui renvoie la hauteur de `a` (convention : compter les nœuds ; l’arbre vide a pour hauteur `0`).
+<span class="run" title="À programmer et tester sur machine">▶</span> Écrire une fonction récursive `hauteur(a)` qui renvoie la hauteur de `a` (convention du cours : compter les arêtes ; l’arbre vide a pour hauteur `-1`).
 
-<span class="run" title="À programmer et tester sur machine">▶</span> Un sujet de bac définit la hauteur en comptant les **arêtes** (une feuille seule a pour hauteur $0$). Écrire `hauteur_aretes(a)` selon cette convention. Quelle valeur faut-il donner à l’arbre vide ?
+<span class="run" title="À programmer et tester sur machine">▶</span> Un sujet de bac définit la hauteur en comptant les **nœuds** (une feuille seule a pour hauteur $1$). Écrire `hauteur_noeuds(a)` selon cette convention. Quelle valeur faut-il donner à l’arbre vide ?
 
 ??? pouce "Coup de pouce"
 
-    Condition d’arrêt : l’arbre vide. Sinon, la hauteur se déduit de la plus **grande** des hauteurs des deux sous-arbres (fonction `max`). Pour les arêtes : quelle valeur donner à l’arbre vide pour qu’une feuille obtienne la hauteur $0$ avec la même formule ?
+    Condition d’arrêt : l’arbre vide. Sinon, la hauteur se déduit de la plus **grande** des hauteurs des deux sous-arbres (fonction `max`). Pour les nœuds : quelle valeur donner à l’arbre vide pour qu’une feuille obtienne la hauteur $1$ avec la même formule ?
 
 <span class="routine">▷ Avant de coder.</span> Écrire trois appels attendus sous forme d’`assert` : un cas **normal**, un cas **limite**, un cas **piège**.
 
@@ -281,29 +281,29 @@ L’arbre de l’exercice précédent était **complet** : tous ses niveaux éta
 
     ```python
     a = Noeud(1, Noeud(2), Noeud(3, None, Noeud(4)))
-    assert hauteur(a) == 3            # cas normal : chemin 1, 3, 4
-    assert hauteur(None) == 0         # cas limite : arbre vide
-    assert hauteur(Noeud(5)) == 1     # cas piege : une feuille compte 1 noeud, pas 0
+    assert hauteur(a) == 2            # cas normal : chemin 1, 3, 4 (deux aretes)
+    assert hauteur(None) == -1        # cas limite : arbre vide
+    assert hauteur(Noeud(5)) == 0     # cas piege : une feuille seule, aucune arete
     ```
 
-    **Démarche :** condition d’arrêt : l’arbre vide, de hauteur $0$. Sinon, la racine ajoute un niveau au plus haut des deux sous-arbres.
+    **Démarche :** condition d’arrêt : l’arbre vide, de hauteur $-1$. Sinon, la racine ajoute une arête au-dessus du plus haut des deux sous-arbres.
 
     ```python
     def hauteur(a):
         if a is None:                                          # CAS DE BASE : arbre vide
-            return 0
+            return -1
         return 1 + max(hauteur(a.gauche), hauteur(a.droite))   # APPEL RECURSIF x 2, COMBINER
     ```
 
     <span class="erreurfreq">▷ Erreur fréquente.</span> Écrire `1 + hauteur(a.gauche) + hauteur(a.droite)` : on additionne les deux sous-arbres (on obtient presque la taille) au lieu de garder le plus haut des deux.
 
-    Avec la convention des arêtes, seul le cas de base change : l’arbre vide vaut $-1$, pour qu’une feuille vaille $1 + \max(-1, -1) = 0$.
+    Avec la convention des nœuds, seul le cas de base change : l’arbre vide vaut $0$, pour qu’une feuille vaille $1 + \max(0, 0) = 1$.
 
     ```python
-    def hauteur_aretes(a):
+    def hauteur_noeuds(a):
         if a is None:                                                      # CAS DE BASE
-            return -1
-        return 1 + max(hauteur_aretes(a.gauche), hauteur_aretes(a.droite))   # COMBINER
+            return 0
+        return 1 + max(hauteur_noeuds(a.gauche), hauteur_noeuds(a.droite))   # COMBINER
     ```
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 10</span> — Nombre de feuilles <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-05-10 }
@@ -391,7 +391,7 @@ L’arbre de l’exercice précédent était **complet** : tous ses niveaux éta
         return False                  # RENVOYER : sorti de l'arbre, x est absent
     ```
 
-    Au plus **`h` nœuds visités** (un par niveau), où `h` est la hauteur de l’arbre.
+    Au plus **`h + 1` nœuds visités** (un par profondeur, de $0$ à `h`), où `h` est la hauteur de l’arbre.
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 12</span> — Insérer dans un ABR <span class="ia ia-rouge" title="Sans IA : le but est l'automatisme lui-même"></span> { #ex-05-12 }
 
@@ -494,11 +494,11 @@ On reprend la classe `Noeud` du cours. Convention du cours : une valeur **égale
 
     Par exemple `tri_abr([5, 3, 8, 3, 9, 5, 1])` vaut `[1, 3, 3, 5, 5, 8, 9]`.
 
-    **4.** Avec `1, 2, …, 7`, chaque valeur devient le fils droit de la précédente : un arbre « en peigne » de hauteur $7$ (une chaîne `1`–`2`–…–`7`). Avec `4, 2, 6, 1, 3, 5, 7`, on obtient l’arbre équilibré ci-dessous, de hauteur $3$.
+    **4.** Avec `1, 2, …, 7`, chaque valeur devient le fils droit de la précédente : un arbre « en peigne » de hauteur $6$ (une chaîne `1`–`2`–…–`7`). Avec `4, 2, 6, 1, 3, 5, 7`, on obtient l’arbre équilibré ci-dessous, de hauteur $2$.
 
     ![](../figures/798bb7173a3d91af.svg){ .tikz loading=lazy }
 
-    Au pire, une recherche visite autant de nœuds que la hauteur : $7$ dans le peigne (comme dans une liste), $3$ dans l’arbre équilibré. Mêmes valeurs, même nombre de nœuds : seul l’**ordre d’insertion** a changé.
+    Au pire, une recherche visite hauteur $+\,1$ nœuds : $7$ dans le peigne (comme dans une liste), $3$ dans l’arbre équilibré. Mêmes valeurs, même nombre de nœuds : seul l’**ordre d’insertion** a changé.
 
 ### Pour aller plus loin
 
@@ -619,7 +619,7 @@ On considère l’arbre binaire de recherche suivant.
 
     **Barème indicatif** (sur 3) : Q1 : 0,5 ; Q2 : 0,75 ; Q3 : 0,25 ; Q4 : 1,5
 
-    **1.** Taille $= 6$, hauteur $= 3$.
+    **1.** Taille $= 6$, hauteur $= 2$.
 
     **2.** `15` : $<25$, $>12$, $<18$ $\to$ fils gauche de `18`. `30` : $>25$, $<40$ $\to$ fils gauche de `40`.
 
@@ -1222,7 +1222,7 @@ Au Grand Oral comme devant l’examinateur de l’épreuve pratique, il faut sav
 
     - **ABR** : arbre binaire où, pour **chaque** nœud, les valeurs du sous-arbre gauche sont plus petites que la sienne et celles du sous-arbre droit plus grandes.
 
-    - Recherche : on compare à la racine, puis on descend d’**un seul** côté ; le nombre de comparaisons est au plus la **hauteur** de l’arbre.
+    - Recherche : on compare à la racine, puis on descend d’**un seul** côté ; le nombre de comparaisons est au plus la **hauteur** de l’arbre plus $1$.
 
     - Exemple : dans l’ABR obtenu en insérant $8, 3, 10, 1, 6$, chercher $6$ : $8$ (aller à gauche), $3$ (aller à droite), $6$ trouvé en $3$ comparaisons.
 
@@ -1244,7 +1244,7 @@ Au Grand Oral comme devant l’examinateur de l’épreuve pratique, il faut sav
 
     - Arbre bien équilibré de $n$ nœuds : hauteur proche de $\log_2 n$ (un million de valeurs : une vingtaine de niveaux).
 
-    - Valeurs insérées déjà triées ($1, 2, 3, \dots$) : chaque nœud n’a qu’un fils droit, l’arbre est **filiforme**, de hauteur $n$ : chercher revient à parcourir une liste.
+    - Valeurs insérées déjà triées ($1, 2, 3, \dots$) : chaque nœud n’a qu’un fils droit, l’arbre est **filiforme**, de hauteur $n - 1$ : chercher revient à parcourir une liste.
 
     - Piège : il existe deux conventions de hauteur (arbre réduit à sa racine : $1$ ou $0$) ; annoncer celle qu’on utilise, comme dans un énoncé.
 
@@ -1300,15 +1300,15 @@ Pour chaque suite de valeurs, partir d’un ABR **vide**, insérer les valeurs *
     |                    |                    |                    |                    |
     |:------------------:|:------------------:|:------------------:|:------------------:|
     |     ![](../figures/c8f9899ce0724bb0.svg){ .tikz loading=lazy }      |     ![](../figures/d1a03063973f009a.svg){ .tikz loading=lazy }      |     ![](../figures/48362a4b942c9e38.svg){ .tikz loading=lazy }      |     ![](../figures/877e90d8b084dcb7.svg){ .tikz loading=lazy }      |
-    | **a)** hauteur $3$ | **b)** hauteur $4$ | **c)** hauteur $4$ | **d)** hauteur $5$ |
+    | **a)** hauteur $2$ | **b)** hauteur $3$ | **c)** hauteur $3$ | **d)** hauteur $4$ |
 
-    En c), le second `4` va à droite de la racine (égalité), puis à gauche de `6` ; `5` descend ensuite à droite des deux `4`. En d), les valeurs arrivent triées : l’arbre est un « peigne », aussi haut qu’il a de nœuds.
+    En c), le second `4` va à droite de la racine (égalité), puis à gauche de `6` ; `5` descend ensuite à droite des deux `4`. En d), les valeurs arrivent triées : l’arbre est un « peigne », de hauteur égale à son nombre de nœuds moins $1$.
 
 ### Encadrer la hauteur
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 26</span> — Encadrer la hauteur <span class="ia ia-rouge" title="Sans IA : le but est l'automatisme lui-même"></span> { #ex-05-26 }
 
-On compte la hauteur en nœuds (convention du cours) sauf à la question 5.
+On compte la hauteur en arêtes (convention du cours) sauf à la question 5.
 
 1.  Un arbre binaire a $15$ nœuds. Quelle est sa plus petite hauteur possible ? sa plus grande ? Dessiner, sur le cahier, la forme d’un arbre de $15$ nœuds dans chacun des deux cas (les valeurs n’importent pas).
 
@@ -1322,20 +1322,20 @@ On compte la hauteur en nœuds (convention du cours) sauf à la question 5.
 
 4.  On insère les valeurs $1, 2, 3, \dots, 100$, dans cet ordre, dans un ABR vide. Quelle est sa hauteur ? Proposer un ordre d’insertion des valeurs $1$ à $7$ qui donne un ABR de hauteur minimale.
 
-5.  Reprendre la question 1 avec la convention qui compte les **arêtes**.
+5.  Reprendre la question 1 avec la convention qui compte les **nœuds**.
 
 ??? corrige "Corrigé"
 
-    **1.** D’après l’encadrement du cours, $\log_2(16) = 4 \leqslant h \leqslant 15$. La plus petite hauteur est $4$ : l’arbre **parfait**, dont les quatre niveaux sont pleins ($1 + 2 + 4 + 8 = 15$ nœuds). La plus grande est $15$ : l’arbre **filiforme**, une chaîne où chaque nœud a un seul fils.
+    **1.** D’après l’encadrement du cours, $\log_2(16) - 1 = 3 \leqslant h \leqslant 14$. La plus petite hauteur est $3$ : l’arbre **parfait**, dont les quatre niveaux (profondeurs $0$ à $3$) sont pleins ($1 + 2 + 4 + 8 = 15$ nœuds). La plus grande est $14$ : l’arbre **filiforme**, une chaîne où chaque nœud a un seul fils.
 
     ![](../figures/7376207079a459f0.svg){ .tikz loading=lazy }
 
     ![](../figures/fce7f18745a42f1e.svg){ .tikz loading=lazy }
 
-    **2.** Au plus $1 + 2 + 4 + 8 + 16 = 2^5 - 1 = 31$ nœuds (tous les niveaux pleins) ; au moins $5$ (un nœud par niveau, arbre filiforme).
+    **2.** Une hauteur de $5$, ce sont six profondeurs, de $0$ à $5$. Au plus $1 + 2 + 4 + 8 + 16 + 32 = 2^6 - 1 = 63$ nœuds (tous les niveaux pleins) ; au moins $6$ (un nœud par profondeur, arbre filiforme).
 
-    **3.** $2^{19} - 1 = 524\,287 < 1\,000\,000 \leqslant 2^{20} - 1 = 1\,048\,575$ : la hauteur est comprise entre $20$ et $1\,000\,000$. Une recherche descend d’un seul côté et visite au plus un nœud par niveau, soit au plus $h$ nœuds : une **vingtaine** si l’arbre est de hauteur minimale, jusqu’à un **million** s’il est filiforme. D’où l’intérêt des arbres équilibrés (coût logarithmique).
+    **3.** $2^{19} - 1 = 524\,287 < 1\,000\,000 \leqslant 2^{20} - 1 = 1\,048\,575$ : la hauteur est comprise entre $19$ et $999\,999$. Une recherche descend d’un seul côté et visite au plus un nœud par profondeur, soit au plus $h + 1$ nœuds : une **vingtaine** si l’arbre est de hauteur minimale, jusqu’à un **million** s’il est filiforme. D’où l’intérêt des arbres équilibrés (coût logarithmique).
 
-    **4.** Chaque valeur est plus grande que toutes les précédentes : elle va toujours à droite. On obtient une chaîne de $100$ nœuds, de hauteur $100$, le pire cas de l’encadrement. Pour $1$ à $7$, insérer d’abord la valeur du milieu, puis les milieux de chaque moitié : `4, 2, 6, 1, 3, 5, 7` donne l’arbre parfait de hauteur $3 = \log_2(8)$. (D’autres ordres conviennent, comme `4, 6, 2, 7, 5, 3, 1` : il suffit que chaque nœud soit inséré avant ses fils.)
+    **4.** Chaque valeur est plus grande que toutes les précédentes : elle va toujours à droite. On obtient une chaîne de $100$ nœuds, de hauteur $99$, le pire cas de l’encadrement. Pour $1$ à $7$, insérer d’abord la valeur du milieu, puis les milieux de chaque moitié : `4, 2, 6, 1, 3, 5, 7` donne l’arbre parfait de hauteur $2 = \log_2(8) - 1$. (D’autres ordres conviennent, comme `4, 6, 2, 7, 5, 3, 1` : il suffit que chaque nœud soit inséré avant ses fils.)
 
-    **5.** Avec les arêtes, on retranche $1$ : la hauteur d’un arbre de $15$ nœuds est comprise entre $3$ et $14$.
+    **5.** Avec les nœuds, on ajoute $1$ : la hauteur d’un arbre de $15$ nœuds est comprise entre $4$ et $15$.

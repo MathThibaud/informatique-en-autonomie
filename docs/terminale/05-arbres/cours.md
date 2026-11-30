@@ -47,7 +47,7 @@ Depuis le début de l’année, vos structures étaient **linéaires** : listes,
 
 <span id="lex-arbre05" class="ancre"></span> Voici un arbre. On le dessine, par tradition informatique, **la racine en haut** et les feuilles en bas.
 
-![](../figures/f68630cf0d0b20c5.svg){ .tikz loading=lazy }
+![](../figures/8585d5cd76aee4a7.svg){ .tikz loading=lazy }
 
 !!! definition "Définition 1 — Le vocabulaire de l’arbre"
 
@@ -87,39 +87,78 @@ Depuis le début de l’année, vos structures étaient **linéaires** : listes,
 
 !!! definition "Définition 4 — Profondeur d’un nœud"
 
-    La <span id="lex-profondeur05" class="ancre"></span>**profondeur** d’un nœud est le nombre d’**arêtes** du chemin qui va de la racine jusqu’à lui. La racine est à la profondeur $0$, ses fils à $1$, etc. (Dans notre exemple, `H` est à la profondeur $3$.) C’est la convention de Knuth (le « niveau » d’un nœud) et celle des sujets de bac ; on rencontre parfois l’autre, qui compte les nœuds (racine à la profondeur $1$) : **suivez l’énoncé**.
+    La <span id="lex-profondeur05" class="ancre"></span>**profondeur** d’un nœud est le nombre d’**arêtes** du chemin qui va de la racine jusqu’à lui. La racine est à la profondeur $0$, ses fils à $1$, etc. (Dans notre exemple, `H` est à la profondeur $3$.)
 
 !!! definition "Définition 5 — Hauteur"
 
-    La <span id="lex-hauteur05" class="ancre"></span>**hauteur** d’un arbre est le **nombre de nœuds** du plus long chemin de la racine à une feuille — autrement dit la profondeur maximale de ses nœuds, **plus 1**. Dans notre exemple, le chemin `A--C--G--H` donne une hauteur de $4$.
+    La <span id="lex-hauteur05" class="ancre"></span>**hauteur** d’un arbre est le nombre d’**arêtes** du plus long chemin de la racine à une feuille, autrement dit la **profondeur maximale** de ses nœuds. Un arbre réduit à sa racine a donc une hauteur de $0$ ; l’arbre vide, qui n’a aucun nœud, a par convention une hauteur de $-1$. Dans notre exemple, le chemin `A--C--G--H` donne une hauteur de $3$, la profondeur de `H`.
 
-!!! regle "Règle 1 — Attention : deux conventions pour la hauteur !"
+Avec ces deux définitions, profondeur et hauteur **se lisent sur la même règle graduée** : la racine est à $0$, et la hauteur est la profondeur du nœud le plus bas.
 
-    Faut-il compter les **nœuds** ou les **arêtes** du chemin ? Les deux conventions existent :
+!!! regle "Règle 1 — Attention : deux conventions existent !"
 
-    - en comptant les **nœuds**, un arbre réduit à sa seule racine a une hauteur de **1** (et l’arbre vide, $0$) ;
+    Faut-il compter les **arêtes** ou les **nœuds** du chemin ? Les deux conventions existent, et les ouvrages de référence ne sont pas d’accord :
 
-    - en comptant les **arêtes**, le même arbre a une hauteur de **0** (et l’arbre vide, par convention, $-1$).
+    <table>
+    <thead>
+    <tr>
+    <th style="text-align: left;"><strong>Ouvrage</strong></th>
+    <th style="text-align: center;"><strong>Profondeur de la racine</strong></th>
+    <th style="text-align: center;"><strong>Hauteur, racine seule</strong></th>
+    <th style="text-align: center;"><strong>Hauteur, arbre vide</strong></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td style="text-align: left;"><strong>Ce cours</strong> (on compte les arêtes)</td>
+    <td style="text-align: center;"><span class="math inline">0</span></td>
+    <td style="text-align: center;"><span class="math inline">0</span></td>
+    <td style="text-align: center;"><span class="math inline">−1</span></td>
+    </tr>
+    <tr>
+    <td style="text-align: left;">Erickson, <em>Algorithms</em></td>
+    <td style="text-align: center;"><span class="math inline">0</span></td>
+    <td style="text-align: center;"><span class="math inline">0</span></td>
+    <td style="text-align: center;">non définie</td>
+    </tr>
+    <tr>
+    <td style="text-align: left;">Cormen <em>et al.</em>, <em>Algorithmique</em></td>
+    <td style="text-align: center;"><span class="math inline">0</span></td>
+    <td style="text-align: center;"><span class="math inline">0</span></td>
+    <td style="text-align: center;">non définie</td>
+    </tr>
+    <tr>
+    <td style="text-align: left;">Knuth, <em>TAOCP</em> (arbres binaires)</td>
+    <td style="text-align: center;"><span class="math inline">0</span></td>
+    <td style="text-align: center;"><span class="math inline">1</span></td>
+    <td style="text-align: center;"><span class="math inline">0</span></td>
+    </tr>
+    <tr>
+    <td style="text-align: left;">Sujets de bac</td>
+    <td colspan="3" style="text-align: left;">selon l’énoncé (souvent : racine seule <span class="math inline">1</span>, arbre vide <span class="math inline">0</span>)</td>
+    </tr>
+    </tbody>
+    </table>
 
-    Aucune n’est « la bonne » : il faut juste **préciser laquelle on utilise**. **Au bac, l’énoncé le dit toujours.** Dans ce cours, nous comptons les **nœuds** (racine seule $\to$ hauteur $1$, arbre vide $\to$ hauteur $0$) : c’est la définition de **Donald Knuth** (*The Art of Computer Programming*, vol. 3), pour qui la hauteur est la longueur du plus long chemin de la racine jusqu’à un sous-arbre **vide**. Si un énoncé adopte l’autre convention, **adaptez-vous** : toutes les hauteurs diminuent de $1$ (l’exemple ci-dessus aurait une hauteur de $3$).
+    Knuth compte lui aussi les arêtes, mais il descend jusqu’aux sous-arbres **vides** sous les feuilles : cela ajoute $1$ à toutes les hauteurs, et revient à compter les **nœuds**. Aucune convention n’est « la bonne ». **Au bac, l’énoncé précise toujours la sienne : lisez-la avant de répondre.** Si un énoncé compte les nœuds, **adaptez-vous** : toutes les hauteurs augmentent de $1$ (l’exemple ci-dessus aurait une hauteur de $4$).
 
-<span class="retouract">↺ Retour sur l'activité.</span> L’arbre du tournoi à huit joueurs a pour taille $15$ (les $8$ joueurs et les $7$ cases de vainqueurs) et pour hauteur $4$ ; les « marches » comptées de `Documents` à `jeu.py`, au nombre de $3$, donnent la profondeur de `jeu.py`.
+<span class="retouract">↺ Retour sur l'activité.</span> L’arbre du tournoi à huit joueurs a pour taille $15$ (les $8$ joueurs et les $7$ cases de vainqueurs) et pour hauteur $3$ (trois tours de match séparent un joueur de la finale) ; les « marches » comptées de `Documents` à `jeu.py`, au nombre de $3$, donnent la profondeur de `jeu.py`.
 
 !!! curieux "Pour les curieux (facultatif) — Comme les étages d’un immeuble"
 
-    Cette querelle vous rappellera quelque chose. En France, on entre au **rez-de-chaussée** (l’étage « $0$ »), et le premier étage est *au-dessus* : on compte les **volées d’escalier** (les arêtes). Aux États-Unis, le rez-de-chaussée *est* le « *first floor* » : on compte les **niveaux** (les nœuds). Bref, le même bâtiment a « deux hauteurs » selon le pays — exactement comme nos arbres. Un Américain et un Français se donnent rendez-vous « au premier étage » : l’un attend l’autre un étage plus bas. Précisez toujours votre convention !
+    Cette querelle vous rappellera quelque chose. En France, on entre au **rez-de-chaussée** (l’étage « $0$ »), et le premier étage est *au-dessus* : on compte les **volées d’escalier** (les arêtes), comme dans ce cours. Aux États-Unis, le rez-de-chaussée *est* le « *first floor* » : on compte les **niveaux** (les nœuds). Bref, le même bâtiment a « deux hauteurs » selon le pays — exactement comme nos arbres. Un Américain et un Français se donnent rendez-vous « au premier étage » : l’un attend l’autre un étage plus bas. Précisez toujours votre convention !
 
 !!! encadre "À retenir — encadrement de la hauteur d’un arbre binaire de $n$ nœuds"
 
-    Avec la convention du cours (hauteur comptée en nœuds), un arbre binaire de taille $n \geqslant 1$ et de hauteur $h$ vérifie
+    Avec la convention du cours (hauteur comptée en arêtes), un arbre binaire de taille $n \geqslant 1$ et de hauteur $h$ vérifie
 
-    $$\log_2(n+1) \;\leqslant\; h \;\leqslant\; n, \qquad\text{autrement dit}\qquad h \leqslant n \leqslant 2^h - 1.$$
+    $$\log_2(n+1) - 1 \;\leqslant\; h \;\leqslant\; n - 1, \qquad\text{autrement dit}\qquad h + 1 \leqslant n \leqslant 2^{h+1} - 1.$$
 
-    - **Au plus $n$** : chaque niveau contient au moins un nœud. La hauteur vaut $n$ pour un arbre **filiforme** (chaque nœud a au plus un fils), dégénéré en une sorte de liste.
+    - **Au plus $n - 1$** : chaque profondeur de $0$ à $h$ contient au moins un nœud, soit $h + 1$ profondeurs pour $n$ nœuds. La hauteur vaut $n - 1$ pour un arbre **filiforme** (chaque nœud a au plus un fils), dégénéré en une sorte de liste.
 
-    - **Au moins $\log_2(n+1)$** : le niveau de profondeur $k$ contient au plus $2^k$ nœuds, donc un arbre de hauteur $h$ en a au plus $1 + 2 + 4 + \dots + 2^{h-1} = 2^h - 1$. Cette borne est atteinte par l’arbre **parfait**, dont tous les niveaux sont pleins.
+    - **Au moins $\log_2(n+1) - 1$** : la profondeur $k$ contient au plus $2^k$ nœuds, donc un arbre de hauteur $h$ en a au plus $1 + 2 + 4 + \dots + 2^{h} = 2^{h+1} - 1$. Cette borne est atteinte par l’arbre **parfait**, dont tous les niveaux sont pleins.
 
-    *Exemple :* avec $n = 15$ nœuds, la hauteur est comprise entre $4$ ($2^4 - 1 = 15$) et $15$ ; avec $n = 1\,000$, entre $10$ ($2^{10} - 1 = 1\,023 \geqslant 1\,000$, alors que $2^9 - 1 = 511$ ne suffit pas) et $1\,000$. Avec la convention des arêtes, on retranche $1$ aux deux bornes.
+    *Exemple :* avec $n = 15$ nœuds, la hauteur est comprise entre $3$ ($2^4 - 1 = 15$) et $14$ ; avec $n = 1\,000$, entre $9$ ($2^{10} - 1 = 1\,023 \geqslant 1\,000$, alors que $2^9 - 1 = 511$ ne suffit pas) et $999$. Avec la convention des nœuds, on ajoute $1$ aux deux bornes.
 
     Cette hauteur gouverne la rapidité des recherches : plus l’arbre est équilibré, plus elle est proche de $\log_2(n)$, et plus il est efficace.
 
@@ -131,7 +170,7 @@ Depuis le début de l’année, vos structures étaient **linéaires** : listes,
 
 Python ne fournit pas d’arbre « tout prêt » : on l’implémente. Comme pour les piles et les files, une **même structure** admet **plusieurs implémentations** — et les sujets de bac en utilisent plusieurs. En voici deux, sur le même petit arbre :
 
-![](../figures/d2d3d0d5f6c32767.svg){ .tikz loading=lazy }
+![](../figures/fd622362a42a312e.svg){ .tikz loading=lazy }
 
 ### Par une classe (programmation objet)
 
@@ -207,7 +246,7 @@ Pour l’**infixe** et le **suffixe**, il suffit de **déplacer** la ligne `prin
 
 Une astuce pour retrouver ces trois ordres sans se tromper : on fait le **tour de l’arbre** en longeant son contour, en partant de la gauche de la racine. On note un nœud quand on passe à sa **gauche** (préfixe), **sous** lui (infixe) ou à sa **droite** (suffixe). Les numéros donnent l’ordre de visite :
 
-![](../figures/af6056f16699bcd2.svg){ .tikz loading=lazy }
+![](../figures/2dbdfd582b754179.svg){ .tikz loading=lazy }
 
 ### Le parcours en largeur
 
@@ -254,7 +293,7 @@ Les formules récursives découlent directement de la définition « racine $+$ 
 
     et la **hauteur** par :
 
-    $$\texttt{hauteur}(a) = \begin{cases} 0 & \text{si } a \text{ est vide,} \\ 1 + \max\big(\texttt{hauteur}(g),\, \texttt{hauteur}(d)\big) & \text{sinon.} \end{cases}$$
+    $$\texttt{hauteur}(a) = \begin{cases} -1 & \text{si } a \text{ est vide,} \\ 1 + \max\big(\texttt{hauteur}(g),\, \texttt{hauteur}(d)\big) & \text{sinon.} \end{cases}$$
 
 ```python
 def taille(a):
@@ -264,7 +303,7 @@ def taille(a):
 
 def hauteur(a):
     if a is None:                                          # CAS DE BASE : arbre vide
-        return 0
+        return -1
     return 1 + max(hauteur(a.gauche), hauteur(a.droite))   # APPEL RECURSIF x 2, COMBINER
 ```
 
@@ -272,11 +311,11 @@ def hauteur(a):
 
 ??? verifie "Je vérifie"
 
-    `4` et `3` (le plus long chemin, `1`, `3`, `4`, compte trois nœuds). Une feuille seule a une hauteur de `1` avec la convention du cours (on compte les nœuds) ; ce serait `0` en comptant les arêtes.
+    `4` et `2` (le plus long chemin, `1`–`3`–`4`, compte deux arêtes). Une feuille seule a une hauteur de `0` : $1 + \max(-1, -1) = 0$. C’est pour obtenir ce $0$ que l’arbre vide vaut $-1$.
 
 !!! encadre "Au bac — hauteur : et avec l’autre convention ?"
 
-    Si l’énoncé compte les **arêtes**, seul le **cas de base** change : l’arbre vide a pour hauteur $-1$, donc `return -1` au lieu de `return 0`. Ainsi une feuille a bien une hauteur de $1 + \max(-1, -1) = 0$. Lisez toujours la définition donnée par le sujet avant d’écrire `hauteur`.
+    Beaucoup de sujets comptent les **nœuds** (racine seule $\to$ hauteur $1$). Seul le **cas de base** change alors : l’arbre vide a pour hauteur $0$, donc `return 0` au lieu de `return -1`. Ainsi une feuille a bien une hauteur de $1 + \max(0, 0) = 1$. Lisez toujours la définition donnée par le sujet avant d’écrire `hauteur`.
 
 !!! remarque "Remarque"
 
@@ -300,7 +339,7 @@ Un arbre quelconque ne facilite pas la recherche. Mais si l’on **range** les v
 
     Autrement dit : `gauche `$<$` nœud `$\leq$` droite`. Une valeur **égale** à celle du nœud (un doublon) se range donc **à droite** : c’est la convention de tout ce chapitre.
 
-![](../figures/26b42f74d4fa6165.svg){ .tikz loading=lazy }
+![](../figures/08e1ba1adc77bf53.svg){ .tikz loading=lazy }
 
 ### Rechercher une valeur dans un ABR
 
@@ -328,7 +367,7 @@ def recherche(a, x):
 
 !!! encadre "À retenir — le coût d’une recherche dans un ABR"
 
-    La recherche coûte au plus **la hauteur** de l’arbre. Pour un ABR équilibré de $n$ valeurs, cela fait environ $\log_2(n)$ comparaisons : chercher parmi un **million** de valeurs ne demande qu’une **vingtaine** d’étapes ! C’est cette efficacité qui fait des arbres le cœur des **index de bases de données**. Petit bonus : un **parcours infixe** d’un ABR affiche ses valeurs **déjà triées**.
+    La recherche coûte au plus **hauteur $+\,1$** comparaisons (une par profondeur visitée, de $0$ à la hauteur). Pour un ABR équilibré de $n$ valeurs, cela fait environ $\log_2(n)$ comparaisons : chercher parmi un **million** de valeurs ne demande qu’une **vingtaine** d’étapes ! C’est cette efficacité qui fait des arbres le cœur des **index de bases de données**. Petit bonus : un **parcours infixe** d’un ABR affiche ses valeurs **déjà triées**.
 
 <span id="cours-05-11" class="ancre"></span>
 
@@ -347,7 +386,7 @@ Chercher, c’est bien ; mais comment **construire** un ABR ? En y insérant les
     `7` : $7 < 8$ (gauche), $7 > 3$ (droite), $7 > 6$ (droite) : `7` devient le fils droit de `6`.  
     `8` : $8 = 8$, donc à droite (convention), puis $8 < 10$ (gauche) : ce second `8` devient le fils gauche de `10`.
 
-    ![](../figures/4dcbdb56bb91976b.svg){ .tikz loading=lazy }
+    ![](../figures/1d4a7b5e486405d2.svg){ .tikz loading=lazy }
 
     Le parcours infixe donne `1, 3, 6, 7, 8, 8, 10, 14` : toujours trié, doublon compris.
 
@@ -377,7 +416,7 @@ On obtient exactement l’ABR dessiné plus haut.
 
 !!! remarque "Remarque — Coût, et importance de l’ordre d’insertion"
 
-    Comme la recherche, l’insertion coûte au plus **la hauteur** de l’arbre. Mais la forme de l’arbre dépend de l’**ordre** dans lequel on insère : avec `4, 2, 6, 1, 3, 5, 7`, on obtient un arbre équilibré de hauteur $3$ ; avec `1, 2, 3, 4, 5, 6, 7` (déjà trié !), chaque valeur part à droite de la précédente et l’on obtient un arbre « en peigne » de hauteur $7$, aussi lent qu’une simple liste. (Il existe des ABR qui se rééquilibrent tout seuls, comme les arbres AVL ou rouge-noir <span class="horsprog">au-delà du programme</span>.)
+    Comme la recherche, l’insertion coûte au plus **hauteur $+\,1$** comparaisons. Mais la forme de l’arbre dépend de l’**ordre** dans lequel on insère : avec `4, 2, 6, 1, 3, 5, 7`, on obtient un arbre équilibré de hauteur $2$ ; avec `1, 2, 3, 4, 5, 6, 7` (déjà trié !), chaque valeur part à droite de la précédente et l’on obtient un arbre « en peigne » de hauteur $6$, aussi lent qu’une simple liste. (Il existe des ABR qui se rééquilibrent tout seuls, comme les arbres AVL ou rouge-noir <span class="horsprog">au-delà du programme</span>.)
 
 !!! encadre "Au bac — les doublons : lire la convention de l’énoncé"
 
@@ -414,7 +453,7 @@ Et la nature s’y met aussi : à **Baïes** (Italie), un figuier sauvage pousse
 | Nœud / racine / feuille | élément / nœud du sommet / nœud sans fils |
 | Arbre binaire | chaque nœud a **au plus deux** fils (gauche, droit) |
 | Taille | nombre de nœuds : $1 + \texttt{taille}(g) + \texttt{taille}(d)$ |
-| Hauteur | plus long chemin racine$\to$feuille (préciser la **convention** !) |
+| Profondeur, hauteur | en **arêtes** : racine à $0$, hauteur $=$ profondeur max (vide $=-1$) ; lire la **convention** de l’énoncé |
 | Implémentations | classe `Noeud`, ou triplet `(valeur, g, d)`… (vide $=$ `None`) |
 | Parcours profondeur | préfixe / infixe / suffixe (récursifs) |
 | Parcours largeur | niveau par niveau, avec une **file** |
@@ -434,7 +473,7 @@ Et la nature s’y met aussi : à **Baïes** (Italie), un figuier sauvage pousse
 
 - **Oublier le cas de l’arbre vide.** Toute fonction récursive sur un arbre commence par `if a is None:` … *Le réflexe :* l’arbre vide est le cas de base.
 
-- **Confondre taille, hauteur et profondeur.** La **taille** compte les nœuds ; la **hauteur** est la plus longue descente. *Le réflexe :* fixer la **convention** de hauteur (arbre vide $=0$ ici) et s’y tenir.
+- **Confondre taille, hauteur et profondeur.** La **taille** compte les nœuds ; la **hauteur** est la plus longue descente. *Le réflexe :* fixer la **convention** de hauteur (ici en arêtes : racine seule $=0$, arbre vide $=-1$) et s’y tenir.
 
 - **Mélanger les parcours.** **préfixe** (racine avant), **infixe** (racine au milieu), **suffixe** (racine après) ; **largeur** $=$ niveau par niveau avec une **file**.
 
