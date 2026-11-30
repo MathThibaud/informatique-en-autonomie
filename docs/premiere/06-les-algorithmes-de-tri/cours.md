@@ -13,7 +13,7 @@ Prérequis
 :   les boucles `for`/`while`, les tableaux (indices, `len`), et surtout le chapitre **« Algorithmique : le parcours séquentiel »** : patron du parcours, invariant de boucle, coûts linéaire et quadratique. (→ fiches de révision : ch. 4)
 
 Objectifs
-:   comprendre *pourquoi* on trie ; connaître et savoir écrire **deux** algorithmes de tri (sélection, insertion) ; **tracer** leur exécution ; **évaluer leur coût** et les comparer.
+:   comprendre *pourquoi* on trie ; connaître et savoir écrire **deux** algorithmes de tri (sélection, insertion) ; **dérouler** leur exécution à la main ; **évaluer leur coût** et les comparer.
 
 </div>
 

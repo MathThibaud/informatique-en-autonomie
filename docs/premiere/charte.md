@@ -54,7 +54,7 @@ Les assistants d’IA écrivent du code et des explications, souvent bien, parfo
 
 !!! encadre "Pourquoi ces règles"
 
-    - Un assistant répond avec la même assurance quand il a raison et quand il a tort. Savoir **vérifier** une réponse (la tester, la tracer, la comparer au cours) est précisément une compétence de ce cours : c’est le sens des exercices <span class="ia ia-vert" title="IA intégrée : l'exercice s'appuie sur une réponse d'IA"></span>.
+    - Un assistant répond avec la même assurance quand il a raison et quand il a tort. Savoir **vérifier** une réponse (la tester, la dérouler à la main, la comparer au cours) est précisément une compétence de ce cours : c’est le sens des exercices <span class="ia ia-vert" title="IA intégrée : l'exercice s'appuie sur une réponse d'IA"></span>.
 
     - Les évaluations, puis les épreuves du bac en Terminale, se passent **sans aucun outil**. S’entraîner avec une aide que vous n’aurez pas le jour J, c’est se préparer à une autre épreuve que la vôtre.
 

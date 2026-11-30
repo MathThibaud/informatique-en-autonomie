@@ -528,7 +528,7 @@ Depuis la Première, vous connaissez deux façons de ranger des données : la **
 
 Piles et files ne sont pas des curiosités isolées : ce sont les **outils de base** de la fin de l’année.
 
-- Au **bac**, on vous donne l’**interface** d’une pile ou d’une file et l’on demande de **tracer** une suite d’opérations, de **choisir** la bonne structure pour un problème, ou d’**écrire un court algorithme** qui n’utilise que ces méthodes — rarement de reprogrammer la structure elle-même.
+- Au **bac**, on vous donne l’**interface** d’une pile ou d’une file et l’on demande de **dérouler** une suite d’opérations, de **choisir** la bonne structure pour un problème, ou d’**écrire un court algorithme** qui n’utilise que ces méthodes — rarement de reprogrammer la structure elle-même.
 
 !!! curieux "Pour les curieux (facultatif) — Un peu d’histoire"
 

@@ -30,7 +30,7 @@
 
 - **« Compléter »** : ne recopier que les lignes à trous, avec leur numéro.
 
-- **Tester mentalement** sur un petit exemple *et* sur un cas limite (liste vide, un seul élément, valeurs négatives), puis **tracer** les variables dans un tableau.
+- **Tester mentalement** sur un petit exemple *et* sur un cas limite (liste vide, un seul élément, valeurs négatives), puis **dérouler** les variables dans un tableau.
 
 **Exemple corrigé.** « Écrire une fonction `maximum(tab)` qui renvoie le plus grand élément d’une liste non vide d’entiers. »
 

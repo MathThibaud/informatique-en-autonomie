@@ -666,7 +666,7 @@ class Converter:
                       '\n\n' + I('<span class="routine">▷ Avant de coder.</span>') +
                       " Écrire trois appels attendus sous forme d'\\texttt{assert} : un cas "
                       "\\textbf{normal}, un cas \\textbf{limite}, un cas \\textbf{piège}.\n\n")
-        for nm, mot in (('etagetracer', 'tracer'), ('etageexpliquer', 'expliquer'), ('etageecrire', 'écrire')):
+        for nm, mot in (('etagederouler', 'dérouler'), ('etagetracer', 'dérouler'), ('etageexpliquer', 'expliquer'), ('etageecrire', 'écrire')):
             s = sub_macro(s, nm, 0, 0, lambda o, a, st, mot=mot:
                           ' ' + I('<span class="etage">%s</span>' % mot))
         s = sub_macro(s, 'unephrase', 0, 0, lambda o, a, st:
@@ -1340,5 +1340,5 @@ HANDLED = {'ancre', 'exref', 'coursretour', 'corrref', 'enoncref', 'titrecours',
            'autoposcases', 'afficherCoupsDePouce', 'arraystretch', 'aocurl_',
            'avantexercice', 'apresdefinitionslocales', 'fichedechapitre', 'reponsessetester',
            'duree', 'essentiel', 'erreurfrequente', 'retouractivite', 'renvoipage', 'fichesprerequis',
-           'jepredis', 'jeverifie', 'troisappels', 'etagetracer', 'etageexpliquer', 'etageecrire',
+           'jepredis', 'jeverifie', 'troisappels', 'etagederouler', 'etagetracer', 'etageexpliquer', 'etageecrire',
            'unephrase', 'baremeunephrase'}

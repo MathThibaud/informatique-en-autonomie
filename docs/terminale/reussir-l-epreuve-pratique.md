@@ -30,11 +30,11 @@
 
 - **Respecter la signature** imposée (nom de la fonction, paramètres, valeur renvoyée) : les tests de l’examinateur l’appellent telle quelle.
 
-- **`return`, pas `print`** : une fonction renvoie son résultat ; un `print` sert seulement à tracer, et on le retire ensuite.
+- **`return`, pas `print`** : une fonction renvoie son résultat ; un `print` sert seulement à suivre l’exécution, et on le retire ensuite.
 
 - **Tester** avec `assert` sur un cas courant *et* sur les cas limites (liste vide, un seul élément, élément absent, arbre vide `None`), en calculant le résultat attendu **à la main**.
 
-- **Corriger un code fourni** : exécuter, lire le message d’erreur de bas en haut (type, puis ligne), trouver le plus petit exemple qui échoue, tracer les variables jusqu’à la première valeur inattendue, corriger **une seule chose**, puis relancer **tous** les tests.
+- **Corriger un code fourni** : exécuter, lire le message d’erreur de bas en haut (type, puis ligne), trouver le plus petit exemple qui échoue, suivre les variables jusqu’à la première valeur inattendue, corriger **une seule chose**, puis relancer **tous** les tests.
 
 !!! remarque "Remarque — À l’appel professeur"
 
