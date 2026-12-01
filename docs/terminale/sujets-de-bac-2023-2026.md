@@ -1,6 +1,6 @@
 # Sujets de bac (2023-2026)
 
-Voici les sujets complets de l’épreuve écrite de NSI (3 h 30) des sessions 2023 à 2026, classés par ordre chronologique : session par session, puis dans l’ordre du calendrier des épreuves. Les exercices des feuilles marqués « d’après … » en sont des extraits : un renvoi « sujet complet » y mène au sujet entier. En 2023, l’écrit était noté sur 12 points (sur 20 ensuite). Le texte officiel est reproduit tel quel ; quand le sujet contient une erreur, un encadré rouge la signale (il ne donne jamais la réponse), et un encadré bleu signale un correctif officiel déjà appliqué. Pour une partie des sujets, un corrigé, dont le code et les requêtes ont été vérifiés par exécution, est proposé en fin de livre. Sujets officiels : ministère de l’Éducation nationale (éduscol), sessions 2023 à 2026, réutilisés selon la Licence ouverte Etalab 2.0 (<https://github.com/etalab/licence-ouverte/blob/master/LO.md>).
+Voici les sujets complets de l’épreuve écrite de NSI (3 h 30) des sessions 2023 à 2026, classés par ordre chronologique : session par session, puis dans l’ordre du calendrier des épreuves. Les exercices des feuilles marqués « d’après … » en sont des extraits : un renvoi « sujet complet » y mène au sujet entier. En 2023, l’écrit était noté sur 12 points (sur 20 ensuite). Le texte officiel est reproduit tel quel ; quand le sujet contient une erreur, un encadré rouge la signale (il ne donne jamais la réponse), et un encadré bleu signale un correctif officiel déjà appliqué. Chaque sujet a son corrigé en fin de livre ; le code et les requêtes y ont été vérifiés par exécution. Sujets officiels : ministère de l’Éducation nationale (éduscol), sessions 2023 à 2026, réutilisés selon la Licence ouverte Etalab 2.0 (<https://github.com/etalab/licence-ouverte/blob/master/LO.md>).
 
 ### Session 2023
 
@@ -26,7 +26,7 @@ Voici les sujets complets de l’épreuve écrite de NSI (3 h 30) des sessions
 
 - [Polynésie, jour 2](#sb-2023-Polynesie-J2) [(23-NSIJ2PO1)](#sb-2023-Polynesie-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2023-Polynesie-J2-corr)
 
-- [Métropole, jour 1](#sb-2023-Metropole-J1) [(23-NSIJ1ME1)](#sb-2023-Metropole-J1)
+- [Métropole, jour 1](#sb-2023-Metropole-J1) [(23-NSIJ1ME1)](#sb-2023-Metropole-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2023-Metropole-J1-corr)
 
 - [Métropole, jour 2](#sb-2023-Metropole-J2) [(23-NSIJ2ME1)](#sb-2023-Metropole-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2023-Metropole-J2-corr)
 
@@ -48,65 +48,65 @@ Voici les sujets complets de l’épreuve écrite de NSI (3 h 30) des sessions
 
 - [Sujet zéro B 2024](#sb-2024-SujetZero-B) [(Sujet 0.B (2024))](#sb-2024-SujetZero-B) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-SujetZero-B-corr)
 
-- [Amérique du Nord, jour 1](#sb-2024-AmeriqueNord-J1) [(24-NSIJ1AN1)](#sb-2024-AmeriqueNord-J1)
+- [Amérique du Nord, jour 1](#sb-2024-AmeriqueNord-J1) [(24-NSIJ1AN1)](#sb-2024-AmeriqueNord-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-AmeriqueNord-J1-corr)
 
-- [Amérique du Nord, jour 2](#sb-2024-AmeriqueNord-J2) [(24-NSIJ2AN1)](#sb-2024-AmeriqueNord-J2)
+- [Amérique du Nord, jour 2](#sb-2024-AmeriqueNord-J2) [(24-NSIJ2AN1)](#sb-2024-AmeriqueNord-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-AmeriqueNord-J2-corr)
 
-- [Centres étrangers (groupe 1), sujet bis](#sb-2024-CentresEtrangers-Bis) [(24-NSIG11BIS)](#sb-2024-CentresEtrangers-Bis)
+- [Centres étrangers (groupe 1), sujet bis](#sb-2024-CentresEtrangers-Bis) [(24-NSIG11BIS)](#sb-2024-CentresEtrangers-Bis) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-CentresEtrangers-Bis-corr)
 
-- [Centres étrangers (groupe 1), jour 1](#sb-2024-CentresEtrangers-J1) [(24-NSIJ1G11)](#sb-2024-CentresEtrangers-J1)
+- [Centres étrangers (groupe 1), jour 1](#sb-2024-CentresEtrangers-J1) [(24-NSIJ1G11)](#sb-2024-CentresEtrangers-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-CentresEtrangers-J1-corr)
 
-- [Centres étrangers, jour 2](#sb-2024-CentresEtrangers-J2) [(24-NSIJ2G11)](#sb-2024-CentresEtrangers-J2)
+- [Centres étrangers, jour 2](#sb-2024-CentresEtrangers-J2) [(24-NSIJ2G11)](#sb-2024-CentresEtrangers-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-CentresEtrangers-J2-corr)
 
-- [Asie, jour 1](#sb-2024-Asie-J1) [(24-NSIJ1JA1)](#sb-2024-Asie-J1)
+- [Asie, jour 1](#sb-2024-Asie-J1) [(24-NSIJ1JA1)](#sb-2024-Asie-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Asie-J1-corr)
 
-- [Asie, jour 2](#sb-2024-Asie-J2) [(24-NSIJ2JA1)](#sb-2024-Asie-J2)
+- [Asie, jour 2](#sb-2024-Asie-J2) [(24-NSIJ2JA1)](#sb-2024-Asie-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Asie-J2-corr)
 
-- [Polynésie, jour 1](#sb-2024-Polynesie-J1) [(24-NSIJ1PO1)](#sb-2024-Polynesie-J1)
+- [Polynésie, jour 1](#sb-2024-Polynesie-J1) [(24-NSIJ1PO1)](#sb-2024-Polynesie-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Polynesie-J1-corr)
 
-- [Polynésie, jour 2](#sb-2024-Polynesie-J2) [(24-NSIJ2PO1)](#sb-2024-Polynesie-J2)
+- [Polynésie, jour 2](#sb-2024-Polynesie-J2) [(24-NSIJ2PO1)](#sb-2024-Polynesie-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Polynesie-J2-corr)
 
-- [Métropole, jour 1](#sb-2024-Metropole-J1) [(24-NSIJ1ME1)](#sb-2024-Metropole-J1)
+- [Métropole, jour 1](#sb-2024-Metropole-J1) [(24-NSIJ1ME1)](#sb-2024-Metropole-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Metropole-J1-corr)
 
-- [Métropole, jour 2](#sb-2024-Metropole-J2) [(24-NSIJ2ME1)](#sb-2024-Metropole-J2)
+- [Métropole, jour 2](#sb-2024-Metropole-J2) [(24-NSIJ2ME1)](#sb-2024-Metropole-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Metropole-J2-corr)
 
-- [Métropole (remplacement, septembre), jour 1](#sb-2024-MetropoleRemplacement-J1) [(24-NSIJ1ME3)](#sb-2024-MetropoleRemplacement-J1)
+- [Métropole (remplacement, septembre), jour 1](#sb-2024-MetropoleRemplacement-J1) [(24-NSIJ1ME3)](#sb-2024-MetropoleRemplacement-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-MetropoleRemplacement-J1-corr)
 
-- [Métropole (remplacement), jour 2](#sb-2024-MetropoleRemplacement-J2) [(24-NSIJ2ME3)](#sb-2024-MetropoleRemplacement-J2)
+- [Métropole (remplacement), jour 2](#sb-2024-MetropoleRemplacement-J2) [(24-NSIJ2ME3)](#sb-2024-MetropoleRemplacement-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-MetropoleRemplacement-J2-corr)
 
 ### Session 2025
 
-- [Amérique du Nord, jour 1](#sb-2025-AmeriqueNord-J1) [(25-NSIJ1AN1)](#sb-2025-AmeriqueNord-J1)
+- [Amérique du Nord, jour 1](#sb-2025-AmeriqueNord-J1) [(25-NSIJ1AN1)](#sb-2025-AmeriqueNord-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-AmeriqueNord-J1-corr)
 
-- [Amérique du Nord, jour 2](#sb-2025-AmeriqueNord-J2) [(25-NSIJ2AN1)](#sb-2025-AmeriqueNord-J2)
+- [Amérique du Nord, jour 2](#sb-2025-AmeriqueNord-J2) [(25-NSIJ2AN1)](#sb-2025-AmeriqueNord-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-AmeriqueNord-J2-corr)
 
-- [Centres étrangers (groupe 1), jour 1](#sb-2025-CentresEtrangers-J1) [(25-NSIJ1G11)](#sb-2025-CentresEtrangers-J1)
+- [Centres étrangers (groupe 1), jour 1](#sb-2025-CentresEtrangers-J1) [(25-NSIJ1G11)](#sb-2025-CentresEtrangers-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-CentresEtrangers-J1-corr)
 
-- [Centres étrangers (groupe 1), jour 2](#sb-2025-CentresEtrangers-J2) [(25-NSIJ2G11)](#sb-2025-CentresEtrangers-J2)
+- [Centres étrangers (groupe 1), jour 2](#sb-2025-CentresEtrangers-J2) [(25-NSIJ2G11)](#sb-2025-CentresEtrangers-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-CentresEtrangers-J2-corr)
 
-- [Asie, jour 1](#sb-2025-Asie-J1) [(25-NSIJ1JA1)](#sb-2025-Asie-J1)
+- [Asie, jour 1](#sb-2025-Asie-J1) [(25-NSIJ1JA1)](#sb-2025-Asie-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Asie-J1-corr)
 
-- [Asie, jour 2](#sb-2025-Asie-J2) [(25-NSIJ2JA1)](#sb-2025-Asie-J2)
+- [Asie, jour 2](#sb-2025-Asie-J2) [(25-NSIJ2JA1)](#sb-2025-Asie-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Asie-J2-corr)
 
-- [Polynésie, jour 1](#sb-2025-Polynesie-J1) [(25-NSIJ1PO1)](#sb-2025-Polynesie-J1)
+- [Polynésie, jour 1](#sb-2025-Polynesie-J1) [(25-NSIJ1PO1)](#sb-2025-Polynesie-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Polynesie-J1-corr)
 
-- [Polynésie, jour 2](#sb-2025-Polynesie-J2) [(25-NSIJ2PO1)](#sb-2025-Polynesie-J2)
+- [Polynésie, jour 2](#sb-2025-Polynesie-J2) [(25-NSIJ2PO1)](#sb-2025-Polynesie-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Polynesie-J2-corr)
 
-- [Métropole, jour 1](#sb-2025-Metropole-J1) [(25-NSIJ1ME1)](#sb-2025-Metropole-J1)
+- [Métropole, jour 1](#sb-2025-Metropole-J1) [(25-NSIJ1ME1)](#sb-2025-Metropole-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Metropole-J1-corr)
 
-- [Métropole, jour 2](#sb-2025-Metropole-J2) [(25-NSIJ2ME1)](#sb-2025-Metropole-J2)
+- [Métropole, jour 2](#sb-2025-Metropole-J2) [(25-NSIJ2ME1)](#sb-2025-Metropole-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Metropole-J2-corr)
 
-- [Pays étrangers, sujet PE2](#sb-2025-PaysEtrangers-PE2) [(25-NSIPE2)](#sb-2025-PaysEtrangers-PE2)
+- [Pays étrangers, sujet PE2](#sb-2025-PaysEtrangers-PE2) [(25-NSIPE2)](#sb-2025-PaysEtrangers-PE2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-PaysEtrangers-PE2-corr)
 
 - [Pays étrangers (sujet 4)](#sb-2025-PaysEtrangers-PE4) [(25-NSIPE4)](#sb-2025-PaysEtrangers-PE4) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-PaysEtrangers-PE4-corr)
 
-- [Métropole (remplacement), jour 1](#sb-2025-MetropoleRemplacement-J1) [(25-NSIJ1ME3)](#sb-2025-MetropoleRemplacement-J1)
+- [Métropole (remplacement), jour 1](#sb-2025-MetropoleRemplacement-J1) [(25-NSIJ1ME3)](#sb-2025-MetropoleRemplacement-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-MetropoleRemplacement-J1-corr)
 
-- [Métropole (remplacement), jour 2](#sb-2025-MetropoleRemplacement-J2) [(25-NSIJ2ME3)](#sb-2025-MetropoleRemplacement-J2)
+- [Métropole (remplacement), jour 2](#sb-2025-MetropoleRemplacement-J2) [(25-NSIJ2ME3)](#sb-2025-MetropoleRemplacement-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-MetropoleRemplacement-J2-corr)
 
-- [Nouvelle-Calédonie, jour 1](#sb-2025-NouvelleCaledonie-J1) [(25-NSIJ1NC1)](#sb-2025-NouvelleCaledonie-J1)
+- [Nouvelle-Calédonie, jour 1](#sb-2025-NouvelleCaledonie-J1) [(25-NSIJ1NC1)](#sb-2025-NouvelleCaledonie-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-NouvelleCaledonie-J1-corr)
 
-- [Nouvelle-Calédonie, jour 2](#sb-2025-NouvelleCaledonie-J2) [(25-NSIJ2NC1)](#sb-2025-NouvelleCaledonie-J2)
+- [Nouvelle-Calédonie, jour 2](#sb-2025-NouvelleCaledonie-J2) [(25-NSIJ2NC1)](#sb-2025-NouvelleCaledonie-J2) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-NouvelleCaledonie-J2-corr)
 
 - [Amérique du Sud, jour 1](#sb-2025-AmeriqueSud-J1) [(25-NSIJ1AS1)](#sb-2025-AmeriqueSud-J1) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-AmeriqueSud-J1-corr)
 
@@ -5360,11 +5360,11 @@ def ordonancement(liste_proc):
 
 <span id="sb-2023-Metropole-J1" class="ancre"></span> Référence 23-NSIJ1ME1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2023-Metropole-J1-1) (3 points) : La notion de base de données relationnelle et le langage SQL
+- [Exercice 1](#sb-2023-Metropole-J1-1) (3 points) : La notion de base de données relationnelle et le langage SQL [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2023-Metropole-J1-c1)
 
-- [Exercice 2](#sb-2023-Metropole-J1-2) (3 points) : Les réseaux
+- [Exercice 2](#sb-2023-Metropole-J1-2) (3 points) : Les réseaux [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2023-Metropole-J1-c2)
 
-- [Exercice 3](#sb-2023-Metropole-J1-3) (6 points)
+- [Exercice 3](#sb-2023-Metropole-J1-3) (6 points) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2023-Metropole-J1-c3)
 
 <span id="sb-2023-Metropole-J1-1" class="ancre"></span>
 
@@ -5446,7 +5446,7 @@ Figure 1 – Extrait de la relation `Meubles`
 
 Le réseau d’une entreprise dispose de quatre sites (SiteA, SiteB, SiteC et SiteD) et de cinq routeurs (R1, R2, R3, R4 et R5). La figure 1 en donne une représentation.
 
-![](figures/51406e35fb8de610.svg){ .tikz loading=lazy }  
+![](figures/e23b57ee13594e47.svg){ .tikz loading=lazy }  
 Figure 1 – Représentation du réseau de l’entreprise
 
 1.  Justifier brièvement que ce réseau sera encore fonctionnel même si l’une des liaisons (Liaison1, Liaison2, …, Liaison6) est coupée.
@@ -11048,11 +11048,11 @@ Un élève décide de créer une application d’annuaire pour sa classe. On pou
 
 <span id="sb-2024-AmeriqueNord-J1" class="ancre"></span> Référence 24-NSIJ1AN1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-AmeriqueNord-J1-1) (6 points) : La programmation Python, la programmation orientée objet, les structures de données (file), l’ordonnancement et l’interblocage
+- [Exercice 1](#sb-2024-AmeriqueNord-J1-1) (6 points) : La programmation Python, la programmation orientée objet, les structures de données (file), l’ordonnancement et l’interblocage [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-AmeriqueNord-J1-c1)
 
-- [Exercice 2](#sb-2024-AmeriqueNord-J1-2) (6 points) : Les graphes
+- [Exercice 2](#sb-2024-AmeriqueNord-J1-2) (6 points) : Les graphes [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-AmeriqueNord-J1-c2)
 
-- [Exercice 3](#sb-2024-AmeriqueNord-J1-3) (8 points) : La programmation Python, la modularité, les bases de données relationnelles et les requêtes SQL
+- [Exercice 3](#sb-2024-AmeriqueNord-J1-3) (8 points) : La programmation Python, la modularité, les bases de données relationnelles et les requêtes SQL [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-AmeriqueNord-J1-c3)
 
 <span id="sb-2024-AmeriqueNord-J1-1" class="ancre"></span>
 
@@ -11163,7 +11163,7 @@ Par exemple, avec les processus suivants
 
 On obtient le chronogramme ci-dessous :
 
-![](figures/12b389ec13755b03.svg){ .tikz loading=lazy }
+![](figures/b6dba1bd92538fb2.svg){ .tikz loading=lazy }
 
 Figure 1. Chronogramme pour les processus A, B, C et D
 
@@ -11181,7 +11181,7 @@ depart_proc = {0: p1, 1: p3, 2: p2, 3: p4}
 
 - Recopier et compléter sur votre copie le chronogramme ci-dessous pour les processus `p1`, `p2`, `p3` et `p4`.
 
-![](figures/e4afe903007ee83b.svg){ .tikz loading=lazy }
+![](figures/23df1896e9ffc1d7.svg){ .tikz loading=lazy }
 
 Figure 2. Chronogramme pour les processus p1, p2, p3 et p4
 
@@ -11692,11 +11692,11 @@ Une requête sur la table `flashcard` affiche l’enregistrement suivant :
 
 <span id="sb-2024-AmeriqueNord-J2" class="ancre"></span> Référence 24-NSIJ2AN1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-AmeriqueNord-J2-1) (6 points) : Les algorithmes de tri et la programmation en Python
+- [Exercice 1](#sb-2024-AmeriqueNord-J2-1) (6 points) : Les algorithmes de tri et la programmation en Python [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-AmeriqueNord-J2-c1)
 
-- [Exercice 2](#sb-2024-AmeriqueNord-J2-2) (6 points) : Le langage SQL et les bases de données
+- [Exercice 2](#sb-2024-AmeriqueNord-J2-2) (6 points) : Le langage SQL et les bases de données [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-AmeriqueNord-J2-c2)
 
-- [Exercice 3](#sb-2024-AmeriqueNord-J2-3) (8 points) : La programmation objet, les structures de données, les réseaux et l’architecture matérielle
+- [Exercice 3](#sb-2024-AmeriqueNord-J2-3) (8 points) : La programmation objet, les structures de données, les réseaux et l’architecture matérielle [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-AmeriqueNord-J2-c3)
 
 <span id="sb-2024-AmeriqueNord-J2-1" class="ancre"></span>
 
@@ -11724,7 +11724,7 @@ Pour réaliser ce découpage en tiers, on considère l’entier k défini par l�
 
 et on considère les indices intermédiaires i+k et j-k.
 
-![](figures/ad00ebf1bf6343b7.svg){ .tikz loading=lazy }
+![](figures/6895f81654bef417.svg){ .tikz loading=lazy }
 
 Voici le code partiel de l’algorithme du tri de Stooge en Python qui trie donc les éléments d’un tableau par ordre croissant.
 
@@ -11751,7 +11751,7 @@ Soit l’appel `triStooge(A, 0, 5)` avec `A = [5, 6, 4, 2, 3, 1]`.
 
 La figure ci-dessous présente l’arbre (incomplet) des appels récursifs effectués depuis l’appel `triStooge(A, 0, 5)`.
 
-![](figures/3304a86765ffb2a7.svg){ .tikz loading=lazy }  
+![](figures/edefa250b2dc9dcf.svg){ .tikz loading=lazy }  
 Figure 1. Arbre des appels récursifs pour triStooge(A, 0, 5)
 
 1.  Dénombrer le nombre d’appels récursifs effectués lors du tri sans compter l’appel initial.
@@ -12019,7 +12019,7 @@ class Blockchain:
 
 1.  La figure 1 représente les trois premiers blocs d’une Blockchain. Expliquer pourquoi la valeur de l’attribut `bloc_precedent` du bloc0 est `None`.
 
-![](figures/3e99e74029693f6b.svg){ .tikz loading=lazy }  
+![](figures/6009283280bfe03d.svg){ .tikz loading=lazy }  
 Figure 1. Blockchain
 
 1.  Donner la valeur de l’attribut `bloc_precedent` du bloc1 afin que celui-ci soit lié au bloc0.
@@ -12129,11 +12129,11 @@ Dans la suite de l’exercice, on considère que tous les utilisateurs cherchent
 
 <span id="sb-2024-CentresEtrangers-Bis" class="ancre"></span> Référence 24-NSIG11BIS — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-CentresEtrangers-Bis-1) (6 points) : Les listes de listes ainsi que la programmation orientée objet
+- [Exercice 1](#sb-2024-CentresEtrangers-Bis-1) (6 points) : Les listes de listes ainsi que la programmation orientée objet [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-CentresEtrangers-Bis-c1)
 
-- [Exercice 2](#sb-2024-CentresEtrangers-Bis-2) (6 points)
+- [Exercice 2](#sb-2024-CentresEtrangers-Bis-2) (6 points) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-CentresEtrangers-Bis-c2)
 
-- [Exercice 3](#sb-2024-CentresEtrangers-Bis-3) (8 points) : La programmation Python (listes), le traitement de données en table et les bases de données relationnelles
+- [Exercice 3](#sb-2024-CentresEtrangers-Bis-3) (8 points) : La programmation Python (listes), le traitement de données en table et les bases de données relationnelles [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-CentresEtrangers-Bis-c3)
 
 \newcount
 \derniernum 
@@ -12267,7 +12267,7 @@ On rappelle qu’un réseau d’adresse 192.168.0.0 et de masque 255.255.0.0 cou
 
 Les réseaux sont agencés comme indiqués sur la figure 1, et interconnectés par trois routeurs R1 à R3. Les deux adresses IP de R2 sont indiquées, ainsi que l’une des deux adresses de R1 et l’une des deux adresses de R3.
 
-![](figures/6fc0a71e44540437.svg){ .tikz loading=lazy }  
+![](figures/e0ac9a9c80d2dd9c.svg){ .tikz loading=lazy }  
 Figure 1. Quatre réseaux interconnectés par trois routeurs.
 
 1.  Choisir les deux adresses IP manquantes pour R1 dans le réseau A pour R3 dans le réseau B. Prendre la plus petite adresse IP disponible qui convienne à chaque fois.
@@ -12303,7 +12303,7 @@ Table de routage de R3 :
 
 Afin de désengorger le réseau, un quatrième routeur (R4) est ajouté (Figure 2) et ses adresses IP sont connues.
 
-![](figures/d597524678ca5812.svg){ .tikz loading=lazy }  
+![](figures/29d9c23fc64688bb.svg){ .tikz loading=lazy }  
 Figure 2. Les réseaux sont maintenant reliés par quatre routeurs.
 
 Initialement, la table de routage de R4 est :
@@ -12455,7 +12455,7 @@ On appelle **dénivelé cumulé positif** d’une trace des dénivelés pour les
 
     (mineur) il manque « la somme » dans la première définition : le dénivelé cumulé positif est *la somme* des dénivelés des segments dont le dénivelé est positif (la figure compte d’ailleurs aussi le segment de dénivelé 0 dans le positif : $20 + 30 + 0 + 40$, sans incidence sur la somme).
 
-![](figures/52cc52c1b6f17eba.svg){ .tikz loading=lazy }  
+![](figures/eb13cee3cef9e43e.svg){ .tikz loading=lazy }  
 Figure 1. Calcul des dénivelés cumulés positif (pointillés épais) et négatif (traits pleins fins).
 
 1.  Donner le code de la fonction `denivele` qui prend en paramètre une liste d’altitudes et renvoie un tuple contenant le dénivelé cumulé positif et le dénivelé cumulé négatif, qui sont tous deux des nombres positifs :
@@ -12503,7 +12503,7 @@ avec $R$ le rayon de la Terre en mètres (on pourra prendre 6371000 m), tous les
 
 - En utilisant le théorème de Pythagore, proposer le code d’une fonction `distance_precise(p1: dict, p2: dict)` qui tient en plus compte de l’altitude des deux points pour le calcul de la distance (voir Figure 2).
 
-![](figures/0e57b431ade66234.svg){ .tikz loading=lazy }  
+![](figures/ffdc42b3a8fd90c0.svg){ .tikz loading=lazy }  
 Figure 2. Calcul de la distance en tenant compte de l’altitude.
 
 **Partie B**
@@ -12586,11 +12586,11 @@ N.B. : on rappelle que si `c` est une colonne d’une relation contenant des don
 
 <span id="sb-2024-CentresEtrangers-J1" class="ancre"></span> Référence 24-NSIJ1G11 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-CentresEtrangers-J1-1) (6 points) : La programmation Python, la programmation dynamique, les graphes et les réseaux
+- [Exercice 1](#sb-2024-CentresEtrangers-J1-1) (6 points) : La programmation Python, la programmation dynamique, les graphes et les réseaux [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-CentresEtrangers-J1-c1)
 
-- [Exercice 2](#sb-2024-CentresEtrangers-J1-2) (6 points) : Les réseaux et les protocoles de routage
+- [Exercice 2](#sb-2024-CentresEtrangers-J1-2) (6 points) : Les réseaux et les protocoles de routage [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-CentresEtrangers-J1-c2)
 
-- [Exercice 3](#sb-2024-CentresEtrangers-J1-3) (8 points) : La programmation Python, la programmation orientée objet, les bases de données relationnelles et les requêtes SQL
+- [Exercice 3](#sb-2024-CentresEtrangers-J1-3) (8 points) : La programmation Python, la programmation orientée objet, les bases de données relationnelles et les requêtes SQL [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-CentresEtrangers-J1-c3)
 
 <span id="sb-2024-CentresEtrangers-J1-1" class="ancre"></span>
 
@@ -12602,7 +12602,7 @@ On cherche à lutter contre un virus informatique qui essaie de contourner les p
 
 On considère le réseau informatique suivant, composé de 5 ordinateurs numérotés : 0, 1, 2, 3 et 4.
 
-![](figures/4b93e9182f0a4d67.svg){ .tikz loading=lazy }  
+![](figures/a15b70996ccb59de.svg){ .tikz loading=lazy }  
 *Figure 1. Réseau informatique*
 
 1.  On représente ce réseau informatique par un graphe que l’on stocke sous forme de listes de voisins. Compléter la définition de la variable `voisins`.
@@ -12673,7 +12673,7 @@ L’adresse IPv4 dont tous les bits de la partie « machine » sont à 1 est a
 
 On considère le réseau représenté ci-dessous :
 
-![](figures/dbf722de0296760c.svg){ .tikz loading=lazy }
+![](figures/9eee8172beec5acf.svg){ .tikz loading=lazy }
 
 **Partie A : Adresses IP**
 
@@ -13019,11 +13019,11 @@ donne comme résultat `[’Bonjour’, ’le’, ’monde’]`
 
 <span id="sb-2024-CentresEtrangers-J2" class="ancre"></span> Référence 24-NSIJ2G11 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-CentresEtrangers-J2-1) (6 points) : La programmation en Python en général, la programmation orientée objet et la récursivité
+- [Exercice 1](#sb-2024-CentresEtrangers-J2-1) (6 points) : La programmation en Python en général, la programmation orientée objet et la récursivité [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-CentresEtrangers-J2-c1)
 
-- [Exercice 2](#sb-2024-CentresEtrangers-J2-2) (6 points) : La programmation objet, la récursivité, les arbres binaires et les systèmes d’exploitation
+- [Exercice 2](#sb-2024-CentresEtrangers-J2-2) (6 points) : La programmation objet, la récursivité, les arbres binaires et les systèmes d’exploitation [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-CentresEtrangers-J2-c2)
 
-- [Exercice 3](#sb-2024-CentresEtrangers-J2-3) (8 points) : Le codage binaire, les bases de données relationnelles et les requêtes SQL
+- [Exercice 3](#sb-2024-CentresEtrangers-J2-3) (8 points) : Le codage binaire, les bases de données relationnelles et les requêtes SQL [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-CentresEtrangers-J2-c3)
 
 <span id="sb-2024-CentresEtrangers-J2-1" class="ancre"></span>
 
@@ -13352,7 +13352,7 @@ On considère que chacune des quatre aptitudes aurait pu être codée par une ch
 
 On considère maintenant la base de données relationnelle suivante :
 
-![](figures/2895a987ea288ba7.svg){ .tikz loading=lazy }
+![](figures/e07646bed4f93634.svg){ .tikz loading=lazy }
 
 Figure 1. Schéma relationnel
 
@@ -13819,11 +13819,11 @@ WHERE a.jour = '2024-03-27';
 
 <span id="sb-2024-Asie-J1" class="ancre"></span> Référence 24-NSIJ1JA1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-Asie-J1-1) (6 points) : La programmation Python, la programmation orientée objet et l’algorithmique
+- [Exercice 1](#sb-2024-Asie-J1-1) (6 points) : La programmation Python, la programmation orientée objet et l’algorithmique [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Asie-J1-c1)
 
-- [Exercice 2](#sb-2024-Asie-J1-2) (6 points) : Les graphes, la programmation, la structure de pile et l’algorithmique des graphes
+- [Exercice 2](#sb-2024-Asie-J1-2) (6 points) : Les graphes, la programmation, la structure de pile et l’algorithmique des graphes [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Asie-J1-c2)
 
-- [Exercice 3](#sb-2024-Asie-J1-3) (8 points) : La programmation Python, la programmation orientée objet, les bases de données relationnelles et les requêtes SQL
+- [Exercice 3](#sb-2024-Asie-J1-3) (8 points) : La programmation Python, la programmation orientée objet, les bases de données relationnelles et les requêtes SQL [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Asie-J1-c3)
 
 <span id="sb-2024-Asie-J1-1" class="ancre"></span>
 
@@ -13877,7 +13877,7 @@ On souhaite modéliser une rue par une liste d’objets de type `Maison`. Cette 
 1.  Recopier le schéma ci-dessous et le compléter pour donner une représentation graphique de la situation créée par :  
     `creation_rue([0, 2, 3, 4, 5, 7, 9, 10.5, 11.5])`
 
-![](figures/493059a45764b47f.svg){ .tikz .tikz-inline loading=lazy }  
+![](figures/c9961ceb9718b700.svg){ .tikz .tikz-inline loading=lazy }  
 Figure 3. Axe pour représenter le problème avec 9 maisons
 
 1.  Compléter le code donné ci-dessous de la fonction `creation_rue`.
@@ -13950,7 +13950,7 @@ Une amélioration est possible et la société qui pose les antennes souhaite im
 
 1.  On considère la rue composée des maisons situées aux abscisses `[0, 2, 3, 4, 5, 7, 9, 10.5, 11.5]`. Recopier et compléter le schéma ci-dessous en indiquant l’emplacement des antennes selon cette nouvelle stratégie. On suppose que le rayon d’action est toujours 2.
 
-![](figures/493059a45764b47f.svg){ .tikz .tikz-inline loading=lazy }  
+![](figures/c9961ceb9718b700.svg){ .tikz .tikz-inline loading=lazy }  
 Figure 4. Axe pour représenter le résultat de la nouvelle stratégie
 
 1.  Cet algorithme étant *a priori* plus économe en antennes, proposer une fonction `strategie_2`, sur le modèle de `strategie_1` qui implémente cette nouvelle stratégie.
@@ -14011,7 +14011,7 @@ La figure 1 représente les différentes tâches et les dépendances entre ces t
 
 Par exemple, il y a une flèche sur l’arc qui part du sommet d’étiquette (l) et qui atteint le sommet d’étiquette (m) car il faut avoir réalisé la tâche “Verser l’eau mélangée à la levure dans le puits.” (l) avant de pouvoir réaliser la tâche “Pétrir jusqu’à obtenir une pâte homogène.” (m).
 
-![](figures/e838313cab261adc.svg){ .tikz loading=lazy }  
+![](figures/69bdb07f4c88e239.svg){ .tikz loading=lazy }  
 Figure 1. Recette du pain : tâches à effectuer avec leurs dépendances
 
 - Dire, sans justifier, s’il s’agit d’un graphe orienté ou non orienté.
@@ -14036,7 +14036,7 @@ On s’intéresse désormais de manière plus générale à un graphe de tâches
 
 Les sommets sont nommés par des indices. Comme précédemment, un arc orienté d’un sommet d’indice `i` à un sommet d’indice `j` signifie que la tâche représentée par le sommet d’indice `i` doit être réalisée avant la tâche représentée par le sommet d’indice `j`.
 
-![](figures/48e17213442118a5.svg){ .tikz loading=lazy }  
+![](figures/ab84eaab0d8bf033.svg){ .tikz loading=lazy }  
 Figure 2. Exemple de graphe de dépendances entre 6 tâches
 
 1.  Déterminer un ordre permettant de réaliser toutes les tâches représentées dans le graphe de la Figure 2 en respectant les dépendances entre les tâches.
@@ -14373,11 +14373,11 @@ WHERE nom = 'Normandie';
 
 <span id="sb-2024-Asie-J2" class="ancre"></span> Référence 24-NSIJ2JA1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-Asie-J2-1) (6 points) : La programmation Python (listes, dictionnaires) et la méthode “diviser pour régner”
+- [Exercice 1](#sb-2024-Asie-J2-1) (6 points) : La programmation Python (listes, dictionnaires) et la méthode “diviser pour régner” [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Asie-J2-c1)
 
-- [Exercice 2](#sb-2024-Asie-J2-2) (6 points) : La programmation, la programmation orientée objet et les structures de données linéaires
+- [Exercice 2](#sb-2024-Asie-J2-2) (6 points) : La programmation, la programmation orientée objet et les structures de données linéaires [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Asie-J2-c2)
 
-- [Exercice 3](#sb-2024-Asie-J2-3) (8 points) : Les bases de données relationnelles, les requêtes SQL et la programmation en Python
+- [Exercice 3](#sb-2024-Asie-J2-3) (8 points) : Les bases de données relationnelles, les requêtes SQL et la programmation en Python [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Asie-J2-c3)
 
 <span id="sb-2024-Asie-J2-1" class="ancre"></span>
 
@@ -14895,11 +14895,11 @@ def ordre_lex(mot1, mot2):
 
 <span id="sb-2024-Polynesie-J1" class="ancre"></span> Référence 24-NSIJ1PO1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-Polynesie-J1-1) (6 points) : Les graphes et les protocoles réseau
+- [Exercice 1](#sb-2024-Polynesie-J1-1) (6 points) : Les graphes et les protocoles réseau [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Polynesie-J1-c1)
 
-- [Exercice 2](#sb-2024-Polynesie-J1-2) (6 points) : La récursivité
+- [Exercice 2](#sb-2024-Polynesie-J1-2) (6 points) : La récursivité [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Polynesie-J1-c2)
 
-- [Exercice 3](#sb-2024-Polynesie-J1-3) (8 points) : La programmation Python (dictionnaire), les bases de données relationnelles et les requêtes SQL
+- [Exercice 3](#sb-2024-Polynesie-J1-3) (8 points) : La programmation Python (dictionnaire), les bases de données relationnelles et les requêtes SQL [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Polynesie-J1-c3)
 
 <span id="sb-2024-Polynesie-J1-1" class="ancre"></span>
 
@@ -14935,7 +14935,7 @@ L’adresse IP du réseau administrateur est 110.217.54.0. Celle du réseau vie_
 
 Les sous-réseaux sont connectés entre eux par trois routeurs R1, R2 et R3 de la façon suivante :
 
-![](figures/eb75b0bd8368ff8e.svg){ .tikz loading=lazy }  
+![](figures/898032d58f2006af.svg){ .tikz loading=lazy }  
 Figure 1. Plan du réseau.
 
 Les adresses IP des routeurs dans chacun des réseaux sont données dans le tableau suivant :
@@ -14967,7 +14967,7 @@ On ajoute une liaison entre les réseaux pédagogie 1 et pédagogie 2 via un rou
 
 Le réseau devient alors :
 
-![](figures/a3f7debcb1c9cc41.svg){ .tikz loading=lazy }  
+![](figures/bc235d1c651eacc2.svg){ .tikz loading=lazy }  
 Figure 2. Plan du réseau mis à jour.
 
 On rappelle que le protocole de routage RIP minimise le nombre de routeurs traversés.
@@ -15209,7 +15209,7 @@ Si `propriete` est un des attributs d’une relation, les fonctions d’agrégat
 
 On considère la base de données du tour de France 2023 dont le schéma relationnel est donné ci-dessous :
 
-![](figures/cc937551d765996d.svg){ .tikz loading=lazy }  
+![](figures/74e0e0d70b4e5911.svg){ .tikz loading=lazy }  
 Figure 1. Schéma Relationnel
 
 Dans ce schéma, les clés primaires sont soulignées et les clés étrangères sont précédées du symbole `#`.
@@ -15249,11 +15249,11 @@ Dans ce schéma, les clés primaires sont soulignées et les clés étrangères 
 
 <span id="sb-2024-Polynesie-J2" class="ancre"></span> Référence 24-NSIJ2PO1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-Polynesie-J2-1) (6 points) : Les structures de données FILE et PILE, les graphes et les algorithmes de parcours
+- [Exercice 1](#sb-2024-Polynesie-J2-1) (6 points) : Les structures de données FILE et PILE, les graphes et les algorithmes de parcours [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Polynesie-J2-c1)
 
-- [Exercice 2](#sb-2024-Polynesie-J2-2) (6 points) : Les arbres binaires de recherche, la POO et la récursivité
+- [Exercice 2](#sb-2024-Polynesie-J2-2) (6 points) : Les arbres binaires de recherche, la POO et la récursivité [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Polynesie-J2-c2)
 
-- [Exercice 3](#sb-2024-Polynesie-J2-3) (8 points) ou (6 points en enlevant la partie A) : Les protocoles réseau, les bases de données relationnelles et les requêtes SQL, l’algorithmique et la programmation en Python
+- [Exercice 3](#sb-2024-Polynesie-J2-3) (8 points) ou (6 points en enlevant la partie A) : Les protocoles réseau, les bases de données relationnelles et les requêtes SQL, l’algorithmique et la programmation en Python [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Polynesie-J2-c3)
 
 <span id="sb-2024-Polynesie-J2-1" class="ancre"></span>
 
@@ -15265,7 +15265,7 @@ Dans ce schéma, les clés primaires sont soulignées et les clés étrangères 
 
 Une agence de voyages organise différentes excursions dans une région de France et propose la visite de certaines villes. Ces excursions peuvent être visualisées sur le graphe ci-dessous : les sommets désignent les villes, les arêtes représentent les routes pouvant être empruntées pour relier deux villes et les poids des arêtes représentent des distances, exprimées en kilomètre.
 
-![](figures/0f8495083e93f201.svg){ .tikz loading=lazy }
+![](figures/29cb5fed4381cd88.svg){ .tikz loading=lazy }
 
 Figure 1. Graphe pondéré
 
@@ -15279,7 +15279,7 @@ On souhaite toujours se rendre du sommet Mp au sommet Nc mais en visitant le min
 
 L’agence souhaite proposer un itinéraire permettant de visiter toutes les villes. On appelle G le graphe non pondéré ci-dessous.
 
-![](figures/4550dd0aeb4519ab.svg){ .tikz loading=lazy }
+![](figures/c931097494fdb086.svg){ .tikz loading=lazy }
 
 Figure 2. Graphe non pondéré
 
@@ -15415,11 +15415,11 @@ Considérons ci-dessous trois arbres binaires de recherche :
 <table>
 <thead>
 <tr>
-<th style="text-align: left;"><p>![](figures/024875a48aff2928.svg){ .tikz loading=lazy }</p>
+<th style="text-align: left;"><p>![](figures/fc5c2f10f3ad1354.svg){ .tikz loading=lazy }</p>
 <p>Fig1. Arbre_1</p></th>
-<th style="text-align: left;"><p>![](figures/f6d2b5c717d559bb.svg){ .tikz loading=lazy }</p>
+<th style="text-align: left;"><p>![](figures/19c03771b6055420.svg){ .tikz loading=lazy }</p>
 <p>Fig2. Arbre_2</p></th>
-<th style="text-align: left;"><p>![](figures/151187dc0f3b19a7.svg){ .tikz loading=lazy }</p>
+<th style="text-align: left;"><p>![](figures/99861b7856212823.svg){ .tikz loading=lazy }</p>
 <p>Fig3. Arbre_3</p></th>
 </tr>
 </thead>
@@ -15553,7 +15553,7 @@ Cet exercice est composé de 3 parties indépendantes.
 
 Dans un hôpital, le service informatique a créé le réseau ci-dessous :
 
-![](figures/ccd22dfb67304ba2.svg){ .tikz loading=lazy }
+![](figures/53d9884bc0c309b4.svg){ .tikz loading=lazy }
 
 Figure 1. réseau informatique de l’hôpital
 
@@ -15607,7 +15607,7 @@ Lorsqu’un patient se présente dans un hôpital, on lui demande sa carte de s�
 
 Pour gérer et partager toutes ces données, le service informatique de l’hôpital a créé une base de données dont le modèle relationnel est donné par le schéma présenté sur la Figure 2. Sur ce schéma, un attribut souligné indique qu’il s’agit d’une clé primaire et un dièse \# avant un attribut indique qu’il s’agit d’une clé étrangère.
 
-![](figures/2b19ffdc24708165.svg){ .tikz loading=lazy }
+![](figures/7ebcc4c302c8a836.svg){ .tikz loading=lazy }
 
 Figure 2. base de données de l’hôpital
 
@@ -15843,11 +15843,11 @@ On considère une fonction `recherche_mot` qui prend en paramètre un mot de pas
 
 <span id="sb-2024-Metropole-J1" class="ancre"></span> Référence 24-NSIJ1ME1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-Metropole-J1-1) (6 points) : La programmation objet en Python et les graphes
+- [Exercice 1](#sb-2024-Metropole-J1-1) (6 points) : La programmation objet en Python et les graphes [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Metropole-J1-c1)
 
-- [Exercice 2](#sb-2024-Metropole-J1-2) (6 points)
+- [Exercice 2](#sb-2024-Metropole-J1-2) (6 points) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Metropole-J1-c2)
 
-- [Exercice 3](#sb-2024-Metropole-J1-3) (8 points) : La programmation orientée objet, sur les arbres binaires de recherche et la récursivité
+- [Exercice 3](#sb-2024-Metropole-J1-3) (8 points) : La programmation orientée objet, sur les arbres binaires de recherche et la récursivité [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Metropole-J1-c3)
 
 <span id="sb-2024-Metropole-J1-1" class="ancre"></span>
 
@@ -15857,7 +15857,7 @@ On considère une fonction `recherche_mot` qui prend en paramètre un mot de pas
 
 Nous avons représenté sous la forme d’un graphe les liens entre cinq différents sites Web :
 
-![](figures/4687300b5507f1a3.svg){ .tikz loading=lazy }
+![](figures/22feb8a4d586bc28.svg){ .tikz loading=lazy }
 
 Figure 1. Graphe avec 5 sites
 
@@ -15993,7 +15993,7 @@ Une agence de voyage propose des croisières en bateau. Chaque croisière a un n
 
 Pour gérer les réservations de ses clients, l’agence utilise une base de données. Voici la description des trois relations de cette base dont les clés primaires ont été soulignées et les clés étrangères indiquées par un \# :
 
-![](figures/41b69b06324c0e05.svg){ .tikz loading=lazy }
+![](figures/966271d36e652465.svg){ .tikz loading=lazy }
 
 !!! remarque "Erreur ou ambiguïté du sujet"
 
@@ -16011,7 +16011,7 @@ Vous trouverez ci-après un schéma du réseau entre les deux bureaux de l’age
 
 On peut y voir les différents routeurs (nommés de A à I) ainsi que le coût des liaisons entre eux.
 
-![](figures/c493243087ba29e4.svg){ .tikz loading=lazy }
+![](figures/6ec868a34e542f49.svg){ .tikz loading=lazy }
 
 Figure 1. Topologie du réseau
 
@@ -16303,7 +16303,7 @@ Dans l’arbre binaire de recherche initialement vide, on ajoute successivement,
 
 1.  Dans l’arbre binaire de recherche ci-dessous, les nœuds `eq1` et `eq2` ont été insérés. Recopier et compléter cet arbre en insérant les 9 nœuds manquants.
 
-![](figures/3ee8000f00d0d388.svg){ .tikz loading=lazy }
+![](figures/ced49b261a80aa83.svg){ .tikz loading=lazy }
 
 Figure 1. Premiers éléments de l’ABR
 
@@ -16371,7 +16371,7 @@ On décide d’établir un classement général obtenu à partir du cumul des te
 
 Sur le même principe que l’arbre de la partie précédente, on construit l’ABR ci-dessous qui permet, grâce au parcours d’arbre approprié, d’établir ce classement général des équipes.
 
-![](figures/54b276aaf6b6a901.svg){ .tikz loading=lazy }
+![](figures/520893e4b7804e60.svg){ .tikz loading=lazy }
 
 Figure 2. ABR du classement général
 
@@ -16418,11 +16418,11 @@ Pour cette fonction (`a_final` désigne l’arbre obtenu à la question 13, apr�
 
 <span id="sb-2024-Metropole-J2" class="ancre"></span> Référence 24-NSIJ2ME1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-Metropole-J2-1) (6 points) : La notion de bases de données relationnelles, le langage SQL et les protocoles de sécurisation
+- [Exercice 1](#sb-2024-Metropole-J2-1) (6 points) : La notion de bases de données relationnelles, le langage SQL et les protocoles de sécurisation [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Metropole-J2-c1)
 
-- [Exercice 2](#sb-2024-Metropole-J2-2) (6 points) : La programmation orientée objets, les tris, les algorithmes gloutons, la récursivité et les assertions
+- [Exercice 2](#sb-2024-Metropole-J2-2) (6 points) : La programmation orientée objets, les tris, les algorithmes gloutons, la récursivité et les assertions [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Metropole-J2-c2)
 
-- [Exercice 3](#sb-2024-Metropole-J2-3) (8 points) : La programmation orientée objet, les graphes et utilise la structure de données dictionnaire
+- [Exercice 3](#sb-2024-Metropole-J2-3) (8 points) : La programmation orientée objet, les graphes et utilise la structure de données dictionnaire [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-Metropole-J2-c3)
 
 <span id="sb-2024-Metropole-J2-1" class="ancre"></span>
 
@@ -16436,7 +16436,7 @@ L’énoncé de cette partie utilise les mots du langage SQL suivants : SELECT, 
 
 Bob, qui dispose d’une très grande collection de CDs rangés sur plusieurs étagères numérotées, a mis en place une base de données. Voici la description des trois relations de cette base dont les clés primaires ont été soulignées et les clés étrangères indiquées par un \# :
 
-![](figures/b8f3e6cafd7ce815.svg){ .tikz loading=lazy }
+![](figures/a19d915d94341d0d.svg){ .tikz loading=lazy }
 
 1.  Indiquer, avec justification, s’il aurait été possible de choisir l’attribut Nom_artiste comme clé primaire dans la relation CD.
 
@@ -16857,7 +16857,7 @@ False
 
 Le plan des pistes du domaine *Le Lièvre Blanc* peut être représenté par le graphe suivant :
 
-![](figures/191f41c802824bb8.svg){ .tikz loading=lazy }
+![](figures/0a9b2d7b6fb48ae9.svg){ .tikz loading=lazy }
 
 Figure 1. Graphe du domaine *Le Lièvre Blanc*
 
@@ -17004,11 +17004,11 @@ lievre_blanc.ajouter_piste('Duvallon', 200, 3.4)
 
 <span id="sb-2024-MetropoleRemplacement-J1" class="ancre"></span> Référence 24-NSIJ1ME3 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-MetropoleRemplacement-J1-1) (6 points) : La programmation Python, les bases de données relationnelles et les requêtes SQL
+- [Exercice 1](#sb-2024-MetropoleRemplacement-J1-1) (6 points) : La programmation Python, les bases de données relationnelles et les requêtes SQL [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-MetropoleRemplacement-J1-c1)
 
-- [Exercice 2](#sb-2024-MetropoleRemplacement-J1-2) (6 points) : Les réseaux, les protocoles de routage et les graphes
+- [Exercice 2](#sb-2024-MetropoleRemplacement-J1-2) (6 points) : Les réseaux, les protocoles de routage et les graphes [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-MetropoleRemplacement-J1-c2)
 
-- [Exercice 3](#sb-2024-MetropoleRemplacement-J1-3) (8 points) : Les bases de numération, la structure de données PILE et la POO
+- [Exercice 3](#sb-2024-MetropoleRemplacement-J1-3) (8 points) : Les bases de numération, la structure de données PILE et la POO [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-MetropoleRemplacement-J1-c3)
 
 <span id="sb-2024-MetropoleRemplacement-J1-1" class="ancre"></span>
 
@@ -17352,7 +17352,7 @@ Le réseau informatique d’une société est constitué d’un ensemble de rout
 
 La figure ci-dessous représente le schéma de ce réseau. Il est composé de deux réseaux locaux L1 et L2. Le réseau local L1 est relié au routeur R1 et le réseau local L2 est relié au routeur R9.
 
-![](figures/7b9108b8e5dd477d.svg){ .tikz loading=lazy }  
+![](figures/0093594d6a320966.svg){ .tikz loading=lazy }  
 Figure 1. Réseau
 
 Dans cette partie, les adresses IP sont composées de 4 octets, soit 32 bits. Elles sont notées X1.X2.X3.X4, où X1, X2, X3 et X4 sont les valeurs des 4 octets, converties en notation décimale. La notation X1.X2.X3.X4/n signifie que les n premiers bits de poids forts de l’adresse IP représentent la partie « réseau », les bits suivants représentent la partie « hôte ».
@@ -17575,7 +17575,7 @@ Le tableau suivant indique les adresses IPv4 des machines constituant le réseau
 
 Le graphe G, représenté ci-dessous, schématise l’architecture du réseau de la société. Les sommets représentent les routeurs et les arêtes représentent les liaisons.
 
-![](figures/79b8c8d833c31ba8.svg){ .tikz loading=lazy }  
+![](figures/72c571ca8246896a.svg){ .tikz loading=lazy }  
 Figure 2. Graphe non pondéré
 
 1.  Donner l’implémentation Python des listes d’adjacence de ce graphe à l’aide d’un dictionnaire dont les clés sont les sommets et les valeurs la liste des sommets adjacents du sommet clé. On nomme G ce dictionnaire.
@@ -17626,7 +17626,7 @@ On appelle chaîne eulérienne d’un graphe non orienté un chemin qui passe un
 
 Le poids sur chaque arête représente la bande passante en megabits par seconde (Mb/s) de chaque liaison.
 
-![](figures/c7766127e03e757a.svg){ .tikz loading=lazy }  
+![](figures/bf8727a4a1352255.svg){ .tikz loading=lazy }  
 Figure 3. Graphe pondéré
 
 Dans cette partie, on utilise le protocole de routage OSPF. Pour calculer le coût d’une liaison, on utilise la formule :
@@ -17875,11 +17875,11 @@ ANNEXE À RENDRE AVEC LA COPIE
 
 <span id="sb-2024-MetropoleRemplacement-J2" class="ancre"></span> Référence 24-NSIJ2ME3 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2024-MetropoleRemplacement-J2-1) (6 points) : L’exécution d’un programme Python et sur la décidabilité
+- [Exercice 1](#sb-2024-MetropoleRemplacement-J2-1) (6 points) : L’exécution d’un programme Python et sur la décidabilité [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-MetropoleRemplacement-J2-c1)
 
-- [Exercice 2](#sb-2024-MetropoleRemplacement-J2-2) (6 points) : La programmation Python, la programmation orientée objet, les tests et la structure de données pile
+- [Exercice 2](#sb-2024-MetropoleRemplacement-J2-2) (6 points) : La programmation Python, la programmation orientée objet, les tests et la structure de données pile [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-MetropoleRemplacement-J2-c2)
 
-- [Exercice 3](#sb-2024-MetropoleRemplacement-J2-3) (8 points) : Les réseaux, les protocoles réseau, les bases de données relationnelles et les requêtes SQL
+- [Exercice 3](#sb-2024-MetropoleRemplacement-J2-3) (8 points) : Les réseaux, les protocoles réseau, les bases de données relationnelles et les requêtes SQL [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2024-MetropoleRemplacement-J2-c3)
 
 <span id="sb-2024-MetropoleRemplacement-J2-1" class="ancre"></span>
 
@@ -17979,7 +17979,7 @@ Pour modéliser le jeu de cartes, on décide d’utiliser une pile qui sera une 
 
 Le jeu de cartes est alors modélisé par une pile appelée `jeu` de sommet 1, puis 2 en dessous, *et cætera* jusqu’au bas de la pile qui contient $n$, comme illustré sur la figure ci-dessous.
 
-![](figures/e714cfdfe35fdf2e.svg){ .tikz loading=lazy }  
+![](figures/728b2e8c3e4f6f5d.svg){ .tikz loading=lazy }  
 Figure 1. Pile représentant un jeu de cartes
 
 Le mélange faro est réalisé ainsi :
@@ -17992,7 +17992,7 @@ Le mélange faro est réalisé ainsi :
 
 Dans l’exemple suivant les contenus initiaux de `jeu`, `moitie1` et `moitie2` sont représentés ci-dessous :
 
-![](figures/a83710d85cefd825.svg){ .tikz loading=lazy }  
+![](figures/ed70fa13cdbd97d0.svg){ .tikz loading=lazy }  
 Figure 2. Contenus initiaux des 3 piles
 
 1.  Représenter sur votre copie les contenus de ces trois piles à la fin de chaque étape du mélange faro.
@@ -18057,7 +18057,7 @@ La société LUDOJUV est spécialisée dans la production et la distribution de 
 
 L’entreprise étant répartie sur plusieurs bâtiments, son réseau peut être schématisé de la manière suivante :
 
-![](figures/45790a38464dfb4d.svg){ .tikz loading=lazy }  
+![](figures/d6278de8b6924b6e.svg){ .tikz loading=lazy }  
 Figure 1. réseau informatique LUDOJUV
 
 Partie A : Configuration réseau dans la DMZ
@@ -18667,11 +18667,11 @@ DELETE FROM texte WHERE num_texte = 2034;
 
 <span id="sb-2025-AmeriqueNord-J1" class="ancre"></span> Référence 25-NSIJ1AN1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-AmeriqueNord-J1-1) (6 points) : Les arbres binaires, la récursivité et la programmation orientée objet
+- [Exercice 1](#sb-2025-AmeriqueNord-J1-1) (6 points) : Les arbres binaires, la récursivité et la programmation orientée objet [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-AmeriqueNord-J1-c1)
 
-- [Exercice 2](#sb-2025-AmeriqueNord-J1-2) (6 points) : La programmation orientée objet, la récursivité et les algorithmes gloutons
+- [Exercice 2](#sb-2025-AmeriqueNord-J1-2) (6 points) : La programmation orientée objet, la récursivité et les algorithmes gloutons [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-AmeriqueNord-J1-c2)
 
-- [Exercice 3](#sb-2025-AmeriqueNord-J1-3) (8 points) : Les graphes, les bases de données, les tris, les algorithmes gloutons et la récursivité
+- [Exercice 3](#sb-2025-AmeriqueNord-J1-3) (8 points) : Les graphes, les bases de données, les tris, les algorithmes gloutons et la récursivité [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-AmeriqueNord-J1-c3)
 
 <span id="sb-2025-AmeriqueNord-J1-1" class="ancre"></span>
 
@@ -18685,7 +18685,7 @@ Par exemple, un tilleul a des *folia* simples, disposées de façon alternée ma
 
 Pour identifier un végétal à l’aide des caractéristiques de ses *folia*, on utilise un arbre binaire appelé **arbre de décision**. Un exemple de tel arbre de décision est partiellement représenté sur la figure 1 ci-dessous (les parties non représentées de cet arbre sont indiquées par des points de suspension).
 
-![](figures/9434c186b079d77c.svg){ .tikz loading=lazy }  
+![](figures/2aa37146c067c60d.svg){ .tikz loading=lazy }  
 Figure 1. Extrait d’un arbre de décision aidant à reconnaître un végétal à partir des  
 caractéristiques de ses *folia*.
 
@@ -18725,7 +18725,7 @@ Par exemple, pour l’arbre de décision de la figure 1, pour le `Noeud` dont la
 
 1.  Écrire en langage Python le code permettant de construire l’arbre de décision de la **figure 2** ci-dessous et de l’affecter à une variable nommée `arbre_2`.
 
-![](figures/aee64f772ee3b473.svg){ .tikz loading=lazy }  
+![](figures/03c906d77b49ce41.svg){ .tikz loading=lazy }  
 Figure 2. Arbre de décision 2.
 
 On souhaite écrire une méthode `est_resultat` pour chacune des classes `Noeud` et `Feuille_resultat`. Un objet de la classe `Feuille_resultat` est un résultat, la méthode doit renvoyer `True`. Un objet de la classe `Noeud` n’est pas un résultat, la méthode doit renvoyer `False`.
@@ -18990,7 +18990,7 @@ Ainsi, on considère que deux enfants qui se trouvent sur la même ligne dans la
 
 Le schéma relationnel de la BDD est donné en figure 1, avec la convention que les attributs formant une clef primaire sont soulignés tandis que ceux d’une clef étrangère sont précédés d’un croisillon (symbole #) avec une flèche vers l’attribut référencé.
 
-![](figures/4b25fe70925042a1.svg){ .tikz loading=lazy }  
+![](figures/7d83be3eb27c7702.svg){ .tikz loading=lazy }  
 Figure 1. Schéma relationnel de la BDD
 
 On considère la table **enfant** suivante :
@@ -19110,7 +19110,7 @@ Partie B : graphes et algorithmique
 
 Afin de faciliter en amont les préparations des sorties, on souhaite construire le graphe non orienté des mésententes entre les enfants de l’association. Le graphe est représenté par un dictionnaire dont les clés sont les sommets du graphe, et qui associe à chaque sommet le tableau (type `List` en Python) de ses voisins.
 
-![](figures/fe0341104052e193.svg){ .tikz loading=lazy }  
+![](figures/1ba5e6f6706d906d.svg){ .tikz loading=lazy }  
 Figure 2. Graphe `g1`
 
 Par exemple, le graphe `g1` de la figure 2 est représenté par le dictionnaire suivant :
@@ -19161,7 +19161,7 @@ def sommets_tries(g):
 
 Pour faire des groupes de personnes qui peuvent s’entendre, une méthode consiste à colorer le graphe, c’est-à-dire attribuer une couleur à chacun de ses sommets, en prenant garde qu’aucune arête ne relie deux sommets de même couleur. Ainsi les sommets d’une même couleur forment un groupe de personnes qui peuvent s’entendre. Par la suite, les couleurs sont représentées par des nombres entiers positifs, et $-1$ représente l’absence de couleur.
 
-![](figures/8ab9edb74b336f31.svg){ .tikz loading=lazy }  
+![](figures/dd9e297bbdf2b343.svg){ .tikz loading=lazy }  
 Figure 3. Graphe g1 coloré
 
 En notant les couleurs par différents nombres précisés sous les sommets, le graphe `g1` ci-dessus est associé au dictionnaire des couleurs `dc1` suivant :  
@@ -19231,11 +19231,11 @@ On remarque que la procédure précédente colore les sommets du graphe dans l�
 
 <span id="sb-2025-AmeriqueNord-J2" class="ancre"></span> Référence 25-NSIJ2AN1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-AmeriqueNord-J2-1) (6 points) : Les tableaux, les dictionnaires, les arbres binaires, la programmation en Python et la récursivité
+- [Exercice 1](#sb-2025-AmeriqueNord-J2-1) (6 points) : Les tableaux, les dictionnaires, les arbres binaires, la programmation en Python et la récursivité [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-AmeriqueNord-J2-c1)
 
-- [Exercice 2](#sb-2025-AmeriqueNord-J2-2) (6 points) : La gestion des bugs, l’algorithmique, les structures de données et la programmation orientée objet
+- [Exercice 2](#sb-2025-AmeriqueNord-J2-2) (6 points) : La gestion des bugs, l’algorithmique, les structures de données et la programmation orientée objet [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-AmeriqueNord-J2-c2)
 
-- [Exercice 3](#sb-2025-AmeriqueNord-J2-3) (8 points) : Les bases de données, la programmation en Python, la récursivité et les algorithmes de parcours de graphes
+- [Exercice 3](#sb-2025-AmeriqueNord-J2-3) (8 points) : Les bases de données, la programmation en Python, la récursivité et les algorithmes de parcours de graphes [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-AmeriqueNord-J2-c3)
 
 <span id="sb-2025-AmeriqueNord-J2-1" class="ancre"></span>
 
@@ -19478,7 +19478,7 @@ On se propose de construire un décodeur pour le code de Hamming (4, 7) à l’a
 
 Pour décoder un code reçu, on descend dans l’arbre en lisant ce code de la gauche vers la droite. Si on rencontre un bit valant `0`, on continue dans le sous-arbre gauche. Si on rencontre un bit valant `1`, on continue dans le sous-arbre droit.
 
-![](figures/b311b1f7cff9b4b7.svg){ .tikz loading=lazy }  
+![](figures/b79e676836edc11f.svg){ .tikz loading=lazy }  
 Figure 1. Représentation partielle de l’arbre décodeur du code de Hamming (4, 7).
 
 Par exemple, le chemin indiqué en gras sur la Figure 1 indique comment on peut retrouver le mot `0010` après avoir reçu le code `0101010`.
@@ -19529,7 +19529,7 @@ Pour un collier ayant `5` bonbons, il décide de les numéroter de `0` à `4`. I
 
 Les indices des bonbons mangés sont donc, dans l’ordre, `0`, `3`, `2` et `4`. Le bonbon restant est celui d’indice `1`.
 
-![](figures/957f9f67e79634aa.svg){ .tikz .tikz-inline loading=lazy }![](figures/0c714d6f2d7bedcd.svg){ .tikz .tikz-inline loading=lazy }![](figures/a57561e719e0b045.svg){ .tikz .tikz-inline loading=lazy }![](figures/23139623f3f0dcee.svg){ .tikz .tikz-inline loading=lazy }![](figures/d2f58b0948a8f7e3.svg){ .tikz .tikz-inline loading=lazy }  
+![](figures/914d0a64e8b6a11e.svg){ .tikz .tikz-inline loading=lazy }![](figures/f3e8a6bf5b2882ce.svg){ .tikz .tikz-inline loading=lazy }![](figures/c839145012ce0876.svg){ .tikz .tikz-inline loading=lazy }![](figures/87a1cc6e995bcb07.svg){ .tikz .tikz-inline loading=lazy }![](figures/f9e21fff8da60a3b.svg){ .tikz .tikz-inline loading=lazy }  
 Figure 2. Les étapes pour un collier de `5` bonbons
 
 1.  Donner les indices dans l’ordre dans lequel les bonbons sont mangés dans le cas où le collier possède initialement `8` bonbons et l’indice du bonbon restant.
@@ -19662,7 +19662,7 @@ Bob souhaite utiliser la structure de données « *liste doublement chaînée* �
 
 Cette structure se prête bien au problème des bonbons : dans un collier, un bonbon est précédé et suivi par d’autres bonbons. Le successeur du dernier bonbon est le premier et le prédécesseur du premier, le dernier.
 
-![](figures/c1392c7176d59716.svg){ .tikz loading=lazy }  
+![](figures/ce821ad4873828f2.svg){ .tikz loading=lazy }  
 Figure 3. Collier de cinq `Bonbon`
 
 Bob crée la classe `Bonbon` ci-après :
@@ -19729,7 +19729,7 @@ On considère le code Python suivant.
 
 À l’issue de l’exécution de ce code, on obtient la liste doublement chaînée représentée ci-dessous.
 
-![](figures/dd0ced2348487ca7.svg){ .tikz loading=lazy }  
+![](figures/455aefaf40ccc9af.svg){ .tikz loading=lazy }  
 Figure 4. Un collier d’un seul `Bonbon`
 
 - On considère le code Python suivant.
@@ -20067,7 +20067,7 @@ La compagnie AirInfo propose certains de ces vols. Son réseau aérien est repr�
 
 Le nombre indiqué sur chaque arête est appelé poids : il représente la distance entre deux villes. Cette distance est la même dans un sens ou dans l’autre.
 
-![](figures/2c46164079d3da14.svg){ .tikz loading=lazy }  
+![](figures/1bf1939cbc1cd825.svg){ .tikz loading=lazy }  
 Figure 1. Graphe non orienté pondéré correspondant au réseau aérien de la compagnie AirInfo
 
 On choisit de représenter ce graphe en Python à l’aide d’un dictionnaire dans lequel chaque clé est un sommet du graphe et la valeur associée à cette clé est elle-même un dictionnaire, dont les clés sont les villes voisines et les valeurs sont les distances correspondantes.
@@ -20234,11 +20234,11 @@ def mystere(graphe, ville, chemin, cout, arrivee):
 
 <span id="sb-2025-CentresEtrangers-J1" class="ancre"></span> Référence 25-NSIJ1G11 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-CentresEtrangers-J1-1) (6 points) : Les graphes et la programmation orientée objet
+- [Exercice 1](#sb-2025-CentresEtrangers-J1-1) (6 points) : Les graphes et la programmation orientée objet [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-CentresEtrangers-J1-c1)
 
-- [Exercice 2](#sb-2025-CentresEtrangers-J1-2) (6 points) : L’algorithmique, la récursivité et les files
+- [Exercice 2](#sb-2025-CentresEtrangers-J1-2) (6 points) : L’algorithmique, la récursivité et les files [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-CentresEtrangers-J1-c2)
 
-- [Exercice 3](#sb-2025-CentresEtrangers-J1-3) (8 points)
+- [Exercice 3](#sb-2025-CentresEtrangers-J1-3) (8 points) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-CentresEtrangers-J1-c3)
 
 <span id="sb-2025-CentresEtrangers-J1-1" class="ancre"></span>
 
@@ -20260,7 +20260,7 @@ Le site *La forêt des chênes* est représenté par le graphe ci-dessous dans l
 
 - un pentagone pour indiquer que l’itinéraire noir passe par cette balise.
 
-![](figures/5a6b4d525d256c29.svg){ .tikz loading=lazy }  
+![](figures/5b2827b7efc83623.svg){ .tikz loading=lazy }  
 Figure 1. Graphe représentant le site *La forêt des chênes*
 
 Une balise peut donc faire partie d’un ou de plusieurs itinéraires.
@@ -20341,7 +20341,7 @@ Dans cette partie, les couleurs des balises ne sont plus prises en compte.
 
 Le site *La forêt des chênes* est également recommandé par les amateurs de trails (courses à pied en milieu naturel) à la recherche de performances. Ainsi, sur chaque arête du graphe ci-dessous, on mentionne le temps moyen, en minute, permettant de relier deux balises voisines, les balises étant reliées par des chemins plats.
 
-![](figures/3acf478349cc990d.svg){ .tikz loading=lazy }  
+![](figures/f7057d8e6d2378e5.svg){ .tikz loading=lazy }  
 Figure 2. Graphe représentant le site *La forêt des chênes* avec indication des temps moyens en minute
 
 On modifie alors l’implémentation du graphe en Python en remplaçant la liste des balises voisines par une liste de tuples indiquant la balise voisine et le temps moyen pour la rejoindre.
@@ -20468,13 +20468,13 @@ Tout d’abord, on dispose d’un jeu de cartes sur lesquelles est inscrit un no
 
 Un exemple de manche est présenté dans le schéma suivant.
 
-![](figures/2a6b6d705771daef.svg){ .tikz loading=lazy }
+![](figures/7dfa1f3fa92ac204.svg){ .tikz loading=lazy }
 
 L’objectif est de trouver une plus courte chaîne valide (celle dont le nombre de cartes est le plus petit possible) dont la somme vaut la cible (cette chaine peut être constituée d’un seul nombre). Pour constituer une chaine, deux cartes consécutives de cette chaîne doivent être voisines dans la grille, horizontalement, verticalement ou diagonalement. Une même carte ne peut pas être utilisée plusieurs fois dans une chaine.
 
 Avec le plateau ci-dessus, on peut obtenir le nombre 27 de plusieurs manières. Le schéma suivant présente trois exemples de chaînes pour obtenir 27. Les deux premières, de longueur 3, sont les plus courtes possibles.
 
-![](figures/d00af87f7c7b3d12.svg){ .tikz loading=lazy } ![](figures/2cf40abe4c7e84ec.svg){ .tikz loading=lazy } ![](figures/4aebed5f61df4d66.svg){ .tikz loading=lazy }
+![](figures/c4d6ad0a1b9393f5.svg){ .tikz loading=lazy } ![](figures/4e4ae008b364e946.svg){ .tikz loading=lazy } ![](figures/9838db7ead75c57e.svg){ .tikz loading=lazy }
 
 On remarque que les enchainements suivants ne sont pas des chaines :
 
@@ -20790,7 +20790,7 @@ class Sonde:
 
 Ci-dessous, un extrait de la représentation graphique de l’arbre binaire de recherche. Les numéros de série (`num_serie`) de chaque sonde y sont indiqués.
 
-![](figures/75b201b1e2dd0859.svg){ .tikz loading=lazy }  
+![](figures/a6a7ef340b9f4a62.svg){ .tikz loading=lazy }  
 Figure 2. Arbre binaire de recherche
 
 1.  Recopier et compléter la représentation graphique, ci-dessus, en y ajoutant successivement et dans cet ordre les nœuds suivants :
@@ -20994,11 +20994,11 @@ On souhaite afficher plusieurs renseignements sur les radiosondes récupérées.
 
 <span id="sb-2025-CentresEtrangers-J2" class="ancre"></span> Référence 25-NSIJ2G11 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-CentresEtrangers-J2-1) (6 points) : Les bases de données relationnelles et les requêtes SQL
+- [Exercice 1](#sb-2025-CentresEtrangers-J2-1) (6 points) : Les bases de données relationnelles et les requêtes SQL [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-CentresEtrangers-J2-c1)
 
-- [Exercice 2](#sb-2025-CentresEtrangers-J2-2) (6 points) : Les listes, les dictionnaires, les fonctions et la récursivité
+- [Exercice 2](#sb-2025-CentresEtrangers-J2-2) (6 points) : Les listes, les dictionnaires, les fonctions et la récursivité [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-CentresEtrangers-J2-c2)
 
-- [Exercice 3](#sb-2025-CentresEtrangers-J2-3) (8 points) : Les graphes, la programmation objet et la récursivité
+- [Exercice 3](#sb-2025-CentresEtrangers-J2-3) (8 points) : Les graphes, la programmation objet et la récursivité [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-CentresEtrangers-J2-c3)
 
 <span id="sb-2025-CentresEtrangers-J2-1" class="ancre"></span>
 
@@ -21018,7 +21018,7 @@ La ville de Bois-Plage a décidé d’organiser, pendant un mois de juillet, un 
 
 Le schéma de la base de données utilisée est donné ci-dessous, en figure 1. Sur ce schéma, les clés primaires ont été soulignées et les clés étrangères indiquées par un croisillon (symbole #).
 
-![](figures/9e84bbf962c92e34.svg){ .tikz loading=lazy }
+![](figures/f15c3740f446a32f.svg){ .tikz loading=lazy }
 
 Figure 1. Schéma de la base de données
 
@@ -21452,7 +21452,7 @@ Bien que 4 soit à la fois multiple et diviseur de 4, nous ne pouvons pas relier
 
 Depuis le nombre 4, on peut donc choisir d’aller en 8, puis en 2 qui est diviseur de 8, puis 6 qui est multiple de 2. On construit ainsi le chemin 4, 8, 2, 6 de longueur 3. Mais puisque le but du jeu est de trouver un chemin le plus long possible, on a tout intérêt à prolonger ce chemin : on peut encore aller en 1 qui est diviseur de 6, puis en 7 qui est multiple de 1. On obtient ainsi le chemin 4, 8, 2, 6, 1, 7 représenté sur la figure 1.
 
-![](figures/9f04172972c2d033.svg){ .tikz .tikz-inline loading=lazy }
+![](figures/f45a3fc1e0c2ca1f.svg){ .tikz .tikz-inline loading=lazy }
 
 Figure 1. Un chemin de longueur 5 depuis le nombre 4
 
@@ -21472,7 +21472,7 @@ Les figures 2 et 3 donnent d’autres exemples de chemins non prolongeables poss
 
 |  |  |  |
 |:---|:---|:---|
-| ![](figures/b1cf1c53cb5a0f00.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/097ea63c54d4ba3c.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/320bdf4b58fd75dd.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/4036f69ff104e53a.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/2901d25df0d72252.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/d26f96716031b194.svg){ .tikz .tikz-inline loading=lazy } |
 | Chemin n°1 | Chemin n°2 | Chemin n°3 |
 | $1\rightarrow 2\rightarrow 6\rightarrow 3\rightarrow 9$ | $1\rightarrow 7$ | $1\rightarrow 3\rightarrow 6\rightarrow 2\rightarrow 4\rightarrow 8$ |
 
@@ -21480,7 +21480,7 @@ Figure 2. Trois chemins non prolongeables possibles en partant du nombre 1
 
 |  |  |  |
 |:---|:---|:---|
-| ![](figures/081b83248fd192df.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/5cfae199d3a7e3b4.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/e742020ffacdca2a.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/04ad5eb9eb76274a.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/d6531de24b940e24.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/cabcb8a67d7024e4.svg){ .tikz .tikz-inline loading=lazy } |
 | Chemin n°1 | Chemin n°2 | Chemin n°3 |
 | $3\rightarrow 6\rightarrow 1\rightarrow 7$ | $3\rightarrow 1\rightarrow 5$ | $3\rightarrow 6\rightarrow 2\rightarrow 4\rightarrow 8\rightarrow 1\rightarrow 7$ |
 
@@ -21492,7 +21492,7 @@ Figure 3. Trois chemins non prolongeables possibles en partant du nombre 3.
 
 Afin de représenter le jeu, nous allons construire le graphe à 9 sommets représentant les nombres entiers de 1 à 9, où chacun d’eux est relié à tous ses diviseurs et à tous ses multiples. Ce graphe non orienté est représenté en figure 4.
 
-![](figures/ef90402f721aed6b.svg){ .tikz .tikz-inline loading=lazy }
+![](figures/756f52ddc08b9dd7.svg){ .tikz .tikz-inline loading=lazy }
 
 Figure 4. Le graphe du jeu à 9 entiers
 
@@ -21767,11 +21767,11 @@ Nous avons testé l’ensemble de notre programme sur différentes tailles de je
 
 <span id="sb-2025-Asie-J1" class="ancre"></span> Référence 25-NSIJ1JA1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-Asie-J1-1) (6 points) : La décidabilité, l’algorithmique et la programmation en Python
+- [Exercice 1](#sb-2025-Asie-J1-1) (6 points) : La décidabilité, l’algorithmique et la programmation en Python [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Asie-J1-c1)
 
-- [Exercice 2](#sb-2025-Asie-J1-2) (6 points) : Les arbres et la compression d’un fichier texte
+- [Exercice 2](#sb-2025-Asie-J1-2) (6 points) : Les arbres et la compression d’un fichier texte [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Asie-J1-c2)
 
-- [Exercice 3](#sb-2025-Asie-J1-3) (8 points) : Les dictionnaires et leurs algorithmes associés, le traitement de données en table, la sécurisation des communications et la programmation en général
+- [Exercice 3](#sb-2025-Asie-J1-3) (8 points) : Les dictionnaires et leurs algorithmes associés, le traitement de données en table, la sécurisation des communications et la programmation en général [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Asie-J1-c3)
 
 <span id="sb-2025-Asie-J1-1" class="ancre"></span>
 
@@ -22267,7 +22267,7 @@ Pour plus de clarté, les étiquettes de tous les nœuds ont été remplacées p
 
     À confirmer : (1) le lien entre la « priorité » de la file et le « poids » des arbres n’est jamais énoncé dans le texte, il ne se déduit que de la figure 2 ; (2) l’ordre initial des arbres de même poids et le côté (gauche ou droit) de chacun des deux arbres greffés ne sont précisés, eux aussi, que par la figure 2. Pour `txt`, plusieurs symboles ont le même nombre d’occurrences : plusieurs arbres de Huffman, donc plusieurs tables de codage, doivent être acceptés aux questions 6, 9 et 11 (la longueur totale du texte codé, elle, ne dépend pas de ces choix).
 
-![](figures/dc159f152a609a4a.svg){ .tikz loading=lazy }
+![](figures/675514fab0c2ee70.svg){ .tikz loading=lazy }
 
 Figure 2. Construction de l’arbre de Huffman
 
@@ -22435,11 +22435,11 @@ Pour tester la cohérence de sa base et des erreurs causées par un mauvais enre
 
 <span id="sb-2025-Asie-J2" class="ancre"></span> Référence 25-NSIJ2JA1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-Asie-J2-1) (6 points) : La programmation orientée objet et l’algorithmique
+- [Exercice 1](#sb-2025-Asie-J2-1) (6 points) : La programmation orientée objet et l’algorithmique [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Asie-J2-c1)
 
-- [Exercice 2](#sb-2025-Asie-J2-2) (6 points) : La programmation Python, la gestion des processus
+- [Exercice 2](#sb-2025-Asie-J2-2) (6 points) : La programmation Python, la gestion des processus [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Asie-J2-c2)
 
-- [Exercice 3](#sb-2025-Asie-J2-3) (8 points) : La programmation Python (dictionnaire, récursivité, spécification), la programmation orientée objet, les bases de données relationnelles, les requêtes SQL et les arbres binaires
+- [Exercice 3](#sb-2025-Asie-J2-3) (8 points) : La programmation Python (dictionnaire, récursivité, spécification), la programmation orientée objet, les bases de données relationnelles, les requêtes SQL et les arbres binaires [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Asie-J2-c3)
 
 <span id="sb-2025-Asie-J2-1" class="ancre"></span>
 
@@ -23033,7 +23033,7 @@ def applique(arbre, patient):
 
 On souhaite réduire la taille de cet arbre en utilisant l’observation suivante : un nœud dont les deux sous-arbres sont des feuilles correspondant au même diagnostic peut être remplacé par une feuille correspondant à ce diagnostic, comme illustré en figure 2.
 
-![](figures/3bbc685c0e1eb40f.svg){ .tikz loading=lazy }
+![](figures/3d1b5e6a7e6cad9e.svg){ .tikz loading=lazy }
 
 Figure 2. Règle de réduction pour les arbres de décision binaire
 
@@ -23092,11 +23092,11 @@ def cle(n):
 
 <span id="sb-2025-Polynesie-J1" class="ancre"></span> Référence 25-NSIJ1PO1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-Polynesie-J1-1) (6 points) : Les protocoles réseaux, l’algorithmique et la POO
+- [Exercice 1](#sb-2025-Polynesie-J1-1) (6 points) : Les protocoles réseaux, l’algorithmique et la POO [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Polynesie-J1-c1)
 
-- [Exercice 2](#sb-2025-Polynesie-J1-2) (6 points) : La programmation Python et la récursivité
+- [Exercice 2](#sb-2025-Polynesie-J1-2) (6 points) : La programmation Python et la récursivité [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Polynesie-J1-c2)
 
-- [Exercice 3](#sb-2025-Polynesie-J1-3) (8 points) : La programmation en Python, les bases de données relationnelles, le langage SQL, les systèmes d’exploitation et la sécurisation des communications
+- [Exercice 3](#sb-2025-Polynesie-J1-3) (8 points) : La programmation en Python, les bases de données relationnelles, le langage SQL, les systèmes d’exploitation et la sécurisation des communications [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Polynesie-J1-c3)
 
 <span id="sb-2025-Polynesie-J1-1" class="ancre"></span>
 
@@ -23108,7 +23108,7 @@ def cle(n):
 
 Un cœur de réseau est constitué d’un maillage dans lequel les routeurs $R_1$ à $R_6$ sont reliés par des liaisons physiques dont le débit en Mbps (Méga-bits par seconde) est indiqué sur la figure suivante.
 
-![](figures/c1b354b6f4ac4849.svg){ .tikz loading=lazy }
+![](figures/20805aca133d0755.svg){ .tikz loading=lazy }
 
 Figure 1. Réseau
 
@@ -23509,7 +23509,7 @@ Le but du jeu est de remplir toutes les cases du baguenaudier en suivant les rè
 
 Exemple de situation avec un baguenaudier de 5 cases.
 
-![](figures/847065d42b5fbf7e.svg){ .tikz loading=lazy }
+![](figures/454fea9cb5a66e3e.svg){ .tikz loading=lazy }
 
 Figure 1. Situation baguenaudier 5 cases
 
@@ -23591,24 +23591,24 @@ La résolution d’un baguenaudier de 3 cases, en Figure 2 et 4 cases, en Figure
 
 |           |
 |:----------|
-| ![](figures/2f28fb49f696897e.svg){ .tikz .tikz-inline loading=lazy } |
-| ![](figures/87a0e364b910277a.svg){ .tikz .tikz-inline loading=lazy } |
-| ![](figures/a3a335f2b4927bcb.svg){ .tikz .tikz-inline loading=lazy } |
-| ![](figures/1438fcbdc11d5631.svg){ .tikz .tikz-inline loading=lazy } |
-| ![](figures/97158ca4a74fa5fc.svg){ .tikz .tikz-inline loading=lazy } |
-| ![](figures/1a13068fd0920805.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/a46d7dc35bbaa9c2.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/1a44ebf88818f9af.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/d12c46e64ee55696.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/8e7b7edcf0f10201.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/2f9374efaa304a1f.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/8485857b39f891f3.svg){ .tikz .tikz-inline loading=lazy } |
 
 Figure 2. Résolution du  
 baguenaudier à 3 cases
 
 |           |           |
 |:----------|:----------|
-| ![](figures/d7c4699006e00f02.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/06f747e4f22bc931.svg){ .tikz .tikz-inline loading=lazy } |
-| ![](figures/3d4ee6b80bb7bfd0.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/7abd97ad02e20cd2.svg){ .tikz .tikz-inline loading=lazy } |
-| ![](figures/1751eaa903a85cc0.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/aa615823a00cae8e.svg){ .tikz .tikz-inline loading=lazy } |
-| ![](figures/3a311a95d55ca58a.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/5eeafb90c84bf02c.svg){ .tikz .tikz-inline loading=lazy } |
-| ![](figures/173e564a0eb5738b.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/69b88ea96ccfc299.svg){ .tikz .tikz-inline loading=lazy } |
-| ![](figures/5dfc5d7e8216adda.svg){ .tikz .tikz-inline loading=lazy } |           |
+| ![](figures/74b882159e839c45.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/6af6beb2803b325d.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/ace69d115fedab1d.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/0c8ffe22946b4371.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/a1985e8fcddb0314.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/55aaaa9b91abd1ca.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/d213b080fa6e00e2.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/b8484257224a5877.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/2edc8dc7d28f6fff.svg){ .tikz .tikz-inline loading=lazy } | ![](figures/e5d986c87243eb30.svg){ .tikz .tikz-inline loading=lazy } |
+| ![](figures/7e45aff6fdeea82e.svg){ .tikz .tikz-inline loading=lazy } |           |
 
 Figure 3. Résolution du  
 baguenaudier à 4 cases
@@ -23864,7 +23864,7 @@ def chiffrement(f_source, f_dest, f_cle):
 
 On donne l’arborescence de fichiers utilisée par Alice sur la Figure 2.
 
-![](figures/bfc286a20dfe06ce.svg){ .tikz loading=lazy }
+![](figures/482633ef5ab6b35c.svg){ .tikz loading=lazy }
 
 Figure 2. Arborescence de fichiers
 
@@ -23951,11 +23951,11 @@ On donne ci-dessous quatre bonnes pratiques proposées par le gouvernement en ma
 
 <span id="sb-2025-Polynesie-J2" class="ancre"></span> Référence 25-NSIJ2PO1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-Polynesie-J2-1) (6 points) : La programmation orientée objet, l’algorithmique et la programmation en Python
+- [Exercice 1](#sb-2025-Polynesie-J2-1) (6 points) : La programmation orientée objet, l’algorithmique et la programmation en Python [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Polynesie-J2-c1)
 
-- [Exercice 2](#sb-2025-Polynesie-J2-2) (6 points) : La programmation Python, la programmation orientée objet, les bases de données relationnelles et les requêtes SQL
+- [Exercice 2](#sb-2025-Polynesie-J2-2) (6 points) : La programmation Python, la programmation orientée objet, les bases de données relationnelles et les requêtes SQL [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Polynesie-J2-c2)
 
-- [Exercice 3](#sb-2025-Polynesie-J2-3) (8 points)
+- [Exercice 3](#sb-2025-Polynesie-J2-3) (8 points) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Polynesie-J2-c3)
 
 <span id="sb-2025-Polynesie-J2-1" class="ancre"></span>
 
@@ -24483,11 +24483,11 @@ def construit_chemin(ma_pile):
 
 <span id="sb-2025-Metropole-J1" class="ancre"></span> Référence 25-NSIJ1ME1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-Metropole-J1-1) (6 points) : Les bases de données relationnelles et les requêtes SQL
+- [Exercice 1](#sb-2025-Metropole-J1-1) (6 points) : Les bases de données relationnelles et les requêtes SQL [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Metropole-J1-c1)
 
-- [Exercice 2](#sb-2025-Metropole-J1-2) (6 points) : L’algorithmique, les structures de données, et la gestion de processus
+- [Exercice 2](#sb-2025-Metropole-J1-2) (6 points) : L’algorithmique, les structures de données, et la gestion de processus [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Metropole-J1-c2)
 
-- [Exercice 3](#sb-2025-Metropole-J1-3) (8 points) : L’architecture matérielle (réseau), les arbres binaires de recherche et la programmation Python
+- [Exercice 3](#sb-2025-Metropole-J1-3) (8 points) : L’architecture matérielle (réseau), les arbres binaires de recherche et la programmation Python [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Metropole-J1-c3)
 
 <span id="sb-2025-Metropole-J1-1" class="ancre"></span>
 
@@ -25006,7 +25006,7 @@ produit l’affichage :
 
 L’entreprise CaféNet possède plusieurs cafés répartis dans différentes villes. Le réseau de la chaîne de cafés est représenté en Figure 1.
 
-![](figures/5dabcad49e7448ee.svg){ .tikz loading=lazy }  
+![](figures/b2372b45ecd6acce.svg){ .tikz loading=lazy }  
 Figure 1. Schéma d’une partie du réseau
 
 Sur le schéma sont représentés 4 routeurs, le réseau du siège social, le réseau du café 1, le réseau du café 2. Dans les réseaux du café 1 et du café 2, des bornes de commandes sont connectées à des switchs (ce sont des boitiers de connexion qui n’ont pas eux-mêmes d’adresse IP). Les 4 routeurs représentés sont composés d’au moins 3 interfaces réseau capable de relier des réseaux ensemble. Chaque interface possède donc une adresse IPV4 sur le réseau auquel elle est reliée.
@@ -25174,7 +25174,7 @@ $cout = \dfrac{10^9}{debit}$ avec le débit en $bit.s^{-1}$.
 
 Le schéma ci-dessous met en évidence les types de connexion qui relient les routeurs.
 
-![](figures/5aa86cdbbd6056d3.svg){ .tikz loading=lazy }  
+![](figures/89e7ddee95494956.svg){ .tikz loading=lazy }  
 Figure 2. Schéma des types de connexion
 
 !!! remarque "Erreur ou ambiguïté du sujet"
@@ -25328,11 +25328,11 @@ On rappelle que la fonction `precede` prend en arguments des adresses IP écrite
 
 <span id="sb-2025-Metropole-J2" class="ancre"></span> Référence 25-NSIJ2ME1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-Metropole-J2-1) (6 points) : Les arbres binaires et la programmation Python
+- [Exercice 1](#sb-2025-Metropole-J2-1) (6 points) : Les arbres binaires et la programmation Python [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Metropole-J2-c1)
 
-- [Exercice 2](#sb-2025-Metropole-J2-2) (6 points) : Les bases de données relationnelles, le langage SQL et la programmation
+- [Exercice 2](#sb-2025-Metropole-J2-2) (6 points) : Les bases de données relationnelles, le langage SQL et la programmation [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Metropole-J2-c2)
 
-- [Exercice 3](#sb-2025-Metropole-J2-3) (8 points) : La programmation de base en Python, la sécurisation des communications et les réseaux
+- [Exercice 3](#sb-2025-Metropole-J2-3) (8 points) : La programmation de base en Python, la sécurisation des communications et les réseaux [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-Metropole-J2-c3)
 
 \forestset{
   dot/.style={circle, fill, inner sep=1.4pt},          
@@ -25402,7 +25402,7 @@ Après avoir classé les symboles par nombre d’occurrences croissant (étape 1
 
 1.  Justifier par le calcul que l’étape 2 mène à la situation illustrée par la Figure 2.
 
-![](figures/c771f7593464e8fd.svg){ .tikz loading=lazy }
+![](figures/f380114e46f91f7b.svg){ .tikz loading=lazy }
 
 Figure 2. Le résultat de l’étape 2
 
@@ -25552,7 +25552,7 @@ shannon(symbole, tab)
 
 Une ludothèque municipale a décidé de moderniser sa gestion en créant une base de données informatique. Cette base de données permettra de suivre les jeux disponibles, les emprunts effectués par les adhérents, ainsi que les avis laissés sur les différents jeux. Pour commencer, quatre tables principales ont été identifiées : `jeu`, `adhérent`, `emprunt` et `avis`. Ces tables et leurs relations vont permettre de stocker toutes les informations essentielles au bon fonctionnement de la ludothèque. On va considérer que la ludothèque n’a **qu’un exemplaire** de chaque jeu (deux jeux de la ludothèque ne peuvent donc pas avoir le même nom).
 
-![](figures/bf1e538ffe2adf56.svg){ .tikz loading=lazy }
+![](figures/01a71b8341cbbe2a.svg){ .tikz loading=lazy }
 
 Figure 1. La base de données de la ludothèque
 
@@ -25604,7 +25604,7 @@ Lorsque qu’un jeu est emprunté et n’a pas encore été rendu, la valeur de 
 
 La ludothèque décide d’organiser des événements. Pour cela, elle ajoute une relation `evenement` à sa base de données. En outre, pour chaque événement, elle souhaite garder en mémoire une trace des adhérents qui y ont participé. À cette fin, elle complète sa base avec une relation `participation`.
 
-![](figures/48d3b51716be086a.svg){ .tikz loading=lazy }
+![](figures/764f9d66cd8d01f0.svg){ .tikz loading=lazy }
 
 Figure 2. La base de données de la ludothèque actualisée
 
@@ -25948,11 +25948,11 @@ Depuis son poste de travail, Zoé exécute les deux commandes suivantes :
 
 <span id="sb-2025-PaysEtrangers-PE2" class="ancre"></span> Référence 25-NSIPE2 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-PaysEtrangers-PE2-1) (6 points) : La programmation en Python et la programmation dynamique
+- [Exercice 1](#sb-2025-PaysEtrangers-PE2-1) (6 points) : La programmation en Python et la programmation dynamique [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-PaysEtrangers-PE2-c1)
 
-- [Exercice 2](#sb-2025-PaysEtrangers-PE2-2) (6 points) : Les arbres binaires et la représentation binaire
+- [Exercice 2](#sb-2025-PaysEtrangers-PE2-2) (6 points) : Les arbres binaires et la représentation binaire [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-PaysEtrangers-PE2-c2)
 
-- [Exercice 3](#sb-2025-PaysEtrangers-PE2-3) (8 points) : La programmation objet en langage Python, les graphes et les bases de données
+- [Exercice 3](#sb-2025-PaysEtrangers-PE2-3) (8 points) : La programmation objet en langage Python, les graphes et les bases de données [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-PaysEtrangers-PE2-c3)
 
 <span id="sb-2025-PaysEtrangers-PE2-1" class="ancre"></span>
 
@@ -26430,7 +26430,7 @@ Exemple :
 
 Nous avons représenté un parc d’attractions par un graphe. Les sommets de ce graphe sont des attractions. Chaque attraction a une durée (en minutes). Les arêtes de ce graphe représentent la durée (en minutes) pour aller d’une attraction à une autre. Dans ce parc d’attractions, toutes les attractions ont des noms uniques.
 
-![](figures/f9745732734543b1.svg){ .tikz loading=lazy }
+![](figures/b0f8ed1449d6cbb2.svg){ .tikz loading=lazy }
 
 Figure 1. Parc d’attractions
 
@@ -26539,7 +26539,7 @@ Les visiteurs qui sont d’accord reçoivent un bracelet magnétique à l’entr
 
 Pour gérer ces photos et leur vente, le parc d’attractions utilise une base de données. La Figure 2 présente une représentation des trois relations de cette base dont les clés primaires sont les attributs soulignés, appelés `id` dans chaque relation et dont les clés étrangères sont précédées d’un caractère `#`. Pour chaque attribut est indiqué le nom de l’attribut, et son type après le symbole `:` le type `int` représente des entiers, le type `text` des chaînes de caractères et le type `float` des nombres flottants.
 
-![](figures/f6675f075793fe16.svg){ .tikz loading=lazy }
+![](figures/7674c7806f12568b.svg){ .tikz loading=lazy }
 
 Figure 2. Représentation des relations de la base de données utilisée.
 
@@ -27186,11 +27186,11 @@ class Pile(builtins.object)
 
 <span id="sb-2025-MetropoleRemplacement-J1" class="ancre"></span> Référence 25-NSIJ1ME3 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-MetropoleRemplacement-J1-1) (6 points)
+- [Exercice 1](#sb-2025-MetropoleRemplacement-J1-1) (6 points) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-MetropoleRemplacement-J1-c1)
 
-- [Exercice 2](#sb-2025-MetropoleRemplacement-J1-2) (6 points) : L’algorithmique, les listes et la programmation dynamique
+- [Exercice 2](#sb-2025-MetropoleRemplacement-J1-2) (6 points) : L’algorithmique, les listes et la programmation dynamique [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-MetropoleRemplacement-J1-c2)
 
-- [Exercice 3](#sb-2025-MetropoleRemplacement-J1-3) (8 points)
+- [Exercice 3](#sb-2025-MetropoleRemplacement-J1-3) (8 points) [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-MetropoleRemplacement-J1-c3)
 
 <span id="sb-2025-MetropoleRemplacement-J1-1" class="ancre"></span>
 
@@ -27214,7 +27214,7 @@ Dans un réseau informatique, lorsqu’une machine cherche à transmettre des do
 
 Dans le schéma réseau de la figure 1, toutes les machines du réseau `192.168.1.0/24` ont pour adresse de passerelle celle de l’interface `G0` du routeur `R1`, soit `192.168.1.254`.
 
-![](figures/98aa2cce15c25ced.svg){ .tikz loading=lazy }
+![](figures/30c2e0c5887ff077.svg){ .tikz loading=lazy }
 
 Figure 1. Réseau
 
@@ -28091,11 +28091,11 @@ def recherche_BMH(seq, chaine):
 
 <span id="sb-2025-MetropoleRemplacement-J2" class="ancre"></span> Référence 25-NSIJ2ME3 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-MetropoleRemplacement-J2-1) (6 points) : La programmation Python et la cryptographie
+- [Exercice 1](#sb-2025-MetropoleRemplacement-J2-1) (6 points) : La programmation Python et la cryptographie [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-MetropoleRemplacement-J2-c1)
 
-- [Exercice 2](#sb-2025-MetropoleRemplacement-J2-2) (6 points) : Les systèmes d’exploitation ainsi que sur programmation et la programmation orientée objet
+- [Exercice 2](#sb-2025-MetropoleRemplacement-J2-2) (6 points) : Les systèmes d’exploitation ainsi que sur programmation et la programmation orientée objet [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-MetropoleRemplacement-J2-c2)
 
-- [Exercice 3](#sb-2025-MetropoleRemplacement-J2-3) (8 points) : Principalement sur les bases de données, les graphes et la programmation de base en Python
+- [Exercice 3](#sb-2025-MetropoleRemplacement-J2-3) (8 points) : Principalement sur les bases de données, les graphes et la programmation de base en Python [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-MetropoleRemplacement-J2-c3)
 
 <span id="sb-2025-MetropoleRemplacement-J2-1" class="ancre"></span>
 
@@ -28111,7 +28111,7 @@ Ce chiffrement utilise un tableau de 5×5 lettres contenant un mot clef. On remp
 
 Par exemple, si on choisit comme clef le mot PLAYFAIR, le carré de chiffrement obtenu est le suivant :
 
-![](figures/f4d080f78adea31d.svg){ .tikz loading=lazy }
+![](figures/5c5bed21112bc338.svg){ .tikz loading=lazy }
 
 Figure 1. Carré de chiffrement obtenu avec le mot clef PLAYFAIR
 
@@ -28198,9 +28198,9 @@ Le chiffrement d’un message se fait ensuite en chiffrant chaque digramme (pair
 
 Par exemple, si le message est `’VIVELANSI’`, les digrammes sont : `’VI’, ’VE’, ’LA’, ’NS’, ’IX’` et leurs codages avec la clef `PLAYFAIR` sont :
 
-![](figures/9e23d48e0b0f19f0.svg){ .tikz .tikz-inline loading=lazy } ![](figures/3747ef85bcbcc4ef.svg){ .tikz .tikz-inline loading=lazy } ![](figures/d35e757fed640234.svg){ .tikz .tikz-inline loading=lazy }
+![](figures/c1ffea0132b3b0a9.svg){ .tikz .tikz-inline loading=lazy } ![](figures/d082608e60000685.svg){ .tikz .tikz-inline loading=lazy } ![](figures/09597a822705f717.svg){ .tikz .tikz-inline loading=lazy }
 
-![](figures/d35652a8ae53a83b.svg){ .tikz .tikz-inline loading=lazy } ![](figures/d6bcca176266fda6.svg){ .tikz .tikz-inline loading=lazy }
+![](figures/e234edf9507b589d.svg){ .tikz .tikz-inline loading=lazy } ![](figures/9da67dea0e2734a2.svg){ .tikz .tikz-inline loading=lazy }
 
 Figure 2. Chiffrement de quelques digrammes
 
@@ -28441,7 +28441,7 @@ permission):
 
 Un supermarché utilise une base de données qui contient des informations sur les produits, les fournisseurs, les commandes passées et leurs détails. Le modèle relationnel de cette base est donné par le schéma ci-dessous :
 
-![](figures/0c6a598a459f01eb.svg){ .tikz loading=lazy }
+![](figures/087bcea8746f75e1.svg){ .tikz loading=lazy }
 
 Figure 1. Schéma relationnel de cette base
 
@@ -28528,7 +28528,7 @@ Un fournisseur, dont l’entrepôt est situé à Toulouse, approvisionne différ
 
 On utilise un graphe dont les sommets sont les initiales des villes où se situent les supermarchés et l’entrepôt du fournisseur. Les arêtes sont pondérées avec les distances en kilomètres entre les villes.
 
-![](figures/0703f187107dd85a.svg){ .tikz loading=lazy }
+![](figures/6329e818d951eb3a.svg){ .tikz loading=lazy }
 
 Figure 2. Graphe représentant le réseau routier
 
@@ -28639,11 +28639,11 @@ Un élève souhaite utiliser ChatGPT pour trouver un algorithme qui détermine l
 
 <span id="sb-2025-NouvelleCaledonie-J1" class="ancre"></span> Référence 25-NSIJ1NC1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-NouvelleCaledonie-J1-1) (6 points) : Les graphes, les protocoles réseaux et la programmation orientée objet
+- [Exercice 1](#sb-2025-NouvelleCaledonie-J1-1) (6 points) : Les graphes, les protocoles réseaux et la programmation orientée objet [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-NouvelleCaledonie-J1-c1)
 
-- [Exercice 2](#sb-2025-NouvelleCaledonie-J1-2) (6 points) : Les bases de données et la programmation orientée objet
+- [Exercice 2](#sb-2025-NouvelleCaledonie-J1-2) (6 points) : Les bases de données et la programmation orientée objet [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-NouvelleCaledonie-J1-c2)
 
-- [Exercice 3](#sb-2025-NouvelleCaledonie-J1-3) (8 points) : L’algorithmique, la représentation binaire des entiers positifs et la programmation en langage Python
+- [Exercice 3](#sb-2025-NouvelleCaledonie-J1-3) (8 points) : L’algorithmique, la représentation binaire des entiers positifs et la programmation en langage Python [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-NouvelleCaledonie-J1-c3)
 
 <span id="sb-2025-NouvelleCaledonie-J1-1" class="ancre"></span>
 
@@ -28655,7 +28655,7 @@ Un élève souhaite utiliser ChatGPT pour trouver un algorithme qui détermine l
 
 Le graphe suivant modélise un ensemble de routeurs ; les sommets sont les routeurs, les arêtes les liaisons entre ceux-ci.
 
-![](figures/ceaeb2ae456c3251.svg){ .tikz loading=lazy }
+![](figures/49fe4b2cafdf2885.svg){ .tikz loading=lazy }
 
 Figure 1. Schéma des routeurs et des liaisons
 
@@ -29082,7 +29082,7 @@ De plus, il faut conserver au moins un chiffre par ligne.
 
 Par exemple, la figure suivante représente un plateau de jeu et une solution :
 
-![](figures/3ecc7664e99b4302.svg){ .tikz .tikz-inline loading=lazy } ![](figures/034c07efb5c8defa.svg){ .tikz .tikz-inline loading=lazy }
+![](figures/1faf50396a0b0f23.svg){ .tikz .tikz-inline loading=lazy } ![](figures/0eae0fe4a4ef70e7.svg){ .tikz .tikz-inline loading=lazy }
 
 Figure 1. Plateau de jeu (à gauche) et une solution (à droite).
 
@@ -29216,11 +29216,11 @@ Finalement, on vérifie qu’un plateau proposé comme solution respecte bien le
 
 <span id="sb-2025-NouvelleCaledonie-J2" class="ancre"></span> Référence 25-NSIJ2NC1 — durée 3 h 30 — liste des sujets
 
-- [Exercice 1](#sb-2025-NouvelleCaledonie-J2-1) (6 points) : La sécurisation des communications, la représentation des données et la programmation en Python
+- [Exercice 1](#sb-2025-NouvelleCaledonie-J2-1) (6 points) : La sécurisation des communications, la représentation des données et la programmation en Python [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-NouvelleCaledonie-J2-c1)
 
-- [Exercice 2](#sb-2025-NouvelleCaledonie-J2-2) (6 points) : Les bases de données et la programmation Python et la gestion de bugs
+- [Exercice 2](#sb-2025-NouvelleCaledonie-J2-2) (6 points) : Les bases de données et la programmation Python et la gestion de bugs [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-NouvelleCaledonie-J2-c2)
 
-- [Exercice 3](#sb-2025-NouvelleCaledonie-J2-3) (8 points) : Les structures de données, la programmation, les graphes
+- [Exercice 3](#sb-2025-NouvelleCaledonie-J2-3) (8 points) : Les structures de données, la programmation, les graphes [$\blacktriangleright$ corrigé](corriges-des-sujets-de-bac.md#sb-2025-NouvelleCaledonie-J2-c3)
 
 <span id="sb-2025-NouvelleCaledonie-J2-1" class="ancre"></span>
 
@@ -29882,7 +29882,7 @@ Ce graphe est également appelé *automate des états*.
 
 Voici par exemple l’automate des états des jonglages à deux balles, de hauteur maximale 4.
 
-![](figures/8ba1ffba84170cc8.svg){ .tikz loading=lazy }  
+![](figures/517d7a338c5a75e7.svg){ .tikz loading=lazy }  
 Figure 4. Ensemble des états et lancers, à deux balles et hauteur maximale 4
 
 On a choisi de représenter les états par des chaînes de caractères : `’11000’` représente l’état `[1, 1, 0, 0, 0]` dans les parties précédentes.

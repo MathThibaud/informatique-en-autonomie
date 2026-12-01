@@ -1,6 +1,6 @@
 # Corrigés des sujets de bac
 
-Corrigés proposés pour une partie des sujets ; le code et les requêtes ont été vérifiés par exécution. Un encadré orange signale une difficulté ou une erreur du sujet. D’autres réponses peuvent être correctes. Sujets officiels : ministère de l’Éducation nationale (éduscol), sessions 2023 à 2026, réutilisés selon la Licence ouverte Etalab 2.0 (<https://github.com/etalab/licence-ouverte/blob/master/LO.md>).
+Corrigés de tous les sujets ; le code et les requêtes ont été vérifiés par exécution. Un encadré orange signale une difficulté ou une erreur du sujet. D’autres réponses peuvent être correctes. Sujets officiels : ministère de l’Éducation nationale (éduscol), sessions 2023 à 2026, réutilisés selon la Licence ouverte Etalab 2.0 (<https://github.com/etalab/licence-ouverte/blob/master/LO.md>).
 
 ## Corrigé — session 2023 — Sujet zéro A 2023
 
@@ -2579,6 +2579,269 @@ Avec les listes `p1` à `p4` de l’énoncé, `ordonnancement(liste_proc)` renvo
 
     Dans le code de l’énoncé, la fonction s’appelle `ordonancement` (un seul « n ») : on a rétabli le nom `ordonnancement` utilisé dans le texte. On suppose aussi, comme l’énoncé le suggère, que `scrutation` n’ajoute pas à la liste d’attente un processus qui s’y trouve déjà ou qui est terminé (liste vide).
 
+## Corrigé — session 2023 — Métropole, jour 1
+
+<span id="sb-2023-Metropole-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2023-Metropole-J1)
+
+<span id="sb-2023-Metropole-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (3 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.a.** Une clé primaire doit identifier chaque enregistrement de la relation : deux enregistrements différents ne peuvent pas avoir la même valeur pour cet attribut (contrainte d’unicité), et cette valeur doit toujours être renseignée.
+
+**Question 1.b.** Une commande relie un client à un meuble :
+
+- `idClient` contient l’`id` d’un enregistrement de `Clients` : il indique quel client a passé la commande ;
+
+- `idMeuble` contient l’`id` d’un enregistrement de `Meubles` : il indique quel meuble est commandé.
+
+Ces clés étrangères assurent aussi la cohérence de la base (contrainte de référence) : on ne peut pas enregistrer une commande pour un client ou un meuble qui n’existe pas.
+
+**Question 1.c.** `Meubles (``id``, intitule, prix, stock, description)`
+
+La clé primaire est `id` (plusieurs meubles ont le même intitulé, par exemple `’skap’`, donc `intitule` ne convient pas). Cette relation n’a pas de clé étrangère.
+
+**Question 2.** La requête renvoie les deux armoires `’skap’` :
+
+| id  | stock | description              |
+|:---:|:-----:|:-------------------------|
+| 62  |   2   | Armoire blanche 3 portes |
+| 63  |   3   | Armoire noire 3 portes   |
+
+**Question 3.**
+
+```text
+SELECT nom, prenom
+FROM Clients
+WHERE ville = 'Paris';
+```
+
+**Question 4.**
+
+```text
+UPDATE Meubles
+SET stock = 50
+WHERE id = 98;
+```
+
+On sélectionne le meuble par sa clé primaire `id` : une condition sur l’intitulé modifierait tous les meubles `’hylla’`.
+
+**Question 5.**
+
+```text
+INSERT INTO Meubles (id, intitule, prix, stock, description)
+VALUES (65, 'matta', 95.99, 25, 'Tapis vert à pois rouges');
+```
+
+La liste des attributs peut être omise si les valeurs sont données dans l’ordre du schéma.
+
+**Question 6.** Il faut une jointure entre `Clients` et `Commandes` :
+
+```text
+SELECT Clients.nom, Clients.prenom
+FROM Clients
+JOIN Commandes ON Clients.id = Commandes.idClient
+WHERE Commandes.date = '30/04/2021';
+```
+
+Un client qui a passé plusieurs commandes ce jour-là apparaît plusieurs fois. On peut aussi accepter `SELECT DISTINCT Clients.nom, Clients.prenom`, qui supprime ces doublons.
+
+<span id="sb-2023-Metropole-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (3 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Chaque routeur est relié à au moins deux autres routeurs et les liaisons forment des boucles (par exemple R1-R2-R3 et R2-R3-R4-R5) : chaque liaison appartient à une boucle. Si une liaison est coupée, on peut donc toujours faire le tour de la boucle par l’autre côté : tous les routeurs restent reliés entre eux, et donc tous les sites aussi.
+
+**Question 2.** On suit les tables à partir du routeur de SiteB : R2 envoie vers R3, R3 vers R4, R4 vers R5, et R5 est relié directement à SiteC. Le chemin est :
+
+$$\text{SiteB} \to \text{R2} \to \text{R3} \to \text{R4} \to \text{R5} \to \text{SiteC}.$$
+
+**Question 3.** On cherche, depuis R1, le chemin qui traverse le moins de routeurs :
+
+<table>
+<thead>
+<tr>
+<th colspan="3" style="text-align: left;">Routeur R1 (RIP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Destination</td>
+<td style="text-align: center;">Suivant</td>
+<td style="text-align: center;">Nombre de sauts</td>
+</tr>
+<tr>
+<td style="text-align: center;">SiteA</td>
+<td style="text-align: center;">Local</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">SiteB</td>
+<td style="text-align: center;">R2</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">SiteC</td>
+<td style="text-align: center;">R2</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: center;">SiteD</td>
+<td style="text-align: center;">R3</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+
+(SiteB : R1-R2 ; SiteC : R1-R2-R5 ; SiteD : R1-R3-R4.)
+
+**Question 4.** RIP ne tient compte que du nombre de sauts, pas du débit des liaisons. D’après la question 3, les paquets de R1 vers SiteC passent par R1-R2-R5, donc par la Liaison2 qui est très lente, alors que le chemin R1-R3-R4-R5, avec un saut de plus, utilise des liaisons bien plus rapides. RIP choisit donc ici un chemin lent.
+
+**Question 5.a.** Le coût est inversement proportionnel au débit : la liaison de débit le plus faible est celle de coût le plus élevé, la **Liaison2** (coût 1 000 000, soit un débit de $10^{10}/10^{6} = 10^{4}$ bit/s).
+
+**Question 5.b.** SiteA est relié à R1 et SiteC à R5 (liaisons de coût 0) :
+
+| Chemin | Liaisons | Coût |
+|:---|:---|---:|
+| SiteA-R1-R2-R5-SiteC | L1 + L2 | $100\,000 + 1\,000\,000 = 1\,100\,000$ |
+| SiteA-R1-R2-R3-R4-R5-SiteC | L1 + L3 + L5 + L6 | $100\,000 + 5 + 5 + 10 = 100\,020$ |
+| SiteA-R1-R3-R2-R5-SiteC | L4 + L3 + L2 | $50\,000 + 5 + 1\,000\,000 = 1\,050\,005$ |
+| SiteA-R1-R3-R4-R5-SiteC | L4 + L5 + L6 | $50\,000 + 5 + 10 = 50\,015$ |
+
+**Question 5.c.** Pour chaque destination, on garde le chemin de coût minimal :
+
+<table>
+<thead>
+<tr>
+<th colspan="3" style="text-align: left;">Routeur R1 (OSPF)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Destination</td>
+<td style="text-align: center;">Suivant</td>
+<td style="text-align: center;">Coût total du chemin</td>
+</tr>
+<tr>
+<td style="text-align: center;">SiteA</td>
+<td style="text-align: center;">Local</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">SiteB</td>
+<td style="text-align: center;">R3</td>
+<td style="text-align: center;">50 005</td>
+</tr>
+<tr>
+<td style="text-align: center;">SiteC</td>
+<td style="text-align: center;">R3</td>
+<td style="text-align: center;">50 015</td>
+</tr>
+<tr>
+<td style="text-align: center;">SiteD</td>
+<td style="text-align: center;">R3</td>
+<td style="text-align: center;">50 005</td>
+</tr>
+</tbody>
+</table>
+
+SiteB : R1-R3-R2 coûte $50\,000 + 5 = 50\,005$, moins que la liaison directe R1-R2 ($100\,000$) ; SiteC : R1-R3-R4-R5 (question 5.b) ; SiteD : R1-R3-R4 coûte $50\,000 + 5$.
+
+<span id="sb-2023-Metropole-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie 1**
+
+**Question 1.** `nom`, `tab_voisines`, `tab_couleurs_disponibles` et `couleur_attribuee` sont tous les quatre des **attributs** de la classe `Region` (ils sont définis par `self.…` dans le constructeur).
+
+**Question 2.** `nom_region` est une chaîne de caractères (type `str`), comme l’indique la docstring.
+
+**Question 3.**
+
+```text
+ge = Region('Grand Est')
+```
+
+**Question 4.**
+
+```text
+    return self.tab_couleurs_disponibles[0]
+```
+
+**Question 5.**
+
+```text
+    return len(self.tab_voisines)
+```
+
+**Question 6.** Une région est coloriée dès que son attribut `couleur_attribuee` ne vaut plus `None` :
+
+```text
+    return self.couleur_attribuee is not None
+```
+
+(On peut aussi écrire `return self.couleur_attribuee != None`.)
+
+**Question 7.** On teste la présence de la couleur avant d’appeler `remove`, qui provoquerait une erreur sinon :
+
+```text
+    if couleur in self.tab_couleurs_disponibles:
+        self.tab_couleurs_disponibles.remove(couleur)
+```
+
+**Question 8.** On parcourt le tableau des voisines ; on renvoie `False` seulement après avoir tout parcouru :
+
+```text
+    for voisine in self.tab_voisines:
+        if voisine == region:
+            return True
+    return False
+```
+
+**Partie 2**
+
+**Question 9.**
+
+```text
+    tab = []
+    for region in self.tab_regions:
+        if not region.est_coloriee():
+            tab.append(region)
+    return tab
+```
+
+**Question 10.a.** La méthode renvoie `None` lorsque le tableau renvoyé par `renvoie_tab_regions_non_coloriees` est vide : la boucle ne s’exécute pas et `region_max` garde sa valeur initiale. C’est le cas quand toutes les régions du pays ont déjà une couleur (ou quand le pays n’a aucune région).
+
+Dans le cas contraire, la première région non coloriée a au moins 0 voisine, donc plus que $-1$ : `region_max` est forcément modifiée.
+
+**Question 10.b.** La région renvoyée :
+
+- n’est pas encore coloriée ;
+
+- possède le plus grand nombre de régions voisines parmi les régions non coloriées (en cas d’égalité, c’est la première rencontrée dans `tab_regions`, à cause de l’inégalité stricte).
+
+**Question 11.**
+
+```text
+def colorie(self):
+    region = self.renvoie_max()
+    while region is not None:
+        couleur = region.renvoie_premiere_couleur_disponible()
+        region.couleur_attribuee = couleur
+        for voisine in region.tab_voisines:
+            voisine.retire_couleur(couleur)
+        region = self.renvoie_max()
+```
+
+Il est inutile de tester si la couleur est dans le tableau de la voisine : `retire_couleur` ne fait rien dans le cas contraire. Testé sur les 13 régions de la France métropolitaine : aucune région n’a la même couleur qu’une de ses voisines, et quatre couleurs suffisent.
+
 ## Corrigé — session 2023 — Métropole, jour 2
 
 <span id="sb-2023-Metropole-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2023-Metropole-J2)
@@ -4915,6 +5178,7246 @@ Résultat (testé) : Herbert Franck, K.Dick Philip, Hamilton Peter. Si un auteur
 
 **Question 18.** Un tel annuaire contient des **données personnelles** (date de naissance, téléphone, adresse électronique…), protégées par le RGPD. L’élève devrait obtenir le consentement de chaque personne (et de ses responsables légaux pour un mineur), n’enregistrer que les données nécessaires, les sécuriser (accès réservé, mot de passe, pas de publication en ligne), informer les personnes et leur permettre de consulter, rectifier ou supprimer leurs données. Sinon, ces données pourraient être diffusées ou utilisées à mauvais escient (démarchage, harcèlement, usurpation d’identité).
 
+## Corrigé — session 2024 — Amérique du Nord, jour 1
+
+<span id="sb-2024-AmeriqueNord-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-AmeriqueNord-J1)
+
+<span id="sb-2024-AmeriqueNord-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Un processus peut être **prêt** (il attend que le processeur lui soit attribué), **élu** (il est en cours d’exécution sur le processeur) ou **bloqué** (il attend une ressource ou un événement, par exemple une entrée-sortie).
+
+**Question 2.** Sans ressource à acquérir, un processus ne peut jamais être bloqué : il est soit **prêt**, soit **élu**.
+
+**Question 3.** On teste si la file est vide avant de défiler :
+
+```text
+    def defile(self):
+        """ Renvoie le premier élément de la file et l'enlève de la file """
+        if self.est_vide():
+            return None
+        return self.contenu.pop(0)
+```
+
+**Question 4.** À chaque cycle, le processus créé est enfilé avant que l’ordonnanceur ne choisisse le processus à exécuter (on a vérifié que cette règle redonne la figure 1) :
+
+![](figures/52ec7c291729249b.svg){ .tikz loading=lazy }
+
+Ordre d’exécution : p1, p1, p3, p1, p2, p3, p4, p1, p2, p3, p4, p2, p3, p4, p3 (15 cycles, soit $4 + 3 + 5 + 3$).
+
+**Question 5.** On complète le code, en alignant la méthode `tourniquet` sur les autres méthodes (l’indentation du sujet est décalée d’un espace) :
+
+```text
+class Ordonnanceur:
+
+    def __init__(self):
+        self.temps = 0
+        self.file = File()
+
+    def ajoute_nouveau_processus(self, proc):
+        '''Ajoute un nouveau processus dans la file de
+          l'ordonnanceur. '''
+        self.file.enfile(proc)
+
+    def tourniquet(self):
+        '''Effectue une étape d'ordonnancement et renvoie le nom
+           du processus élu.'''
+        self.temps += 1
+        if not self.file.est_vide():
+            proc = self.file.defile()
+            proc.execute_un_cycle()
+            if not proc.est_fini():
+                self.file.enfile(proc)
+            return proc.nom
+        else:
+            return None
+```
+
+**Question 6.** Avant chaque appel à `tourniquet`, on ajoute le processus éventuellement créé au cycle `ordo.temps` ; on s’arrête dès que `tourniquet` renvoie `None` :
+
+```text
+ordo = Ordonnanceur()
+if ordo.temps in depart_proc:
+    ordo.ajoute_nouveau_processus(depart_proc[ordo.temps])
+nom = ordo.tourniquet()
+while nom is not None:
+    print(nom)
+    if ordo.temps in depart_proc:
+        ordo.ajoute_nouveau_processus(depart_proc[ordo.temps])
+    nom = ordo.tourniquet()
+```
+
+Ce programme affiche les 15 noms dans l’ordre de la question 4.
+
+Remarque : ce programme s’arrête dès que la file est vide ; il conviendrait mal à une situation où un processus serait créé après un moment sans aucun processus en cours, ce qui n’est pas le cas ici.
+
+**Question 7.** On suit le chronogramme de la figure 1 ; chaque cycle exécute une ligne du tableau du processus élu :
+
+- cycle 0 : D acquiert le fichier ; cycle 1 : D fait des calculs ;
+
+- cycle 2 : B acquiert le clavier ;
+
+- cycle 3 : D demande le clavier, détenu par B : D est bloqué ;
+
+- cycle 4 : A acquiert le GPU ;
+
+- cycle 5 : B demande le fichier, détenu par D : B est bloqué.
+
+D attend le clavier que détient B, et B attend le fichier que détient D : aucun des deux ne peut avancer ni libérer sa ressource. C’est une situation d’**interblocage**.
+
+<span id="sb-2024-AmeriqueNord-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A : Matrice d’adjacence**
+
+**Question 1.** Le graphe est non orienté (l’amitié est réciproque) ; il a 8 sommets et 13 arêtes.
+
+![](figures/16e0e7dc0a11fcf7.svg){ .tikz loading=lazy }
+
+**Question 2.** La matrice est symétrique, avec des 0 sur la diagonale :
+
+```text
+# sommets :     G, J, Y, E, N, M, A, L
+matrice_adj = [[0, 1, 1, 0, 1, 1, 0, 0], # G
+               [1, 0, 1, 1, 0, 0, 0, 1], # J
+               [1, 1, 0, 1, 1, 1, 1, 0], # Y
+               [0, 1, 1, 0, 1, 0, 0, 0], # E
+               [1, 0, 1, 1, 0, 0, 0, 0], # N
+               [1, 0, 1, 0, 0, 0, 1, 0], # M
+               [0, 0, 1, 0, 0, 1, 0, 0], # A
+               [0, 1, 0, 0, 0, 0, 0, 0]] # L
+```
+
+**Question 3.** `position(sommets, ’G’)` renvoie `0` (`’G’` est le premier élément de la liste) ; `position(sommets, ’Z’)` renvoie `None`, car `’Z’` n’est pas dans la liste (dans la console, rien ne s’affiche).
+
+**Question 4.** Le nombre d’amis de `s` est la somme des valeurs de sa ligne dans la matrice. Le dernier `return` est aligné sur la boucle (4 espaces) :
+
+```text
+def nb_amis(L, m, s):
+    pos_s = position(L, s)
+    if pos_s == None:
+        return None
+    amis = 0
+    for i in range(len(m)):
+        amis += m[pos_s][i]
+    return amis
+```
+
+**Question 5.** La ligne de G contient quatre 1 : l’appel renvoie `4` (Gabriel a 4 amis : Jade, Yanis, Nina et Milo).
+
+**Partie B : Dictionnaire de listes d’adjacence**
+
+**Question 6.** `c` est une **clé** et `v` la **valeur** associée à cette clé : `d[c]` vaut `v`. Ici, les clés sont les sommets et chaque valeur est la liste des voisins (des amis) du sommet.
+
+**Question 7.**
+
+```text
+graphe = {'G' : ['J', 'Y', 'N', 'M'],
+          'J' : ['G', 'Y', 'E', 'L'],
+          'Y' : ['G', 'J', 'E', 'N', 'M', 'A'],
+          'E' : ['J', 'Y', 'N'],
+          'N' : ['G', 'Y', 'E'],
+          'M' : ['G', 'Y', 'A'],
+          'A' : ['Y', 'M'],
+          'L' : ['J']
+         }
+```
+
+**Question 8.** Le nombre d’amis est la longueur de la liste des voisins :
+
+```text
+def nb_amis(d, s):
+    return len(d[s])
+```
+
+**Question 9.** Depuis Lou, on atteint Jade, puis par Jade : Gabriel, Yanis et Emma, puis Nina. Milo et Anas ne sont plus reliés à ce groupe. Le cercle d’amis de Lou est donc : Jade, Gabriel, Yanis, Emma et Nina.
+
+On peut aussi accepter une liste qui contient Lou elle-même, comme celle que renvoie le parcours de la question 10 : `[’L’, ’J’, ’G’, ’N’, ’Y’, ’E’]` avec le dictionnaire donné.
+
+**Question 10.** On complète en suivant l’algorithme :
+
+```text
+def parcours_en_profondeur(d, s, visites = []):
+    visites.append(s)
+    for v in d[s]:
+        if v not in visites:
+            parcours_en_profondeur(d, v)
+    return visites
+```
+
+`parcours_en_profondeur(graphe, ’L’)` renvoie `[’L’, ’J’, ’G’, ’N’, ’Y’, ’E’]` avec le dictionnaire de l’énoncé (et `[’L’, ’J’, ’G’, ’Y’, ’E’, ’N’]` avec le dictionnaire où l’amitié Gabriel-Yanis est conservée).
+
+!!! remarque "Attention"
+
+    Ce code ne fonctionne que pour un seul appel dans le programme : la liste par défaut `visites = []` est créée une seule fois et partagée par tous les appels, et l’appel récursif ne transmet pas `visites`. Version correcte :
+
+    ```text
+    def parcours_en_profondeur(d, s, visites=None):
+        if visites is None:
+            visites = []
+        visites.append(s)
+        for v in d[s]:
+            if v not in visites:
+                parcours_en_profondeur(d, v, visites)
+        return visites
+    ```
+
+<span id="sb-2024-AmeriqueNord-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Le séparateur est le point-virgule `;`.
+
+**Question 2.** Certaines réponses contiennent des virgules (par exemple « Allemagne, Italie, Japon »). Avec la virgule comme séparateur, ces réponses seraient coupées en plusieurs champs. Le point-virgule n’apparaît dans aucune donnée.
+
+**Question 3.** On reprend l’exemple en changeant le séparateur :
+
+```text
+def charger(nom_fichier):
+    with open(nom_fichier, 'r') as fichier:
+        donnees = list(csv.DictReader(fichier, delimiter=';'))
+    return donnees
+```
+
+La fonction renvoie une liste de dictionnaires, un par ligne du fichier, dont les clés sont les descripteurs de la première ligne.
+
+**Question 4.** C’est la fonction `sleep` du module `time` (`time.sleep(5)` met le programme en pause pendant 5 secondes, le temps de chercher la réponse).
+
+**Question 5.** `donnees[i]` est un dictionnaire (type `dict`), par exemple `{’discipline’: ’histoire’, ’chapitre’: ’2GM’, ’question’: ’les Alliés’, ’réponse’: ’…’}`.
+
+**Question 6.**
+
+```text
+flashcard = charger('flashcards.csv')
+d = choix_discipline(flashcard)
+c = choix_chapitre(flashcard, d)
+entrainement(flashcard, d, c)
+```
+
+Programme testé sur l’extrait du fichier (en alignant les lignes 15 à 18 sur la boucle de la ligne 11) : choisir 1 puis 2 affiche les trois questions du chapitre « 2GM » d’histoire. Dans `choix_chapitre`, il serait plus juste d’écrire `donnees[i]` au lieu de `flashcard[i]` (lignes 23-24) : le code n’utilise pas son paramètre et ne fonctionne que parce que la variable globale `flashcard` est définie ligne 41.
+
+**Partie B**
+
+**Question 7.**
+
+```text
+INSERT INTO boite (id, lib, frequence)
+VALUES (5, 'tous les quinze jours', 15);
+```
+
+**Question 8.** L’enregistrement a pour identifiant 5 ; c’est l’attribut `reponse` qui contient la date erronée :
+
+```text
+UPDATE flashcard
+SET reponse = '7 décembre 1941'
+WHERE id = 5;
+```
+
+**Question 9.**
+
+```text
+SELECT lib FROM discipline;
+```
+
+**Question 10.** Il faut une jointure entre `chapitre` et `discipline` :
+
+```text
+SELECT chapitre.lib
+FROM chapitre
+JOIN discipline ON chapitre.id_disc = discipline.id
+WHERE discipline.lib = 'histoire';
+```
+
+**Question 11.** Une flashcard est reliée à sa discipline par l’intermédiaire de son chapitre :
+
+```text
+SELECT flashcard.id
+FROM flashcard
+JOIN chapitre ON flashcard.id_ch = chapitre.id
+JOIN discipline ON chapitre.id_disc = discipline.id
+WHERE discipline.lib = 'histoire';
+```
+
+**Question 12.**
+
+```text
+DELETE FROM flashcard
+WHERE id_boite = 3;
+```
+
+Toutes ces requêtes ont été testées dans `sqlite3` sur une petite base construite d’après la description des quatre tables.
+
+## Corrigé — session 2024 — Amérique du Nord, jour 2
+
+<span id="sb-2024-AmeriqueNord-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-AmeriqueNord-J2)
+
+<span id="sb-2024-AmeriqueNord-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** On utilise une variable temporaire pour ne pas perdre la valeur de `tab[i]` :
+
+```text
+def echange(tab, i, j):
+    temp = tab[i]
+    tab[i] = tab[j]
+    tab[j] = temp
+```
+
+(En Python, on peut aussi écrire `tab[i], tab[j] = tab[j], tab[i]`.)
+
+**Question 2.** Les deux premiers tiers vont de `i` à `j-k`, les deux derniers de `i+k` à `j` :
+
+```text
+        triStooge(tab, i, j - k)
+        triStooge(tab, i + k, j)
+        triStooge(tab, i, j - k)
+```
+
+**Question 3.** L’algorithme est **récursif** : la fonction `triStooge` s’appelle elle-même (lignes 6, 7 et 8). Le cas de base est atteint quand `j - i` vaut 1 (deux éléments) : il n’y a alors plus d’appel.
+
+**Question 4.** Lors du premier appel, `i = 0` et `j = 5`, donc `k = (5 - 0 + 1) // 3 = 6 // 3 = 2`.
+
+**Question 5.** L’appel initial fait 3 appels ; chacun d’eux porte sur 4 éléments et fait à son tour 3 appels, soit 9 appels ; chacun de ces 9 appels porte sur 3 éléments et fait 3 appels sur 2 éléments, soit 27 appels, qui ne font plus d’appel. Au total :
+
+$$3 + 9 + 27 = 39 \text{ appels récursifs}.$$
+
+(Nombre confirmé en exécutant le programme avec un compteur.)
+
+**Question 6.**
+
+- Case 1 : l’appel `triStooge(A,0,3)` a `k = 4 // 3 = 1` ; ses appels sont `(A,0,2)`, `(A,1,3)`, `(A,0,2)`. La case 1 est donc `triStooge(A,1,3)`.
+
+- Case 2 : l’appel `triStooge(A,2,4)` a `k = 3 // 3 = 1` ; son premier appel porte sur les indices 2 à $4-1=3$ : c’est `triStooge(A,2,3)`.
+
+- Case 3 : le troisième appel de `triStooge(A,0,5)` (avec `k = 2`) trie à nouveau les deux premiers tiers : `triStooge(A,0,3)`.
+
+**Question 7.** On suit le tableau, dont la première ligne part de `A = [5, 6, 4, 2]`. L’appel `triStooge(A,0,3)` échange d’abord 5 et 2 (d’où `[2, 6, 4, 5]`), puis, avec `k = 1`, fait les trois appels des lignes suivantes :
+
+| Appel              | Valeur de A avant l’appel | Valeur de A après l’appel |
+|:-------------------|:--------------------------|:--------------------------|
+| `triStooge(A,0,3)` | `[5, 6, 4, 2]`            | `[2, 4, 5, 6]`            |
+| `triStooge(A,0,2)` | `[2, 6, 4, 5]`            | `[2, 4, 6, 5]`            |
+| `triStooge(A,1,3)` | `[2, 4, 6, 5]`            | `[2, 4, 5, 6]`            |
+| `triStooge(A,0,2)` | `[2, 4, 5, 6]`            | `[2, 4, 5, 6]`            |
+
+L’énoncé annonce `A = [5, 4, 6, 2]`, mais le tableau part de `[5, 6, 4, 2]` et sa deuxième ligne n’est cohérente qu’avec cette valeur : on a suivi le tableau. (Avec `[5, 4, 6, 2]`, la deuxième ligne commencerait par `[2, 4, 6, 5]` et le résultat final serait le même.)
+
+**Question 8.** Le tri fusion a un coût de l’ordre de $n \log_2 n$ dans le pire des cas, ce qui est strictement meilleur que $n^{8/3}$.
+
+On peut aussi accepter le tri par insertion ou le tri par sélection : leur coût dans le pire des cas est de l’ordre de $n^{2}$, lui aussi strictement meilleur que $n^{8/3}$.
+
+<span id="sb-2024-AmeriqueNord-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Les clients sont triés par nom, dans l’ordre alphabétique :
+
+| nom_client | prenom_client |
+|:----------:|:-------------:|
+|   Dufour   |     Marc      |
+|   Martin   |    Sophie     |
+
+**Question 2.**
+
+```text
+SELECT nom_medic
+FROM medicament
+WHERE prix < 3;
+```
+
+Résultat : Acide acétylsalicylique et Gel hydroalcoolique 100 ml.
+
+**Question 3.** La troisième cliente reçoit l’identifiant 3 ; le numéro de sécurité sociale (15 chiffres) est une chaîne de caractères :
+
+```text
+INSERT INTO client (id_client, nom_client, prenom_client, num_secu_sociale)
+VALUES (3, 'Durand', 'Nathalie', '269054958815780');
+```
+
+**Question 4.** Deux attributs de `ordonnance` sont des clés étrangères :
+
+- `id_client`, qui fait référence à `id_client` de la relation `client` : il indique à quel client l’ordonnance a été délivrée ;
+
+- `id_medic`, qui fait référence à `id_medic` de la relation `medicament` : il indique quel médicament est prescrit.
+
+Elles relient les tables entre elles (on peut faire des jointures) et garantissent la cohérence de la base : on ne peut pas saisir une ordonnance pour un client ou un médicament inexistant.
+
+**Question 5.**
+
+- Ligne 7 (Paracétamol) : au plus 3 comprimés par jour pendant 2 jours, soit au plus 6 comprimés ; une boîte en contient 8 : **1 boîte**.
+
+- Ligne 8 (Acide ascorbique) : 1 comprimé par jour pendant 4 semaines, soit $4 \times 7 = 28$ comprimés ; une boîte en contient 10 : **3 boîtes** (2 boîtes ne donneraient que 20 comprimés).
+
+**Question 6.** On considère que `quantite` est le nombre de boîtes en stock. Madame Martin emporte 3 boîtes d’Acide ascorbique :
+
+```text
+UPDATE medicament
+SET quantite = quantite - 3
+WHERE nom_medic = 'Acide ascorbique';
+```
+
+Le stock passe de 450 à 447. (On peut aussi écrire `SET quantite = 447` ou `WHERE id_medic = 4`.)
+
+On peut aussi accepter la lecture où `quantite` compte les comprimés : on retire alors les $3 \times 10 = 30$ comprimés des trois boîtes (`SET quantite = quantite - 30`).
+
+**Question 7.** Le prix est celui d’une boîte :
+
+$$1 \times 3{,}50 + 3 \times 5{,}50 = 3{,}50 + 16{,}50 = 20 \text{ euros}.$$
+
+**Question 8.** Le nom du médicament est dans `medicament` : il faut une jointure.
+
+```text
+SELECT medicament.nom_medic
+FROM medicament
+JOIN ordonnance ON medicament.id_medic = ordonnance.id_medic
+WHERE ordonnance.id_ordo = 6;
+```
+
+Résultat : Acide acétylsalicylique.
+
+Toutes les requêtes ont été testées dans `sqlite3` sur les tables de l’énoncé.
+
+<span id="sb-2024-AmeriqueNord-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Par exemple `192.168.1.3`. Avec le masque `255.255.255.0`, les trois premiers octets forment l’adresse du réseau. Il faut :
+
+- que l’adresse commence par `192.168.1` (même réseau qu’Alice et Bob) ;
+
+- que le dernier octet soit différent de 0 (adresse du réseau `192.168.1.0`) et de 255 (adresse de diffusion) ;
+
+- que l’adresse ne soit pas déjà utilisée : le dernier octet doit être différent de 1 (Alice) et de 2 (Bob).
+
+Toute adresse `192.168.1.`$x$ avec $x$ entier compris entre 3 et 254 convient.
+
+**Question 2.**
+
+```text
+[Transaction('Alice', 'Charlie', 10), Transaction('Bob', 'Alice', 5)]
+```
+
+**Question 3.** Le bloc0 est le premier bloc de la blockchain : aucun bloc n’a été créé avant lui, il n’a donc pas de bloc précédent. C’est la fin de la liste chaînée, marquée par `None` (`creer_bloc_0` renvoie `Bloc(liste_transactions, None)`).
+
+**Question 4.** L’attribut `bloc_precedent` du bloc1 doit être l’objet `bloc0` lui-même (une référence vers ce bloc, de type `Bloc`).
+
+**Question 5.** Le constructeur de `Blockchain` crée le bloc0 (on lit `def creer_bloc_0(self):` à la ligne 10, la version du sujet étant une erreur de syntaxe) :
+
+```text
+ma_blockchain = Blockchain()
+bloc1 = Bloc([Transaction('Alice', 'Charlie', 50),
+              Transaction('Charlie', 'Bob', 30)], ma_blockchain.tete)
+bloc2 = Bloc([Transaction('Bob', 'Charlie', 20),
+              Transaction('Bob', 'Charlie', 20),
+              Transaction('Charlie', 'Alice', 30)], bloc1)
+ma_blockchain.tete = bloc2
+```
+
+**Question 6.** Bob reçoit 100 (bloc0) et 30 de Charlie (bloc1), puis envoie deux fois 20 à Charlie (bloc2) :
+
+$$100 + 30 - 20 - 20 = 90 \text{ nsicoin}.$$
+
+**Question 7.** Le nouveau bloc pointe vers l’ancienne tête et devient la nouvelle tête :
+
+```text
+def ajouter_bloc(self, liste_transactions):
+    self.tete = Bloc(liste_transactions, self.tete)
+```
+
+**Question 8.** Il faut utiliser l’**adresse de diffusion** (*broadcast*) du réseau local : `192.168.1.255`.
+
+**Question 9.** On complète le code en corrigeant ses erreurs : l’attribut s’appelle `bloc_precedent`, la boucle porte sur `self.liste_transactions`, et la boucle et le `return` sont sortis du `else`, sinon les transactions du bloc0 ne seraient pas comptées :
+
+```text
+def calculer_solde(self, utilisateur):
+    if self.bloc_precedent is None: # cas de base
+        solde = 0
+    else:
+        solde = self.bloc_precedent.calculer_solde(utilisateur)
+    for transaction in self.liste_transactions:
+        if transaction.expediteur == utilisateur:
+            solde = solde - transaction.montant
+        elif transaction.destinataire == utilisateur:
+            solde = solde + transaction.montant
+    return solde
+```
+
+Sur la blockchain de la figure 1, on obtient 80 pour Alice, 90 pour Bob (comme à la question 6) et 130 pour Charlie.
+
+On peut aussi accepter de laisser la boucle dans le `else` à condition de remplacer le cas de base par `solde = 100` (somme distribuée à chacun par le bloc0) : on obtient les mêmes soldes, mais cette version ne lit plus les transactions du bloc0.
+
+**Question 10.** Le solde actuel est le solde à l’issue du dernier bloc, c’est-à-dire de la tête :
+
+```text
+ma_blockchain.tete.calculer_solde('Alice')
+```
+
+(Avec la figure 1, cet appel renvoie 80.)
+
+**Partie B**
+
+**Question 11.** Faire une recherche exhaustive consiste à essayer toutes les valeurs possibles, les unes après les autres (ici $0, 1, 2, 3\ldots$), en testant à chaque fois si elle convient, jusqu’à en trouver une qui convient. Le hash ne permet pas de deviner une bonne valeur : on n’a pas d’autre méthode que d’essayer.
+
+**Question 12.** Le bloc0 n’a pas de bloc précédent : `self.bloc_precedent` vaut `None`, donc `donner_hash_precedent` exécute le `else` et renvoie la chaîne `"0"`. L’attribut `hash_bloc_precedent` du bloc0 vaut `"0"`.
+
+**Question 13.** Chacun des 256 bits peut valoir 0 ou 1, donc il y a
+
+$$2 \times 2 \times \cdots \times 2 = 2^{256} \text{ hash possibles}$$
+
+(environ $1{,}16 \times 10^{77}$).
+
+**Question 14.** On recommence tant que les deux premiers caractères du hash ne sont pas `"00"` :
+
+```text
+    while self.hash[0:2] != '00':
+        self.nonce = self.nonce + 1
+        self.hash = self.calculer_hash()
+```
+
+Testé avec une fonction de hachage SHA-256 pour `calculer_hash` : le bloc obtenu a bien un hash qui commence par `00`.
+
+## Corrigé — session 2024 — Centres étrangers (groupe 1), sujet bis
+
+<span id="sb-2024-CentresEtrangers-Bis-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-CentresEtrangers-Bis)
+
+<span id="sb-2024-CentresEtrangers-Bis-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Un deuxième exemple à la main**
+
+**Question 1.** À chaque tour, la nouvelle pile a pour taille le nombre de piles, et chaque pile perd une carte :
+
+\[10\] $\rightarrow$ \[1, 9\] $\rightarrow$ \[2, 8\] $\rightarrow$ \[1, 2, 7\] $\rightarrow$ \[1, 3, 6\] $\rightarrow$ \[2, 3, 5\] $\rightarrow$ \[1, 2, 3, 4\] $\rightarrow$ \[1, 2, 3, 4\]
+
+À partir de `[1, 2, 3, 4]`, on pioche 4 cartes, la pile de 1 disparaît, il reste `[1, 2, 3]` et on ajoute une pile de 4 : on retrouve `[1, 2, 3, 4]`. Cet état est stable.
+
+**Un troisième exemple à la main**
+
+**Question 2.**
+
+\[9\] $\rightarrow$ \[1, 8\] $\rightarrow$ \[2, 7\] $\rightarrow$ \[1, 2, 6\] $\rightarrow$ \[1, 3, 5\] $\rightarrow$ \[2, 3, 4\] $\rightarrow$ \[1, 2, 3, 3\] $\rightarrow$  
+\[1, 2, 2, 4\] $\rightarrow$ \[1, 1, 3, 4\] $\rightarrow$ \[2, 3, 4\] $\rightarrow$ …
+
+On retombe sur l’état `[2, 3, 4]`, déjà rencontré, sans être passé par un état stable : la partie se termine par le cycle `[2, 3, 4]` $\rightarrow$ `[1, 2, 3, 3]` $\rightarrow$ `[1, 2, 2, 4]` $\rightarrow$ `[1, 1, 3, 4]` $\rightarrow$ `[2, 3, 4]`.
+
+**Une classe pour la partie**
+
+**Question 3.**
+
+- Ligne 15 : `self.precedents.append(self.courant)`
+
+- Ligne 22 : `self.courant = suiv`
+
+**Question 4.** Au début de la partie, il n’y a pas encore d’état précédent : on décide que l’état n’est alors pas stable (sinon `self.precedents[-1]` provoquerait une erreur).
+
+```text
+    def est_stable(self):
+        if len(self.precedents) == 0:
+            return False
+        return self.courant == self.precedents[-1]
+```
+
+**Question 5.**
+
+```text
+def partie_stable(nb_cartes):
+    p = Partie(nb_cartes)
+    while not p.est_stable() and not p.est_cyclique():
+        p.suivante()
+    return p.est_stable()
+```
+
+Un état stable est aussi « cyclique » (il vient d’être rencontré) : c’est pourquoi on renvoie `p.est_stable()`, qui distingue les deux fins de partie.
+
+**Question 6.** On utilise les parties déjà étudiées, dont on connaît la fin, et quelques cas simples :
+
+```text
+assert partie_stable(15) == True    # exemple de l'énoncé
+assert partie_stable(10) == True    # question 1
+assert partie_stable(12) == False   # cycle de l'énoncé
+assert partie_stable(9) == False    # question 2
+assert partie_stable(1) == True     # [1] -> [1]
+assert partie_stable(3) == True     # [3] -> [1, 2] -> [1, 2]
+```
+
+**Question 7.** Le tri par insertion. La liste `suiv` est triée sauf sa première valeur `len(valeurs)` : lors du tri par insertion, chaque élément n’a qu’à être échangé au plus une fois avec cette valeur pour trouver sa place. Le coût est alors proportionnel à la taille de la liste (coût linéaire), alors qu’un tri par sélection fait toujours un nombre de comparaisons proportionnel au carré de la taille.
+
+<span id="sb-2024-CentresEtrangers-Bis-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** On commence par déterminer la plage d’adresses de chaque réseau :
+
+- A : masque 255.255.248.0, soit /21 ; le troisième octet $64 = 01000\,000$ en binaire, les 3 derniers bits de cet octet sont libres : de 192.168.64.0 à 192.168.71.255 ;
+
+- B : de 192.168.192.0 à 192.168.192.255 ; C : de 192.168.193.0 à 192.168.193.255 ;
+
+- D : masque 255.255.254.0, soit /23 : de 192.168.128.0 à 192.168.129.255.
+
+D’où :
+
+- 192.168.129.3 : réseau D ;
+
+- 192.168.194.2 : AUCUN ;
+
+- 192.168.192.7 : réseau B ;
+
+- 192.168.72.25 : AUCUN (72 dépasse 71, dernière valeur du troisième octet dans A).
+
+**Question 2.** On enlève l’adresse du réseau et l’adresse de diffusion :
+
+- réseau A : 11 bits pour les machines, $2^{11} - 2 = 2046$ machines ;
+
+- réseau D : 9 bits pour les machines, $2^{9} - 2 = 510$ machines.
+
+**Question 3.** 192.168.64.2 est déjà prise par R2 dans A et 192.168.192.1 par R2 dans B. Les plus petites adresses disponibles sont :
+
+- R1 dans le réseau A : 192.168.64.1 ;
+
+- R3 dans le réseau B : 192.168.192.2.
+
+**Question 4.** R2 est directement relié à A et B ; il atteint C par R3 et D par R1 (un routeur à traverser dans chaque cas, comme dans les tables de R1 et R3) :
+
+| Réseau        | Masque        | Passerelle         | Hops/Sauts |
+|:--------------|:--------------|:-------------------|:----------:|
+| 192.168.64.0  | 255.255.248.0 | 0.0.0.0            |     0      |
+| 192.168.192.0 | 255.255.255.0 | 0.0.0.0            |     0      |
+| 192.168.193.0 | 255.255.255.0 | 192.168.192.2 (R3) |     1      |
+| 192.168.128.0 | 255.255.254.0 | 192.168.64.1 (R1)  |     1      |
+
+**Question 5.** R4 reçoit la table de R1 (A à 0 saut, B à 1 saut) et celle de R3 (A à 1 saut, B à 0 saut) ; il ajoute 1 au nombre de sauts et garde, pour chaque réseau, la route la plus courte : A par R1 (1 saut, au lieu de 2 par R3) et B par R3 (1 saut, au lieu de 2 par R1).
+
+| Réseau        | Masque        | Passerelle         | Hops/Sauts |
+|:--------------|:--------------|:-------------------|:----------:|
+| 192.168.193.0 | 255.255.255.0 | 0.0.0.0            |     0      |
+| 192.168.128.0 | 255.255.254.0 | 0.0.0.0            |     0      |
+| 192.168.64.0  | 255.255.248.0 | 192.168.128.1 (R1) |     1      |
+| 192.168.192.0 | 255.255.255.0 | 192.168.193.1 (R3) |     1      |
+
+**Question 6.** Le poste envoie directement les paquets destinés au réseau B ; tous les autres partent vers sa passerelle par défaut R2, qui applique ensuite sa table.
+
+- 192.168.193.17 (réseau C) : R2, puis R3 ;
+
+- 192.168.129.17 (réseau D) : R2, puis R1 ;
+
+- 192.168.65.17 (réseau A) : R2 seulement (A est directement relié à R2) ;
+
+- 192.168.192.27 (réseau B, celui du poste) : aucun routeur.
+
+Remarque : pour joindre C, le paquet passe par R2 alors que R3 est dans le même réseau B ; c’est la conséquence de la table statique du poste.
+
+**Question 7.** On passe d’un masque /23 à un masque /24 : le 9<sup>e</sup> bit de la partie machine sert à distinguer les deux sous-réseaux, de 256 adresses chacun.
+
+- sous-réseau D1 : 192.168.128.0, masque 255.255.255.0 (/24) ;
+
+- sous-réseau D2 : 192.168.129.0, masque 255.255.255.0 (/24).
+
+**Question 8.** D1 (192.168.128.0) est relié à R1 (192.168.128.1) et R4 (192.168.128.2). D2 (192.168.129.0) n’est relié qu’à R1, à qui il faut une nouvelle interface : on choisit 192.168.129.1. Une fois RIP stabilisé, chaque routeur garde le chemin qui traverse le moins de routeurs. Pour R1, C est atteint en 1 saut par R4 (2 par R2) et B en 1 saut par R2 (2 par R4).
+
+Table de routage de R1 :
+
+| Réseau        | Masque        | Passerelle         | Hops/Sauts |
+|:--------------|:--------------|:-------------------|:----------:|
+| 192.168.64.0  | 255.255.248.0 | 0.0.0.0            |     0      |
+| 192.168.128.0 | 255.255.255.0 | 0.0.0.0            |     0      |
+| 192.168.129.0 | 255.255.255.0 | 0.0.0.0            |     0      |
+| 192.168.192.0 | 255.255.255.0 | 192.168.64.2 (R2)  |     1      |
+| 192.168.193.0 | 255.255.255.0 | 192.168.128.2 (R4) |     1      |
+
+Table de routage de R4 :
+
+| Réseau        | Masque        | Passerelle         | Hops/Sauts |
+|:--------------|:--------------|:-------------------|:----------:|
+| 192.168.193.0 | 255.255.255.0 | 0.0.0.0            |     0      |
+| 192.168.128.0 | 255.255.255.0 | 0.0.0.0            |     0      |
+| 192.168.129.0 | 255.255.255.0 | 192.168.128.1 (R1) |     1      |
+| 192.168.64.0  | 255.255.248.0 | 192.168.128.1 (R1) |     1      |
+| 192.168.192.0 | 255.255.255.0 | 192.168.193.1 (R3) |     1      |
+
+<span id="sb-2024-CentresEtrangers-Bis-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** La longitude est à l’indice 1 de chaque enregistrement, et le dernier point est à l’indice `-1` (ou `len(tab_trace) - 1`) :
+
+```text
+print(tab_trace[-1][1])
+```
+
+**Question 2.**
+
+```text
+def creation_trace(tab_trace):
+    trace = []
+    for enregistrement in tab_trace:
+        pt = {}
+        pt['lat'] = float(enregistrement[0])
+        pt['lon'] = float(enregistrement[1])
+        pt['alt'] = int(enregistrement[2])
+        pt['tsp'] = int(enregistrement[3])
+        trace.append(pt)
+    return trace
+```
+
+**Question 3.**
+
+```text
+def valeurs_altitude(trace):
+    alti = []
+    for pt in trace:
+        alti.append(pt['alt'])
+    return alti
+```
+
+**Question 4.** On parcourt les segments (indices `i` et `i+1`) et on ajoute chaque dénivelé au bon cumul ; un dénivelé négatif est ajouté au cumul négatif avec son signe changé.
+
+```text
+def denivele(altitudes):
+    pos = 0
+    neg = 0
+    for i in range(len(altitudes) - 1):
+        d = altitudes[i+1] - altitudes[i]
+        if d > 0:
+            pos = pos + d
+        else:
+            neg = neg - d
+    return (pos, neg)
+```
+
+Avec l’exemple de l’énoncé, on obtient bien `(90, 70)`. (Un segment de dénivelé nul ajoute 0, peu importe le cumul choisi.)
+
+**Question 5.** Pour chaque segment, la durée est la différence des horodatages ; on la range selon que l’altitude monte, descend ou reste la même.
+
+```text
+def asc_desc(trace):
+    asc = 0
+    desc = 0
+    plat = 0
+    for i in range(len(trace) - 1):
+        duree = trace[i+1]['tsp'] - trace[i]['tsp']
+        if trace[i+1]['alt'] > trace[i]['alt']:
+            asc = asc + duree
+        elif trace[i+1]['alt'] < trace[i]['alt']:
+            desc = desc + duree
+        else:
+            plat = plat + duree
+    return (asc, desc, plat)
+```
+
+**Question 6.** On convertit les angles en radians avant d’appliquer la formule (on lit bien que `math.sin` renvoie le *sinus*) :
+
+```text
+import math
+
+def distance(p1: dict, p2: dict):
+    R = 6371000
+    lat_a = math.radians(p1['lat'])
+    lat_b = math.radians(p2['lat'])
+    ecart_lon = math.radians(p1['lon'] - p2['lon'])
+    c = math.sin(lat_a) * math.sin(lat_b) \
+        + math.cos(lat_a) * math.cos(lat_b) * math.cos(ecart_lon)
+    return R * math.acos(c)
+```
+
+Pour les deux premiers points de l’extrait, on trouve environ 31,5 m.
+
+**Question 7.** La distance au sol et la différence d’altitude sont les deux côtés de l’angle droit d’un triangle rectangle dont l’hypoténuse est la distance cherchée :
+
+```text
+def distance_precise(p1: dict, p2: dict):
+    d = distance(p1, p2)
+    h = p2['alt'] - p1['alt']
+    return math.sqrt(d ** 2 + h ** 2)
+```
+
+**Partie B**
+
+**Question 8.** Seuls les deux trails du Mont Blanc ont un dénivelé positif supérieur à 1000 m :
+
+|   `lieu`   | `dist` |
+|:----------:|:------:|
+| Mont Blanc |  21.3  |
+| Mont Blanc |  171   |
+
+**Question 9.**
+
+```text
+SELECT id, lieu
+FROM trails
+WHERE dist > 50;
+```
+
+**Question 10.**
+
+```text
+SELECT lieu, dist
+FROM trails
+WHERE denivele_p <> denivele_n;
+```
+
+(Sur l’échantillon, seul le trail d’`id` 1 est concerné : Mont Blanc, 21.3.)
+
+**Question 11.**
+
+```text
+SELECT SUM(dist)
+FROM trails
+WHERE denivele_p > 1000;
+```
+
+(Sur l’échantillon : $21{,}3 + 171 = 192{,}3$.)
+
+## Corrigé — session 2024 — Centres étrangers (groupe 1), jour 1
+
+<span id="sb-2024-CentresEtrangers-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-CentresEtrangers-J1)
+
+<span id="sb-2024-CentresEtrangers-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** L’ordinateur 3 est relié à 0 et 1, l’ordinateur 4 seulement à 0 :
+
+```text
+voisins = [[1, 2, 3, 4],
+           [0, 2, 3],
+           [0, 1],
+           [0, 1],
+           [0]]
+```
+
+**Question 2.** On ajoute le sommet 5, relié aux sommets 0 et 2 :
+
+![](figures/9a03bb8f670eed0a.svg){ .tikz loading=lazy }
+
+**Question 3.**
+
+```text
+voisins = [[1, 2, 3, 4, 5],
+           [0, 2, 3],
+           [0, 1, 5],
+           [0, 1],
+           [0],
+           [0, 2]]
+```
+
+**Question 4.** On tire au hasard un indice valide de la liste des voisins de `s` :
+
+```text
+def voisin_alea(voisins, s):
+    k = random.randrange(len(voisins[s]))
+    return voisins[s][k]
+```
+
+(Il faut avoir écrit `import random` au début du programme.)
+
+**Question 5.** La fonction `marche_alea` s’appelle elle-même à la ligne 4 : elle est donc récursive. Le cas de base est `n == 0`, et chaque appel diminue `n` de 1, ce qui garantit qu’elle se termine.
+
+**Question 6.** Elle modélise le trajet du virus : il part de l’ordinateur `i` et, `n` fois de suite, migre vers un ordinateur voisin choisi au hasard. La fonction renvoie l’ordinateur sur lequel se trouve le virus après ces `n` migrations.
+
+**Question 7.**
+
+```text
+def simule(voisins, i, n_tests, n_pas):
+    results = [0] * len(voisins)
+    for k in range(n_tests):
+        fin = marche_alea(voisins, i, n_pas)
+        results[fin] = results[fin] + 1
+    for j in range(len(results)):
+        results[j] = results[j] / n_tests
+    return results
+```
+
+Remarque : avec `n_pas = 1000`, `marche_alea` empile plus de 1000 appels récursifs, ce qui dépasse la limite par défaut de Python (`RecursionError`) ; il faut l’augmenter, par exemple avec `sys.setrecursionlimit(5000)` (module `sys`).
+
+**Question 8.** Le virus termine le plus souvent sur l’ordinateur 0 (dans 32,8 % des cas, bien plus que les autres) : c’est l’ordinateur qu’il est le plus rentable de protéger. C’est d’ailleurs l’ordinateur qui a le plus de voisins.
+
+**Question 9.** À chaque étape, le virus avance d’une « couche » de voisins : le temps cherché est donc la plus grande distance (en nombre d’arêtes) entre `s` et un sommet du réseau. On la calcule par un parcours en largeur depuis `s` :
+
+- on initialise un tableau `dist` à $-1$ pour tous les sommets (non contaminés), avec `dist[s] = 0`, et une file contenant `s` ;
+
+- tant que la file n’est pas vide, on défile un sommet `u` ; pour chaque voisin `v` de `u` pas encore contaminé, on pose `dist[v] = dist[u] + 1` (il est contaminé à l’étape suivante) et on enfile `v` ;
+
+- à la fin, le temps de propagation est la plus grande valeur du tableau `dist`.
+
+```text
+def temps_propagation(voisins, s):
+    dist = [-1] * len(voisins)
+    dist[s] = 0
+    file = [s]
+    while len(file) > 0:
+        u = file.pop(0)
+        for v in voisins[u]:
+            if dist[v] == -1:
+                dist[v] = dist[u] + 1
+                file.append(v)
+    t = 0
+    for d in dist:
+        if d > t:
+            t = d
+    return t
+```
+
+Par exemple, sur le réseau à 6 ordinateurs, le virus met 1 étape depuis l’ordinateur 0 et 2 étapes depuis l’ordinateur 4. (Si le réseau n’est pas connexe, certains sommets gardent la valeur $-1$ : le virus ne les atteint jamais.)
+
+<span id="sb-2024-CentresEtrangers-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A : Adresses IP**
+
+**Question 1.** 16 bits à 1 puis 16 bits à 0 : 255.255.0.0.
+
+**Question 2.** Les machines de L2 ont des adresses 172.16.x.y/16 : la partie réseau est 172.16, d’où l’adresse du réseau 172.16.0.0.
+
+**Question 3.** On met à 1 tous les bits de la partie machine : 172.16.255.255.
+
+**Question 4.** La partie machine compte 16 bits, soit $2^{16} = 65\,536$ adresses, moins l’adresse du réseau et l’adresse de diffusion : $65\,536 - 2 = 65\,534$ machines (dont le routeur D, qui utilise déjà 172.16.255.254 ; il reste donc $65\,533$ adresses pour les postes).
+
+**Partie B : Protocoles de routage**
+
+**Question 5.** On suit les passerelles des tables à partir du routeur A (passerelle de L1) : A envoie vers 53.10.10.2, c’est-à-dire H ; H envoie vers 53.10.10.6, c’est-à-dire D ; D est connecté à L2. Chemin : L1 $\to$ A $\to$ H $\to$ D $\to$ L2.
+
+**Question 6.** Sans la liaison H-D, D n’est plus relié qu’à C et E. Les chemins de A à D avec le moins de sauts en traversent 4 routeurs :
+
+- A $\to$ B $\to$ C $\to$ D ;
+
+- A $\to$ H $\to$ C $\to$ D.
+
+(Les chemins par E, comme A $\to$ G $\to$ F $\to$ E $\to$ D, sont plus longs d’un saut.)
+
+**Question 7.** On choisit le chemin A $\to$ B $\to$ C $\to$ D. On examine la règle vers L2 de chaque routeur :
+
+- H utilisait la liaison rompue : sa règle change obligatoirement ; son meilleur chemin est désormais H $\to$ C $\to$ D (2 sauts, contre 3 par F et E) ;
+
+- A passait par H ; pour suivre le chemin choisi, il passe maintenant par B ;
+
+- B, C, D, E et F ne passaient pas par H-D : leurs règles ne changent pas ;
+
+- G passait par H ; il peut continuer (G $\to$ H $\to$ C $\to$ D, 3 sauts, autant que G $\to$ F $\to$ E $\to$ D) : sa règle n’est pas obligatoirement modifiée.
+
+Règles modifiées (d’après les adresses de la figure) :
+
+| Routeur | Réseau destinataire | Passerelle  |  Interface  |
+|:-------:|:-------------------:|:-----------:|:-----------:|
+|    A    |         L2          | 193.55.24.2 | 193.55.24.1 |
+|    H    |         L2          | 53.10.10.10 | 53.10.10.9  |
+
+On peut aussi accepter le chemin A $\to$ H $\to$ C $\to$ D : seule la règle de H est alors modifiée (même ligne que ci-dessus), celle de A restant inchangée.
+
+**Question 8.** $\text{coût} = 10^9 / BP$ :
+
+- 100 Mbit/s $= 10^8$ bit/s : coût $= 10^9 / 10^8 = 10$ ;
+
+- 1 Gbit/s $= 10^9$ bit/s : coût $= 10^9 / 10^9 = 1$ ;
+
+- 10 Gbit/s $= 10^{10}$ bit/s : coût $= 10^9 / 10^{10} = 0{,}1$.
+
+**Question 9.** On cherche le chemin de coût minimal de A à D. Les liaisons H-D et C-H coûtent 10, on a intérêt à passer par les liaisons à 10 Gbit/s (F-G, E-F, D-E). Quelques chemins :
+
+- A $\to$ H $\to$ D : $1 + 10 = 11$ ;
+
+- A $\to$ B $\to$ C $\to$ D : $1 + 1 + 1 = 3$ ;
+
+- A $\to$ H $\to$ F $\to$ E $\to$ D : $1 + 1 + 0{,}1 + 0{,}1 = 2{,}2$ ;
+
+- A $\to$ G $\to$ F $\to$ E $\to$ D : $1 + 0{,}1 + 0{,}1 + 0{,}1 = 1{,}3$.
+
+Toute liaison issue de A coûte au moins 1, puis il faut encore atteindre D : le message suit L1 $\to$ A $\to$ G $\to$ F $\to$ E $\to$ D $\to$ L2, pour un coût de 1,3.
+
+**Question 10.** Sans la liaison G-F, le meilleur chemin devient A $\to$ H $\to$ F $\to$ E $\to$ D, pour un coût de $1 + 1 + 0{,}1 + 0{,}1 = 2{,}2$ (contre 3 pour A $\to$ B $\to$ C $\to$ D et 3,2 pour A $\to$ G $\to$ H $\to$ F $\to$ E $\to$ D).
+
+<span id="sb-2024-CentresEtrangers-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Par exemple (deux avantages suffisent) :
+
+- les données ne sont pas dupliquées (un client est enregistré une seule fois, même s’il réserve plusieurs fois), ce qui évite les incohérences ;
+
+- le SGBD vérifie des contraintes d’intégrité (clé primaire unique, clés étrangères qui renvoient vers des lignes existantes, types des attributs) ;
+
+- le langage SQL permet de faire des recherches rapides et précises, même sur de gros volumes de données ;
+
+- plusieurs utilisateurs peuvent y accéder en même temps, avec des droits différents.
+
+**Question 2.** Ses valeurs doivent être toutes différentes (et toujours renseignées) : chaque valeur identifie une seule ligne de la relation.
+
+**Question 3.** `id_client` fait référence à la clé primaire de la relation `Client` et `id_emplacement` à celle de la relation `Emplacement` : elles indiquent quel client a fait la réservation et pour quel emplacement. Le SGBD n’accepte une réservation que si ce client et cet emplacement existent.
+
+**Question 4.** `Emplacement(``id_emplacement`` : INT, nom : TEXT, localisation : TEXT, tarif_journalier : FLOAT)`
+
+La clé primaire est `id_emplacement` (entier) ; `nom` et `localisation` sont des chaînes de caractères, `tarif_journalier` un nombre décimal (flottant).
+
+**Question 5.** Les emplacements à 25 € par jour :
+
+| `id_emplacement` |   `nom`   | `localisation` |
+|:----------------:|:---------:|:--------------:|
+|        1         | myrtille  |       A4       |
+|        4         | mandarine |       B1       |
+|        6         |   melon   |       A2       |
+
+**Question 6.**
+
+```text
+SELECT nom, prenom
+FROM Client
+WHERE ville = 'Strasbourg';
+```
+
+**Question 7.**
+
+```text
+INSERT INTO Client
+VALUES (42, 'CODD', 'Edgar', '28 rue des Capucines',
+        'Lyon', 'France', '0555555555');
+```
+
+**Question 8.** Il faut joindre les trois relations :
+
+```text
+SELECT Client.nom, Client.prenom,
+       Reservation.nombre_personne, Reservation.date_arrivee,
+       Reservation.date_depart, Emplacement.tarif_journalier
+FROM Reservation
+JOIN Client ON Reservation.id_client = Client.id_client
+JOIN Emplacement
+     ON Reservation.id_emplacement = Emplacement.id_emplacement
+WHERE Reservation.id_reservation = 18;
+```
+
+**Partie B**
+
+**Question 9.** `self` désigne l’objet (l’instance) sur lequel la méthode est appelée. Il permet d’accéder aux attributs de cet objet précis (`self.nom`, `self.date_depart`…) ; lors d’un appel comme `r.nb_jours()`, Python passe automatiquement `r` comme valeur de `self`.
+
+**Question 10.**
+
+```text
+client01 = Client('CODD', 'Edgar', '28 rue des Capucines',
+                  'Lyon', 'France', '0555555555')
+```
+
+**Question 11.** On reprend le calcul de l’exemple : tarif journalier $\times$ nombre de jours, plus la taxe de 2,20 € par personne et par jour.
+
+```text
+def montant_a_regler(triplet):
+    """ renvoie le montant en euros
+        à régler pour cette réservation """
+    client, reservation, emplacement = triplet
+    return (emplacement.tarif_journalier * reservation.nb_jours()
+            + reservation.nombre_personne * 2.20 * reservation.nb_jours())
+```
+
+(La ligne 5 est écrite ici sur deux lignes grâce aux parenthèses.) Pour 4 personnes, 12 jours, à 30 € la journée, on obtient bien 465.6.
+
+**Question 12.** Remarque préalable : dans l’énoncé, les lignes 11 à 14 de `que_des_chiffres` sont décalées par rapport à la docstring ; on les lit alignées sur elle (sinon Python refuse de charger le programme), ce qui n’est sans doute pas l’erreur visée.
+
+L’erreur se produit à la ligne 25 : `annee` est une chaîne de caractères (par exemple `’2024’`), obtenue par `split`. La comparaison `2018 <= annee` compare un entier et une chaîne, ce que Python n’accepte pas : `TypeError`.
+
+**Question 13.** On convertit l’année en entier avant de la comparer (la ligne 23 garantit qu’elle n’est formée que de chiffres, et la condition `len(annee) == 4`, testée avant, qu’elle n’est pas vide) ; ligne 25 :
+
+```text
+    if not(len(annee) == 4) or not(2018 <= int(annee) <= 2024):
+        return False
+```
+
+**Question 14.** On vérifie que le mois fait partie de `calendrier`, puis que le numéro est formé d’exactement trois chiffres :
+
+```text
+    # Reste à faire vérifier les mois MMM
+    if not(mois in calendrier):
+        return False
+    # Reste à faire vérifier le numéro xxx
+    if not(len(numero) == 3) or not(que_des_chiffres(numero)):
+        return False
+    return True
+```
+
+Remarque : à la ligne 12 de l’énoncé, la chaîne `"012345789"` oublie le chiffre 6. Pour que des numéros comme `’236’` soient acceptés, il faut la corriger en `"0123456789"`. Avec ces corrections, on obtient bien les résultats des quatre exemples de l’énoncé.
+
+## Corrigé — session 2024 — Centres étrangers, jour 2
+
+<span id="sb-2024-CentresEtrangers-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-CentresEtrangers-J2)
+
+<span id="sb-2024-CentresEtrangers-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A – Programmation orientée objet**
+
+**Question 1.** Par exemple l’attribut `longueur` (les autres attributs sont `itineraire`, `largeur` et `grille`) et la méthode `remplir_grille` (`__init__`, le constructeur, est aussi une méthode).
+
+**Question 2.** Le constructeur compte 4 caractères `’B’` (largeur) et 7 caractères `’D’` (longueur) dans `"DDBDBBDDDDB"` : `a` contient 4 et `b` contient 7.
+
+Remarque : l’énoncé écrit `chemin_1.largueur` ; cet attribut n’existe pas et Python lève une erreur `AttributeError`. On a répondu en lisant `chemin_1.largeur`.
+
+**Question 3.** On parcourt l’itinéraire ; `i` est le numéro de ligne (augmente vers le bas) et `j` le numéro de colonne (augmente vers la droite).
+
+```text
+    def remplir_grille(self):
+        i, j = 0, 0               # Position initiale
+        self.grille[0][0] = 'S'   # Case de départ marquée d'un S
+        for direction in self.itineraire:
+            if direction == 'D':
+                j = j + 1         # Déplacement vers la droite
+            elif direction == 'B':
+                i = i + 1         # Déplacement vers le bas
+            self.grille[i][j] = '*'  # Marquer le chemin avec '*'
+        self.grille[self.largeur][self.longueur] = 'E'
+```
+
+**Question 4.**
+
+```text
+    def get_dimensions(self):
+        return (self.longueur, self.largeur)
+```
+
+**Question 5.** On remplit la grille, puis on affiche chaque ligne en remplaçant les cases non visitées par des espaces, comme dans la représentation de l’énoncé :
+
+```text
+    def tracer_chemin(self):
+        self.remplir_grille()
+        for ligne in self.grille:
+            texte = ''
+            for case in ligne:
+                if case == '.':
+                    texte = texte + '  '
+                else:
+                    texte = texte + case + ' '
+            print(texte)
+```
+
+Avec `Chemin("DDBDBBDDDDB").tracer_chemin()`, on obtient exactement le dessin de l’énoncé. On peut aussi accepter un affichage plus simple, par exemple `print(ligne)` pour chaque ligne de la grille.
+
+**Partie B – Génération aléatoire d’itinéraires**
+
+**Question 6.** Dans cette fonction, `i` compte les déplacements vers le bas (au plus `m`) et `j` ceux vers la droite (au plus `n`). On complète en ajoutant les deux-points manquants à la ligne du `while` :
+
+```text
+    while i != m and j != n:
+        deplacement = choice(['D', 'B'])
+        itineraire = itineraire + deplacement
+        if deplacement == 'D':
+            j = j + 1
+        else:
+            i = i + 1
+```
+
+Le chemin obtenu contient toujours `m` fois `’B’` et `n` fois `’D’`.
+
+**Partie C – Calcul du nombre de chemins possibles**
+
+Remarque : avec les définitions de la partie A (longueur = nombre de `D`), un itinéraire de longueur 1 et de largeur $n$ admet $n + 1$ chemins, ce qui contredit la question 7. Les questions 7 à 9 deviennent justes si $m \times n$ désigne la grille en nombre de *cases* : $m$ lignes et $n$ colonnes. C’est la lecture retenue ci-dessous.
+
+**Question 7.** Une grille de dimension $1 \times n$ n’a qu’une ligne : le départ et l’arrivée sont sur cette ligne et on ne peut jamais descendre. Le seul chemin consiste à aller $n - 1$ fois vers la droite. Par exemple, pour $n = 4$ : `S * * E`, itinéraire `’DDD’`. Donc $N(1, n) = 1$.
+
+**Question 8.** Considérons le dernier déplacement d’un chemin qui arrive en bas à droite :
+
+- s’il s’agit de `B`, on arrive de la case juste au-dessus : le début du chemin est un chemin de la grille formée des $m - 1$ premières lignes, il y en a $N(m - 1, n)$ ;
+
+- s’il s’agit de `D`, on arrive de la case juste à gauche : le début du chemin est un chemin de la grille formée des $n - 1$ premières colonnes, il y en a $N(m, n - 1)$.
+
+Ces deux cas sont distincts et couvrent tous les chemins, donc $N(m, n) = N(m - 1, n) + N(m, n - 1)$.
+
+**Question 9.** Les cas de base sont $N(1, n) = 1$ (question 7) et $N(m, 1) = 1$ ; sinon on applique la relation de la question 8 :
+
+```text
+def nombre_chemins(m, n):
+    if m == 1 or n == 1:
+        return 1
+    return nombre_chemins(m - 1, n) + nombre_chemins(m, n - 1)
+```
+
+Par exemple, `nombre_chemins(2, 2)` renvoie 2 (`’DB’` et `’BD’`), et `nombre_chemins(5, 8)`, qui correspond à l’exemple de l’énoncé (4 `B` et 7 `D`), renvoie 330.
+
+On peut aussi accepter, si $m$ et $n$ comptent les déplacements vers le bas et vers la droite (comme dans la partie B), le cas de base `if m == 0 or n == 0: return 1` avec la même relation de récurrence.
+
+<span id="sb-2024-CentresEtrangers-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** `ls documents` (chemin relatif depuis `home`).
+
+**Question 2.** Depuis `cours`, `../..` désigne `home`, donc `../../multimedia` est le dossier `multimedia`. La commande `mv` le déplace, avec tout son contenu (`images`, `videos` et `films`), dans `/home/documents` : `multimedia` devient un fils de `documents` (au même niveau que `cours`) et `home` n’a plus qu’un seul fils, `documents`.
+
+**Question 3.** La classe `Arbre` représente un arbre binaire : chaque nœud a au plus deux fils (gauche et droit). Or le dossier `documents` contient trois dossiers.
+
+**Question 4.** C’est un parcours en profondeur en ordre préfixe : on affiche le nœud, puis on parcourt son sous-arbre gauche, puis son sous-arbre droit.
+
+**Question 5.** Parcours en largeur (niveau par niveau, de gauche à droite) :
+
+home, documents, multimedia, cours, administratif, personnel, images, videos, films.
+
+**Partie B**
+
+**Question 6.**
+
+```text
+    def est_vide(self):
+        return len(self.fils) == 0
+```
+
+**Question 7.** On crée d’abord les dossiers les plus profonds :
+
+```text
+var_films = Dossier("films", [])
+var_videos = Dossier("videos", [var_films])
+var_images = Dossier("images", [])
+var_multimedia = Dossier("multimedia", [var_images, var_videos])
+```
+
+**Question 8.**
+
+```text
+    def parcours(self):
+        print(self.nom)
+        for f in self.fils:
+            f.parcours()
+```
+
+**Question 9.** Chaque appel récursif porte sur un fils, c’est-à-dire sur une arborescence qui a strictement moins de dossiers (et une hauteur plus petite) que celle de départ. Une arborescence de fichiers est finie et sans cycle : on finit par arriver à des dossiers vides, pour lesquels la boucle `for` ne fait aucun tour et donc aucun appel récursif. La méthode termine donc toujours.
+
+**Question 10.** Il suffit d’afficher le nom du dossier *après* avoir parcouru ses fils :
+
+```text
+    def parcours(self):
+        for f in self.fils:
+            f.parcours()
+        print(self.nom)
+```
+
+**Question 11.** `ls` n’affiche que le contenu direct du dossier (ses fils, sans le nom du dossier lui-même, et aussi les fichiers), alors que `parcours` affiche le nom du dossier puis, récursivement, tous ses descendants, à toutes les profondeurs (comme le ferait plutôt `ls -R`).
+
+**Question 12.**
+
+```text
+    def mkdir(self, nom):
+        nouveau = Dossier(nom, [])
+        self.fils.append(nouveau)
+```
+
+**Question 13.**
+
+```text
+    def contient(self, nom_dossier):
+        if self.nom == nom_dossier:
+            return True
+        for f in self.fils:
+            if f.contient(nom_dossier):
+                return True
+        return False
+```
+
+**Question 14.** Un dossier ne connaît que ses fils, pas son parent. On parcourt donc toute l’arborescence à partir de la racine (par exemple en profondeur, comme dans `parcours`) : pour chaque dossier rencontré, on regarde si le dossier cherché fait partie de sa liste `fils`. Le premier dossier pour lequel c’est le cas est le parent ; si on ne le trouve nulle part, le dossier cherché est la racine (pas de parent) ou n’est pas dans l’arborescence. Dans le pire cas, il faut examiner tous les dossiers.
+
+**Question 15.** On ajoute un attribut `parent` qui mémorise le dossier parent. Dans `__init__`, chaque dossier se déclare comme parent de ses fils :
+
+```text
+class Dossier:
+    def __init__(self, nom, liste):
+        self.nom = nom
+        self.fils = liste
+        self.parent = None    # mis à jour par le dossier parent
+        for f in liste:
+            f.parent = self
+```
+
+(Dans `mkdir`, il faut alors écrire aussi `nouveau.parent = self`.) Le parent d’un dossier `d` s’obtient directement par `d.parent`, en temps constant, au lieu de parcourir toute l’arborescence. En contrepartie, chaque dossier stocke une référence de plus, et il faut penser à mettre cet attribut à jour lors d’un déplacement de dossier.
+
+<span id="sb-2024-CentresEtrangers-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A – Encodage binaire**
+
+**Question 1.** $11 = 8 + 2 + 1 = 2^3 + 2^1 + 2^0$, soit $00001011$ en binaire sur 8 bits. Les bits de rang 3 (conducteur), 1 (chef d’équipe) et 0 (équipier) sont à 1, celui de rang 2 (chef d’agrès) est à 0 : c’est un chef d’équipe (donc aussi équipier) conducteur.
+
+**Question 2.** Un chef d’agrès est aussi chef d’équipe et équipier ; on ajoute l’aptitude conducteur : $2^3 + 2^2 + 2^1 + 2^0 = 8 + 4 + 2 + 1 = 15$.
+
+**Question 3.** $4 = 2^2$ correspond à l’aptitude chef d’agrès seule. Or un chef d’agrès est nécessairement chef d’équipe et équipier : les bits de rang 1 et 0 doivent aussi être à 1, et sa qualification vaut au moins $4 + 2 + 1 = 7$. La valeur 4 est donc impossible.
+
+**Question 4.** Un octet compte 8 bits, dont 4 sont déjà utilisés (rangs 0 à 3) : on peut définir 4 nouvelles aptitudes (bits de rang 4 à 7).
+
+**Question 5.** Avec des chaînes, les quatre aptitudes occupent $4 \times 10 = 40$ octets ; avec le codage binaire, toutes tiennent dans 1 octet. On économise $39$ octets sur $40$, soit $39/40 = 97{,}5~\%$ : environ 98 %.
+
+**Partie B**
+
+Remarque : la partie A code « conducteur » par le bit de rang 3 (valeur 8), alors que la table `personnel` et la question 10 utilisent la valeur 16. On applique ci-dessous la consigne de la question 10.
+
+**Question 6.** Une clé primaire est un attribut (ou un groupe d’attributs) dont la valeur identifie de façon unique chaque ligne de sa table (par exemple `matricule` dans `personnel`). Une clé étrangère est un attribut d’une table qui fait référence à la clé primaire d’une autre table (par exemple `idchefagres` de `agres`, qui renvoie à un `matricule` de `personnel`) : sa valeur doit exister dans cette autre table.
+
+**Question 7.** `idagres` est une clé étrangère qui fait référence à l’attribut `id` de la table `agres`. Or aucun agrès n’a l’identifiant 1 : la contrainte de clé étrangère (intégrité référentielle) n’est pas respectée et l’insertion est refusée.
+
+**Question 8.** L’intervention concernée est celle d’identifiant 3 :
+
+```text
+UPDATE intervention
+SET heure = '10:44:06'
+WHERE jour = '2024-02-15' AND heure = '01:44:06';
+```
+
+(On peut aussi écrire `WHERE id = 3`.)
+
+**Question 9.** La requête affiche le nom des personnels inactifs : Charlot, Red et Kevin.
+
+**Question 10.**
+
+```text
+SELECT nom
+FROM personnel
+WHERE qualif >= 16 AND actif = 1;
+```
+
+(Résultat sur l’extrait : Aicha, Abdel, Mamadou, Zoe, Fred.)
+
+**Question 11.** Requête A : affiche `2`. Elle compte le nombre d’agrès prêts à intervenir le 27 mars 2024 (les agrès 17 et 18).
+
+Requête B : affiche `1`. Elle compte les lignes de `moyen` dont l’agrès est celui du 27 mars 2024, c’est-à-dire le nombre d’engagements en intervention des agrès de ce jour-là (ici, seul l’agrès 17 est parti, sur l’intervention 6).
+
+**Question 12.**
+
+```text
+SELECT DISTINCT personnel.nom
+FROM personnel
+JOIN agres ON agres.idchefagres = personnel.matricule
+WHERE agres.jour = '2024-02-15';
+```
+
+(Résultat : Aicha, Fred, Vaillante.)
+
+**Question 13.** Il faut en plus passer par la table `moyen` (agrès réellement engagés) et la table `intervention` (jour de l’intervention) :
+
+```text
+SELECT DISTINCT personnel.nom
+FROM personnel
+JOIN agres ON agres.idchefagres = personnel.matricule
+JOIN moyen ON moyen.idagres = agres.id
+JOIN intervention ON intervention.id = moyen.idinter
+WHERE intervention.jour = '2024-06-11';
+```
+
+(Résultat : Vaillante et Fatou.) On peut aussi accepter la condition `agres.jour = ’2024-06-11’` sans la jointure avec `intervention`, qui donne ici le même résultat.
+
+## Corrigé — session 2024 — Asie, jour 1
+
+<span id="sb-2024-Asie-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-Asie-J1)
+
+<span id="sb-2024-Asie-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.**
+
+```text
+m1 = Maison(1)
+m2 = Maison(3.5)
+```
+
+**Question 2.**
+
+```text
+a = Antenne(2.5, 1)
+```
+
+**Question 3.** On place une maison à chacune des 9 abscisses 0, 2, 3, 4, 5, 7, 9, 10,5 et 11,5 :
+
+![](figures/bf253c4c29676059.svg){ .tikz .tikz-inline loading=lazy }
+
+**Question 4.**
+
+```text
+        maisons.append(m)
+    return maisons
+```
+
+**Question 5.** L’antenne couvre la maison si la distance entre leurs deux positions (valeur absolue de la différence) est inférieure ou égale au rayon :
+
+```text
+def couvre(self, maison):
+    distance = abs(maison.get_pos_maison() - self.get_pos_antenne())
+    return distance <= self.get_rayon()
+```
+
+Vérification : `a.couvre(m1)` renvoie `False` (distance 1,5) et `a.couvre(m2)` renvoie `True` (distance 1).
+
+**Question 6.** La première antenne est placée sur la maison en 0 ; elle couvre les maisons en 0 et 2. La maison en 3 n’est pas couverte : nouvelle antenne en 3, qui couvre 3, 4 et 5. La maison en 7 n’est pas couverte : antenne en 7, qui couvre 7 et 9. La maison en 10,5 n’est pas couverte : antenne en 10,5, qui couvre aussi 11,5. L’affichage est :
+
+```text
+[0, 3, 7, 10.5]
+```
+
+**Question 7.** La maison en 0 n’est pas couverte : antenne en $0 + 2 = 2$, qui couvre les maisons de 0 à 4. La maison en 5 n’est pas couverte : antenne en 7, qui couvre de 5 à 9. La maison en 10,5 n’est pas couverte : antenne en 12,5, qui couvre aussi 11,5. Trois antennes suffisent :
+
+![](figures/203498f1cd9d448d.svg){ .tikz .tikz-inline loading=lazy }
+
+**Question 8.** Seule la position des antennes change : on ajoute le rayon à la position de la maison non couverte.
+
+```text
+def strategie_2(maisons, rayon):
+    antennes = [Antenne(maisons[0].get_pos_maison() + rayon, rayon)]
+    for m in maisons[1:]:
+        if not antennes[-1].couvre(m):
+            antennes.append(Antenne(m.get_pos_maison() + rayon, rayon))
+    return antennes
+```
+
+Sur la rue de la question 7, la fonction renvoie des antennes en 2, 7 et 12,5. Testée aussi sur de nombreuses rues tirées au hasard : toutes les maisons sont couvertes, avec jamais plus d’antennes qu’avec `strategie_1`.
+
+**Question 9.** Les deux fonctions ont la même structure : une boucle qui parcourt les $n - 1$ maisons suivant la première, et pour chacune un nombre constant d’opérations (un appel à `couvre`, éventuellement la création d’une antenne et un `append`). Les deux stratégies ont donc le même coût, **linéaire** : de l’ordre de $n$ opérations. La stratégie 2 n’est pas plus coûteuse, et elle utilise souvent moins d’antennes.
+
+<span id="sb-2024-Asie-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** C’est un graphe **orienté** (les arcs ont un sens).
+
+**Question 2.**
+
+- \(f\) puis (g) : **possible**, il y a un arc de (f) vers (g).
+
+- \(g\) puis (f) : **impossible**, (f) doit être réalisée avant (g).
+
+- \(i\) puis (j) : **possible**, aucun chemin ne relie (i) et (j).
+
+- \(j\) puis (i) : **possible**, pour la même raison.
+
+**Question 3.** On remonte les arcs à partir de (k) : (k) dépend de (i) et (j) ; (i) dépend de (a) et (h) ; (j) dépend de (h) et (c) ; (a), (c) et (h) ne dépendent de rien. Les tâches nécessaires sont : **(a), (c), (h), (i) et (j)**.
+
+**Question 4.** Non, le graphe de la figure 1 ne contient pas de cycle.
+
+**Question 5.** Par exemple : 0, 2, 1, 3, 5, 4. (Il faut seulement que 0 et 2 soient avant 1, et que 3 soit avant 5, lui-même avant 4 ; d’autres ordres conviennent, comme 3, 5, 4, 2, 0, 1.)
+
+**Question 6.** Les arcs sont $0 \to 1$, $1 \to 2$, $2 \to 3$, $3 \to 1$ et $3 \to 4$ :
+
+![](figures/800f13e7e1c802b1.svg){ .tikz loading=lazy }
+
+**Question 7.** Ce n’est **pas possible** : le graphe contient le cycle $1 \to 2 \to 3 \to 1$. La tâche 1 devrait être réalisée avant la tâche 2, la 2 avant la 3 et la 3 avant la 1, donc la tâche 1 devrait être réalisée avant elle-même.
+
+**Question 8.** On a `ok = False`. Appels successifs (F pour `False`, T pour `True` ; valeurs des tableaux après le marquage du sommet au début de l’appel) :
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Appel <code>mystere</code></th>
+<th style="text-align: left;">variable <code>ouverts</code></th>
+<th style="text-align: left;">variable <code>fermes</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Avant l’appel <code>mystere</code></td>
+<td style="text-align: left;"><code>[F,F,F,F,F]</code></td>
+<td style="text-align: left;"><code>[F,F,F,F,F]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mystere(M,1,5,[F,F,F,F,F],</code><br />
+<code>[F,F,F,F,F],None)</code></td>
+<td style="text-align: left;"><code>[F,T,F,F,F]</code></td>
+<td style="text-align: left;"><code>[F,F,F,F,F]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mystere(M,2,5,[F,T,F,F,F],</code><br />
+<code>[F,F,F,F,F],None)</code></td>
+<td style="text-align: left;"><code>[F,T,T,F,F]</code></td>
+<td style="text-align: left;"><code>[F,F,F,F,F]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mystere(M,3,5,[F,T,T,F,F],</code><br />
+<code>[F,F,F,F,F],None)</code></td>
+<td style="text-align: left;"><code>[F,T,T,T,F]</code></td>
+<td style="text-align: left;"><code>[F,F,F,F,F]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mystere(M,1,5,[F,T,T,T,F],</code><br />
+<code>[F,F,F,F,F],None)</code></td>
+<td style="text-align: left;"><code>[F,T,T,T,F]</code></td>
+<td style="text-align: left;"><code>[F,F,F,F,F]</code></td>
+</tr>
+</tbody>
+</table>
+
+Le premier voisin de 3 est 1 (`M[3][1] = 1`), et le sommet 1 est déjà ouvert : ce dernier appel renvoie `False`. Ce `False` remonte dans les appels sur 3, puis 2, puis 1, qui renvoient tous `False` sans fermer leur sommet (le sommet 4 n’est jamais visité). À la fin, `ok` vaut `False`, `ouverts` vaut `[F,T,T,T,F]` et `fermes` vaut `[F,F,F,F,F]`. (Trace vérifiée par exécution.)
+
+**Question 9.** La fonction effectue un parcours en profondeur. Un sommet est « ouvert » tant que son traitement (l’exploration de ses successeurs) n’est pas terminé. Si l’on retombe sur un sommet ouvert, c’est qu’on a trouvé un chemin qui part de ce sommet et revient sur lui : la fonction renvoie `False` lorsque le graphe contient un **cycle** accessible depuis le sommet `s`.
+
+**Question 10.** On empile 3, puis 2, puis 10. Le premier `depiler` renvoie 10 (le sommet), le second renvoie 2. Donc `elt` vaut **2**.
+
+**Question 11.** Un sommet est fermé quand tous les sommets qui dépendent de lui (directement ou non) ont déjà été fermés, donc déjà empilés. Si on l’empile à ce moment-là, il se retrouve au-dessus de toutes les tâches qui doivent être faites après lui. On remplace la ligne 24 par :
+
+```text
+      resultat.empiler(s)
+```
+
+En dépilant la pile renvoyée, on obtient un ordre valable. Vérifié par exécution : pour le graphe de la figure 2, on obtient 3, 5, 4, 2, 0, 1 ; pour la recette du pain (figure 1), l’ordre obtenu respecte tous les arcs ; pour la matrice `M`, la fonction renvoie `None`. (Dans `ordre_realisation`, on aligne la ligne 10 sur la ligne 9 pour que le code s’exécute.)
+
+<span id="sb-2024-Asie-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.**
+
+```text
+personneA = Personne(112, 'LESIEUR', 'Isabelle', 1982, 2005)
+```
+
+**Question 2.**
+
+```text
+personneA.num_badge
+```
+
+(Cette instruction donne 112.)
+
+**Question 3.** On considère, comme l’énoncé, que l’on est en 2024 :
+
+```text
+    def annee_anciennete(self):
+        return 2024 - self.annee_entree
+```
+
+Pour Madame LESIEUR : $2024 - 2005 = 19$.
+
+**Question 4.**
+
+```text
+    def ajouter(self, personne):
+        self.liste.append(personne)
+```
+
+**Question 5.**
+
+```text
+    def effectif(self):
+        return len(self.liste)
+```
+
+**Question 6.**
+
+```text
+    def donne_nom(self, num):
+        for elt in self.liste:
+            if elt.num_badge == num:
+                return elt.nom
+        return None
+```
+
+Le `return None` n’est atteint qu’après avoir parcouru toute la liste sans trouver le badge.
+
+**Question 7.** On compte les personnes entrées exactement 10 ans avant l’année de la cérémonie :
+
+```text
+    def nb_personne_honneur(self, annee):
+        nb = 0
+        for elt in self.liste:
+            if annee - elt.annee_entree == 10:
+                nb = nb + 1
+        return nb
+```
+
+Avec les trois personnes du tableau, `nb_personne_honneur(2025)` renvoie 1 (Hakim HADJI, entré en 2015).
+
+**Question 8.** La plus grande ancienneté correspond à la plus petite année d’entrée. On parcourt la liste en gardant la plus petite année rencontrée et les badges des personnes entrées cette année-là :
+
+```text
+    def plus_anciens(self):
+        badges = []
+        annee_min = None
+        for elt in self.liste:
+            if annee_min is None or elt.annee_entree < annee_min:
+                annee_min = elt.annee_entree
+                badges = [elt.num_badge]
+            elif elt.annee_entree == annee_min:
+                badges.append(elt.num_badge)
+        return badges
+```
+
+Avec le tableau, la méthode renvoie `[2122]` (Adrien VASSEUR, entré en 1980) ; si une autre personne est entrée en 1980, son badge est ajouté à la liste. Si le personnel est vide, elle renvoie une liste vide.
+
+**Partie B**
+
+**Question 9.** La requête donne le nom et le prénom de toutes les personnes qui travaillent dans le centre numéro 2. (Sur l’extrait : VASSEUR Adrien.)
+
+**Question 10.**
+
+```text
+UPDATE Personnel
+SET num_centre = 3
+WHERE num_badge = 135;
+```
+
+**Question 11.** Avec une seule table, les informations d’un centre (nom, téléphone, ville) seraient recopiées sur la ligne de chacune des personnes qui y travaillent. Cette redondance prend de la place et provoque des incohérences : pour changer le numéro de téléphone d’un centre, il faudrait modifier toutes ces lignes, et un oubli donnerait deux numéros différents pour un même centre. Avec deux tables, chaque information n’est stockée qu’une seule fois.
+
+**Question 12.** L’attribut `num_centre` de la table `Personnel` est une clé étrangère qui fait référence à l’attribut `num`, clé primaire de la table `Centre`. On relie une personne à son centre par une jointure sur l’égalité `Personnel.num_centre = Centre.num`.
+
+**Question 13.**
+
+```text
+SELECT Personnel.nom
+FROM Personnel
+JOIN Centre ON Personnel.num_centre = Centre.num
+WHERE Centre.ville = 'Lille'
+  AND Personnel.annee_debut >= 2015
+  AND Personnel.annee_debut <= 2020;
+```
+
+**Question 14.** Des enregistrements de la table `Personnel` (Isabelle LESIEUR, et Hakim HADJI avant sa mutation) ont encore `num_centre = 1`, qui fait référence au centre de Normandie. Supprimer ce centre violerait la contrainte de clé étrangère (contrainte de référence) : ces personnes seraient rattachées à un centre qui n’existe plus. Le SGBD refuse donc la suppression ; il faut d’abord affecter ces personnes à un autre centre.
+
+On peut aussi accepter : la requête est mal écrite, `DELETE *` n’existe pas en SQL ; il faut écrire `DELETE FROM Centre WHERE nom = ’Normandie’;` (cette requête corrigée est alors refusée pour la raison expliquée ci-dessus).
+
+Le code Python a été exécuté sur les trois personnes du tableau et les requêtes jouées dans `sqlite3` (avec `num_centre` déclaré clé étrangère, la suppression provoque bien l’erreur `FOREIGN KEY constraint failed`).
+
+## Corrigé — session 2024 — Asie, jour 2
+
+<span id="sb-2024-Asie-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-Asie-J2)
+
+<span id="sb-2024-Asie-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Dans une liste de taille 10, la moitié vaut 5 : un élément absolument majoritaire doit apparaître strictement plus de 5 fois. Ses effectifs possibles sont donc 6, 7, 8, 9 ou 10.
+
+**Partie A : Calcul des effectifs de chaque élément sans dictionnaire**
+
+**Question 2.**
+
+```text
+def effectif(val, lst):
+    nb = 0
+    for elt in lst:
+        if elt == val:
+            nb = nb + 1
+    return nb
+```
+
+**Question 3.** La fonction compare `val` à chaque élément de la liste, une fois et une seule : la liste ayant 9 éléments, l’appel effectue 9 comparaisons.
+
+**Question 4.**
+
+```text
+def majo_abs1(lst):
+    n = len(lst)
+    for elt in lst:
+        if effectif(elt, lst) > n / 2:
+            return elt
+    return None
+```
+
+**Question 5.** On compte les comparaisons `elt == val` faites dans `effectif`. Le premier élément examiné est `1`, dont l’effectif est 5 ; comme $5 > 9/2 = 4{,}5$, la fonction renvoie `1` dès ce premier tour. Il n’y a eu qu’un appel à `effectif`, donc 9 comparaisons (10 si l’on compte aussi le test `> n / 2`).
+
+On peut aussi accepter : $9 \times 9 = 81$ comparaisons pour une version qui calcule l’effectif de chacun des 9 éléments avant de conclure. La réponse doit être cohérente avec le code écrit à la question 4.
+
+**Partie B : Calcul des effectifs de chaque élément dans un dictionnaire**
+
+**Question 6.**
+
+```text
+def eff_dico(lst):
+    dico_sortie = {}
+    for elt in lst:
+        if elt in dico_sortie:
+            dico_sortie[elt] = dico_sortie[elt] + 1
+        else:
+            dico_sortie[elt] = 1
+    return dico_sortie
+```
+
+**Question 7.** On calcule le dictionnaire des effectifs, puis on cherche une clé dont l’effectif dépasse strictement la moitié de la taille de la liste.
+
+```text
+def majo_abs2(lst):
+    n = len(lst)
+    effectifs = eff_dico(lst)
+    for cle in effectifs:
+        if effectifs[cle] > n / 2:
+            return cle
+    return None
+```
+
+**Partie C : par la méthode « diviser pour régner »**
+
+**Question 8.** Si `n = 1`, l’unique élément apparaît 1 fois, et $1 > 1/2$ : l’élément absolument majoritaire est `lst[0]`.
+
+**Question 9.** Notons $n_1$ et $n_2$ les tailles de `lst1` et `lst2`, avec $n_1 + n_2 = n$. Si aucune des deux listes n’a d’élément absolument majoritaire, toute valeur $x$ apparaît au plus $n_1/2$ fois dans `lst1` et au plus $n_2/2$ fois dans `lst2`. Dans `lst`, $x$ apparaît donc au plus $n_1/2 + n_2/2 = n/2$ fois, ce qui n’est pas strictement plus que la moitié : aucune valeur n’est absolument majoritaire dans `lst`.
+
+**Question 10.** D’après la question précédente, seul un élément absolument majoritaire de `lst1` ou de `lst2` peut l’être dans `lst`. Pour tester `maj1`, on compte ses apparitions dans la liste entière `lst` (par exemple avec `effectif(maj1, lst)`) : si cet effectif est strictement supérieur à $n/2$, `maj1` est l’élément absolument majoritaire de `lst` ; sinon il ne l’est pas, et on fait le même test avec l’éventuel élément majoritaire de `lst2`.
+
+**Question 11.** Lignes complétées : 4, 11, 13, 15 et 17.
+
+```text
+def majo_abs3(lst):
+    n = len(lst)
+    if n == 1:
+        return lst[0]
+    else:
+        lst_g = lst[:n//2]
+        lst_d = lst[n//2:]
+        maj_g = majo_abs3(lst_g)
+        maj_d = majo_abs3(lst_d)
+        if maj_g is not None:
+            eff = effectif(maj_g, lst)
+            if eff > n/2:
+                return maj_g
+        if maj_d is not None:
+            eff = effectif(maj_d, lst)
+            if eff > n/2:
+                return maj_d
+```
+
+Si aucun des deux candidats ne convient, la fonction se termine sans `return` et renvoie donc `None`. Avec les exemples de l’énoncé, `majo_abs3([1, 4, 1, 6, 1, 7, 2, 1, 1])` renvoie `1` et `majo_abs3([1, 4, 6, 1, 7, 2, 1, 1])` renvoie `None`.
+
+<span id="sb-2024-Asie-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Non. On lit l’expression de gauche à droite : `[` est ouvert, puis `(` ; la parenthèse `)` qui suit `i+1` ferme bien `(`. Mais la parenthèse `)` qui suit `-3` doit alors fermer `[`, ce qui n’est pas un couple. (On remarque aussi qu’il y a 3 parenthèses ouvrantes pour 4 fermantes.)
+
+**Partie A**
+
+**Question 2.**
+
+```text
+def compte_ouvrante(txt):
+    nb = 0
+    for c in txt:
+        if c == '(' or c == '[' or c == '{':
+            nb = nb + 1
+    return nb
+```
+
+**Question 3.**
+
+```text
+def compte_fermante(txt):
+    nb = 0
+    for c in txt:
+        if c == ')' or c == ']' or c == '}':
+            nb = nb + 1
+    return nb
+```
+
+**Question 4.**
+
+```text
+def bon_compte(txt):
+    return compte_ouvrante(txt) == compte_fermante(txt)
+```
+
+**Question 5.** Par exemple `’)(’` : une ouvrante et une fermante, mais la fermante arrive avant l’ouvrante. Autre exemple : `’(]’`, où les deux parenthèses ne sont pas du même type.
+
+**Partie B**
+
+**Question 6.**
+
+```text
+    def empiler(self, elt):
+        self.contenu.append(elt)
+
+    def depiler(self):
+        if self.est_vide():
+            return "La pile est vide."
+        return self.contenu.pop()
+```
+
+**Question 7.** Il faut d’abord fixer ce que l’on compte. Convention retenue (celle du code de la question 8) : pour chaque caractère, un test « est-ce une ouvrante ? », puis, si ce n’en est pas une, un test « est-ce une fermante ? » ; pour une fermante, le test `est_vide` fait par `depiler` et le test de correspondance du couple ; à la fin, un test `est_vide`.
+
+La chaîne `’tab[2*(i + 4)] - tab[3]’` a 23 caractères : 3 ouvrantes, 3 fermantes et 17 autres caractères.
+
+- ouvrantes : 1 comparaison chacune, soit 3 ;
+
+- autres caractères : 2 comparaisons chacun, soit 34 ;
+
+- fermantes : $2 + 1 + 1 = 4$ comparaisons chacune, soit 12 ;
+
+- test final de la pile : 1.
+
+Total : $3 + 34 + 12 + 1 = 50$ comparaisons.
+
+Pour une chaîne de taille $n$, chaque caractère coûte au plus 4 comparaisons, d’où au plus $4n + 1$ comparaisons : le nombre de comparaisons est proportionnel à $n$ (coût linéaire). Plus précisément, le pire cas est une chaîne formée de $n/2$ ouvrantes suivies des $n/2$ fermantes correspondantes, qui demande $n/2 + 4 \times n/2 + 1 = 5n/2 + 1$ comparaisons.
+
+On peut aussi accepter un autre décompte (par exemple un seul test par caractère et un test de correspondance par fermante, soit $23 + 3 = 26$ ici), à condition qu’il soit expliqué et qu’il conduise à un nombre de comparaisons de l’ordre de $n$.
+
+**Question 8.**
+
+```text
+def est_bien_parenthesee(txt):
+    p = Pile()
+    for c in txt:
+        if c == '(' or c == '[' or c == '{':
+            p.empiler(c)
+        elif c == ')' or c == ']' or c == '}':
+            o = p.depiler()
+            if not ((o == '(' and c == ')') or (o == '[' and c == ']')
+                    or (o == '{' and c == '}')):
+                return False
+    return p.est_vide()
+```
+
+Si la pile est vide quand on rencontre une fermante, `depiler` renvoie le message `"La pile est vide."`, qui ne forme de couple avec aucune parenthèse : la fonction renvoie bien `False`. Sur les exemples de l’énoncé, on obtient `True` pour `’tab[2*(i + 4)] - tab[3]’` et `False` pour `’tab[2*(i + 4] - tab[3)’` et pour l’expression de la question 1.
+
+<span id="sb-2024-Asie-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Non : une clé primaire doit prendre des valeurs toutes différentes, or plusieurs chansons ont le même titre (Muscle Museum pour les `id` 2 et 8, Showbiz pour les `id` 3 et 9).
+
+**Question 2.** La requête sélectionne le titre et l’album des chansons du groupe Guns N’ Roses ; il y en a une seule :
+
+|        `titre`         |         `album`          |
+|:----------------------:|:------------------------:|
+| Welcome too the Jungle | Appetite for Destruction |
+
+Remarque : dans la requête, la chaîne est écrite `’Guns N’Roses’`, sans espace après l’apostrophe. Lue strictement, elle ne correspond à aucune valeur de la table et le résultat est vide ; on a répondu en suivant l’intention évidente du sujet.
+
+**Question 3.**
+
+```text
+SELECT titre
+FROM Chanson
+WHERE album = 'Showbiz'
+ORDER BY titre;
+```
+
+(Résultat : Muscle Museum, Showbiz, Sunburn.)
+
+**Question 4.** On choisit l’identifiant 10, qui n’est pas encore utilisé :
+
+```text
+INSERT INTO Chanson (id, titre, album, groupe)
+VALUES (10, 'Megalomania', 'Hullabaloo', 'Muse');
+```
+
+**Question 5.**
+
+```text
+UPDATE Chanson
+SET titre = 'Welcome to the Jungle'
+WHERE id = 7;
+```
+
+**Partie B**
+
+**Question 6.** Avec une seule table, le nom de l’album et le nom du groupe sont recopiés pour chaque chanson : les données sont redondantes, prennent plus de place, et une faute de frappe ou une modification (renommer un album par exemple) doit être corrigée sur de nombreuses lignes, avec un risque d’incohérence. Avec trois tables, chaque information n’est enregistrée qu’une fois, et on peut stocker des informations propres à l’album (année) ou au groupe.
+
+**Question 7.** `id_album` est une clé étrangère : elle fait référence à la clé primaire `id` de la table `Album` et indique à quel album appartient chaque chanson. C’est elle qui permet de faire la jointure entre les tables `Chanson` et `Album`.
+
+**Question 8.**
+
+- `Chanson`(`id` : INT, `titre` : TEXT, `#id_album` : INT)
+
+- `Album`(`id` : INT, `titre` : TEXT, `année` : INT, `#id_groupe` : INT)
+
+- `Groupe`(`id` : INT, `nom` : TEXT)
+
+`Chanson.id_album` fait référence à `Album.id`, et `Album.id_groupe` à `Groupe.id`.
+
+**Question 9.** Le nom d’un album est l’attribut `titre` de la table `Album` :
+
+```text
+SELECT Album.titre
+FROM Album
+JOIN Chanson ON Chanson.id_album = Album.id
+WHERE Chanson.titre = 'Showbiz';
+```
+
+(Résultat : Showbiz et Hullabaloo.)
+
+**Question 10.**
+
+```text
+SELECT Chanson.titre, Album.titre
+FROM Chanson
+JOIN Album ON Chanson.id_album = Album.id
+JOIN Groupe ON Album.id_groupe = Groupe.id
+WHERE Groupe.nom = 'Muse';
+```
+
+**Question 11.** Cette requête compte le nombre d’albums du groupe Muse (résultat nommé `tot`) ; sur l’extrait donné, elle renvoie 4.
+
+**Partie C**
+
+**Question 12.**
+
+```text
+assert ordre_lex("", "a") == True
+assert ordre_lex("b", "a") == False
+assert ordre_lex("aaa", "aaba") == True
+```
+
+(Pour la dernière : les deux premiers caractères sont égaux, puis `"a" < "b"`.)
+
+**Question 13.**
+
+```text
+def ordre_lex(mot1, mot2):
+    if mot1 == "":
+        return True
+    elif mot2 == "":
+        return False
+    else:
+        c1 = mot1[0]
+        c2 = mot2[0]
+        if c1 < c2:
+            return True
+        elif c1 > c2:
+            return False
+        else:
+            return ordre_lex(mot1[1:], mot2[1:])
+```
+
+Remarque : avec le début imposé (`if mot1 == "": return True`), deux mots égaux donnent `True` ; la fonction teste en fait « `mot1` précède ou est égal à `mot2` ».
+
+**Question 14.** On parcourt les deux mots en parallèle tant qu’aucun des deux n’est terminé ; si l’on sort de la boucle, le mot le plus court (ou l’un des deux s’ils sont égaux) est le premier.
+
+```text
+def ordre_lex(mot1, mot2):
+    i = 0
+    while i < len(mot1) and i < len(mot2):
+        if mot1[i] < mot2[i]:
+            return True
+        elif mot1[i] > mot2[i]:
+            return False
+        i = i + 1
+    return len(mot1) <= len(mot2)
+```
+
+## Corrigé — session 2024 — Polynésie, jour 1
+
+<span id="sb-2024-Polynesie-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-Polynesie-J1)
+
+<span id="sb-2024-Polynesie-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A : Réseau dans un lycée**
+
+**Question 1.** Avec le masque 255.255.255.0, seul le dernier octet sert à numéroter les machines : il offre $2^8 = 256$ adresses, de 110.217.50.0 à 110.217.50.255. L’adresse 110.217.50.0 est celle du réseau et 110.217.50.255 l’adresse de diffusion : il reste $256 - 2 = 254$ adresses, donc on peut brancher au maximum **254 machines** (routeurs compris).
+
+**Question 2.** $217 = 128 + 64 + 16 + 8 + 1$, donc $217 = (11011001)_2$.
+
+**Question 3.** $(110010)_2 = 32 + 16 + 2 = 50$.
+
+**Question 4.** Le masque 255.255.255.0 indique que les trois premiers octets forment l’adresse du réseau. Pour 110.217.53.22, l’adresse du réseau est 110.217.53.0, différente de 110.217.52.0 : cette machine **ne fait pas partie** du réseau pédagogie 2 (son troisième octet vaut 53 et non 52).
+
+**Question 5.** R1 est directement relié à P1 et à AD. Pour atteindre P2 et VS, il passe par R2, qu’il joint dans le réseau AD (adresse 110.217.54.253), en sortant par son interface de AD :
+
+| Destination  |   Passerelle   |   Interface    |
+|:------------:|:--------------:|:--------------:|
+| 110.217.50.0 |    on-link     | 110.217.50.254 |
+| 110.217.52.0 | 110.217.54.253 | 110.217.54.254 |
+| 110.217.54.0 |    on-link     | 110.217.54.254 |
+| 110.217.56.0 | 110.217.54.253 | 110.217.54.254 |
+
+**Question 6.** Seule la route vers P2 (110.217.52.0) change. Avant, R1 l’atteignait par R2 puis R3 (deux routeurs à traverser après R1) ; désormais il l’atteint par R4 seul (un routeur), en passant par le réseau P1. La ligne devient :
+
+| Destination  |   Passerelle   |   Interface    |
+|:------------:|:--------------:|:--------------:|
+| 110.217.52.0 | 110.217.50.253 | 110.217.50.254 |
+
+La route vers VS ne change pas : par R2, il n’y a qu’un routeur à traverser, contre deux par R4 puis R3.
+
+**Question 7.** Non, la table de R2 ne change pas. R2 atteint P1 par R1 (un seul routeur à traverser) ; le nouveau chemin R3 $\to$ R4 en ferait traverser deux. De même, R2 atteint P2 par R3 (un routeur), alors que le chemin par R1 puis R4 en ferait traverser deux. Les réseaux AD et VS restent directement reliés à R2. Le routeur R4 n’offre donc à R2 aucune route plus courte.
+
+**Partie B : Réseaux et graphes**
+
+**Question 8.** La fonction ne mémorise pas les sommets déjà visités. Le graphe étant non orienté, si S est adjacent à R1, alors R1 est adjacent à S : l’appel `recherche(S, R2)` peut rappeler `recherche(R1, R2)`, qui rappelle `recherche(S, R2)`, et ainsi de suite. Entre deux sommets non reliés par un chemin, la condition `R1 == R2` n’est jamais vraie : les appels récursifs s’enchaînent sans fin, jusqu’à dépasser la taille maximale de la pile d’appels (en Python : erreur `RecursionError`). La fonction ne renvoie jamais `False`.
+
+Ce défaut apparaît aussi entre certains sommets reliés : avec les seules arêtes A–B et B–C, `recherche(’A’, ’C’)` appelle `recherche(’B’, ’C’)`, qui commence par le voisin A (ordre alphabétique) et revient à `recherche(’A’, ’C’)` : la récursion est elle aussi infinie.
+
+**Question 9.** Il faut garder la liste des sommets déjà visités et ne lancer la recherche que depuis des sommets non encore visités. Le nombre d’appels est alors limité par le nombre de sommets du graphe.
+
+```text
+def recherche(R1, R2, visites):
+    if R1 == R2:
+        return True
+    visites.append(R1)
+    for S in adjacents(R1, G):
+        if S not in visites:
+            if recherche(S, R2, visites):
+                return True
+    return False
+```
+
+On l’appelle avec une liste vide : `recherche(R1, R2, [])`. On peut aussi accepter un parcours (en largeur ou en profondeur) depuis R1 qui marque les sommets visités, puis teste si R2 a été atteint.
+
+<span id="sb-2024-Polynesie-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Un score s’obtient avec des pénalités seules si et seulement si c’est un multiple de 3 :
+
+```text
+def possible_avec_penalites_seules(score):
+    return score % 3 == 0
+```
+
+(`possible_avec_penalites_seules(15)` renvoie `True` et `possible_avec_penalites_seules(10)` renvoie `False`.)
+
+**Question 2.** Une solution est la suite des scores successifs, en partant de 0 ; l’ordre des coups compte.
+
+| score |           liste des solutions            | nombre de solutions |
+|:-----:|:----------------------------------------:|:-------------------:|
+|   0   |                  \[0\]                   |          1          |
+|   1   |                   \[\]                   |          0          |
+|   2   |                   \[\]                   |          0          |
+|   3   |                 \[0, 3\]                 |          1          |
+|   4   |                   \[\]                   |          0          |
+|   5   |                 \[0, 5\]                 |          1          |
+|   6   |               \[0, 3, 6\]                |          1          |
+|   7   |                 \[0, 7\]                 |          1          |
+|   8   |         \[0, 5, 8\], \[0, 3, 8\]         |          2          |
+|   9   |              \[0, 3, 6, 9\]              |          1          |
+|  10   | \[0, 7, 10\], \[0, 5, 10\], \[0, 3, 10\] |          3          |
+
+Ce tableau a été vérifié par programme (fonction `solutions_possibles` de la question 8).
+
+**Question 3.** $f(10-3) + f(10-5) + f(10-7) = f(7) + f(5) + f(3) = 1 + 1 + 1 = 3$, et le tableau donne bien $f(10) = 3$.
+
+**Question 4.** D’après le tableau : $f(0) = 1$, $f(1) = 0$, $f(2) = 0$, $f(3) = 1$, $f(4) = 0$, $f(5) = 1$ et $f(6) = 1$.
+
+**Question 5.**
+
+```text
+def nb_solutions(n):
+    if n == 0 or n == 3 or n == 5 or n == 6:
+        return 1
+    if n == 1 or n == 2 or n == 4:
+        return 0
+    return nb_solutions(n - 3) + nb_solutions(n - 5) + nb_solutions(n - 7)
+```
+
+Pour $n \geqslant 7$, les arguments $n-3$, $n-5$ et $n-7$ restent positifs ou nuls, donc on retombe toujours sur un cas de base. On obtient par exemple 1, 2, 1, 3, 3 pour $n = 7$ à 11.
+
+**Question 6.** La **mémoïsation** (programmation dynamique) : on enregistre dans un dictionnaire (ou un tableau) chaque valeur $f(n)$ déjà calculée, pour ne jamais refaire deux fois le même calcul.
+
+**Question 7.** Le dernier coup qui mène à 11 vaut 3, 5 ou 7 points : avant ce coup, le score était $11 - 3 = 8$, $11 - 5 = 6$ ou $11 - 7 = 4$. Il suffit donc d’utiliser les lignes **8, 6 et 4** du tableau et d’ajouter 11 à la fin de chacune de leurs solutions : `[[0, 5, 8, 11], [0, 3, 8, 11], [0, 3, 6, 11]]` (la ligne 4 ne fournit aucune solution).
+
+**Question 8.** Comme indiqué dans l’énoncé, la ligne `resultat.append(...)` ne permet pas d’obtenir la liste attendue : `append` ajouterait la liste `liste` tout entière comme un seul élément. On utilise `extend`, qui ajoute un à un les éléments de `liste` :
+
+```text
+def solutions_possibles(score):
+    if score < 0:
+        resultat = []
+    elif score == 0:
+        resultat = [[0]]
+    else:
+        resultat = []
+        for coup in [3, 5, 7]:
+            liste = solutions_possibles(score - coup)
+            for solution in liste:
+                solution.append(score)
+            resultat.extend(liste)
+    return resultat
+```
+
+`solutions_possibles(8)` renvoie bien `[[0, 5, 8], [0, 3, 8]]`. On peut aussi accepter `resultat = resultat + liste`, ou bien `resultat.append(solution)` placé à l’intérieur de la boucle `for solution`.
+
+<span id="sb-2024-Polynesie-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.**
+
+- Numéro de dossard : `participants["PHILIPSEN Jasper"]`
+
+- Classement général : `classement_general[participants["PHILIPSEN Jasper"]]`
+
+- Temps de la quatrième étape (indice 3 de la liste) :  
+  `temps_etapes[participants["PINOT Thibaut"]][3]`
+
+**Question 2.** On additionne les temps de toutes les étapes déjà courues :
+
+```text
+def calcul_temps_total(d):
+    total = 0
+    for temps in temps_etapes[d]:
+        total = total + temps
+    return total
+```
+
+Avec les données de l’énoncé, `calcul_temps_total(1)` renvoie $15781 + 17199 + 16995 + 15928 = 65903$.
+
+**Question 3.** Le programme réalise un tri par insertion des couples (dossard, temps total) selon le temps, qui est l’élément d’indice 1 de chaque couple. Ligne 8 : on compare les temps ; ligne 9 : on décale vers la droite le couple plus lent ; ligne 14 : le coureur d’indice `i` dans la liste triée est classé `i + 1`.
+
+```text
+    while pos >= 0 and element[1] < classement[pos][1]:      # ligne 8
+        classement[pos + 1] = classement[pos]                # ligne 9
+    ...
+    classement_general[classement[i][0]] = i + 1             # ligne 14
+```
+
+**Question 4.**
+
+```text
+tableau_final = []
+difference_temps = 0
+premier = True
+for ligne in tableau_temps:
+    coureur = [ligne[0]]
+    coureur.append(ligne[1])
+    if premier:
+        temps_premier = ligne[2]
+        coureur.append(temps_premier)
+        premier = False
+    else:
+        difference_temps = ligne[2] - temps_premier
+        coureur.append(difference_temps)
+    tableau_final.append(coureur)
+```
+
+Avec le début de `tableau_temps`, on obtient bien `[[1, "VINGEGAARD Jonas", 65903], [3, "KELDERMAN Wilco", 84], [2, "BENOOT Tiesj", 179]]`.
+
+**Partie B**
+
+**Question 5.** La table `Temps` contient un temps par coureur et par étape. Un même dossard apparaît donc dans plusieurs lignes (une par étape), et une même étape dans plusieurs lignes (une par coureur) : ni `numDossard` seul ni `numEtape` seul n’identifie une ligne. En revanche, un coureur n’a qu’un temps par étape : le couple `(numDossard, numEtape)` est unique et peut servir de clé primaire.
+
+**Question 6.** Cette requête renvoie les noms de tous les coureurs de l’équipe Cofidis.
+
+**Question 7.**
+
+```text
+SELECT Date
+FROM Etapes
+WHERE Type = 'contre-la-montre';
+```
+
+**Question 8.**
+
+```text
+SELECT directeurSportif
+FROM Equipes
+JOIN Coureurs ON Coureurs.Equipe = Equipes.nomEquipe
+WHERE nomCoureur = 'BARDET Romain';
+```
+
+**Question 9.** `numEtape` est, dans la table `Temps`, une clé étrangère qui fait référence à la clé primaire `numEtape` de la table `Etapes`. Au moment de la première insertion, l’étape 5 n’existe pas encore dans `Etapes` : la contrainte de référence (intégrité référentielle) n’est pas respectée et le SGBD refuse l’insertion.
+
+Par ailleurs, la date `05/07/2023` n’est pas écrite entre apostrophes : elle serait lue comme une division et non comme une date ; il faudrait écrire `’2023-07-05’`.
+
+**Question 10.** Il faut inverser l’ordre des deux requêtes : insérer d’abord l’étape 5 dans la table `Etapes`, puis le temps du coureur dans la table `Temps`.
+
+```text
+INSERT INTO Etapes VALUES (5, 'Montagne', 'Pau', 'Laruns', '2023-07-05');
+INSERT INTO Temps VALUES (1, 5, 14267);
+```
+
+**Question 11.**
+
+```text
+SELECT SUM(tempsRéalisé)
+FROM Temps
+JOIN Coureurs ON Temps.numDossard = Coureurs.numDossard
+WHERE nomCoureur = 'BARDET Romain';
+```
+
+## Corrigé — session 2024 — Polynésie, jour 2
+
+<span id="sb-2024-Polynesie-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-Polynesie-J2)
+
+<span id="sb-2024-Polynesie-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Le plus court chemin est **Mp – Ar – Ax – Nc**, de longueur $80 + 76 + 176 = 332$ km. (Les suivants sont Mp – Ni – Ar – Ax – Nc, 338 km, et Mp – Ni – Av – Ax – Nc, 359 km.)
+
+**Question 2.** Il faut au moins trois routes : les voisins de Mp (Ni et Ar) ne sont pas voisins de Nc. Les deux chemins à trois arêtes sont **Mp – Ar – Ax – Nc** et **Mp – Ar – Mr – Nc**.
+
+**Partie B**
+
+**Question 3.** On range ici les voisins de chaque sommet par ordre alphabétique :
+
+```text
+G = {
+    'Ar': ['Ax', 'Mp', 'Mr', 'Ni'],
+    'Av': ['Ax', 'Mr', 'Ni'],
+    'Ax': ['Ar', 'Av', 'Di', 'Mr', 'Nc', 'To'],
+    'Di': ['Ax', 'Nc'],
+    'Mp': ['Ar', 'Ni'],
+    'Mr': ['Ar', 'Av', 'Ax', 'Nc', 'To'],
+    'Nc': ['Ax', 'Di', 'Mr', 'To'],
+    'Ni': ['Ar', 'Av', 'Mp'],
+    'To': ['Ax', 'Mr', 'Nc']
+}
+```
+
+Le graphe étant non orienté, chaque arête apparaît deux fois (par exemple `’Ax’` est dans la liste de `’Av’` et `’Av’` dans celle de `’Ax’`).
+
+**Question 4.** LIFO : *Last In, First Out* (dernier entré, premier sorti). FIFO : *First In, First Out* (premier entré, premier sorti).
+
+**Question 5.** Une file est une structure **FIFO** : le premier élément enfilé est le premier défilé.
+
+**Question 6.** Avec le dictionnaire de la question 3, `parcours(G, ’Av’)` renvoie :
+
+```text
+['Av', 'Ax', 'Mr', 'Ni', 'Ar', 'Di', 'Nc', 'To', 'Mp']
+```
+
+On visite d’abord Av, puis ses voisins (Ax, Mr, Ni), puis les voisins non encore vus de Ax (Ar, Di, Nc, To), et enfin Mp, voisin de Ar. L’ordre exact dépend de l’ordre des voisins dans les listes du dictionnaire.
+
+**Question 7.** **Proposition A : parcours en largeur** (la file fait traiter les sommets par distance croissante au sommet de départ).
+
+**Question 8.** On remplace la liste `visite` par un dictionnaire des distances : un voisin découvert depuis `s` est à une arête de plus que `s`.
+
+```text
+def distance(graphe, sommet):
+    f = creerFile()
+    enfiler(f, sommet)
+    dist = {sommet: 0}
+    while not estVide(f):
+        s = defiler(f)
+        for v in graphe[s]:
+            if not (v in dist):
+                dist[v] = dist[s] + 1
+                enfiler(f, v)
+    return dist
+```
+
+Comme le parcours est en largeur, la première fois qu’un sommet est découvert, c’est par un chemin ayant le moins d’arêtes possible. On retrouve bien `distance(G, ’Mp’)[’Nc’]` $= 3$.
+
+**Question 9.** Avec le dictionnaire de la question 3 :
+
+```text
+{'Av': 0, 'Ax': 1, 'Mr': 1, 'Ni': 1, 'Ar': 2, 'Di': 2, 'Nc': 2, 'To': 2, 'Mp': 2}
+```
+
+(L’ordre des clés peut changer avec celui des listes d’adjacence, pas les valeurs.)
+
+**Question 10.** Comme le signale l’énoncé, si la liste `visite` contient déjà `s` au départ, le sommet `s` dépilé au premier tour est considéré comme déjà visité et rien n’est empilé : la fonction renverrait `[’Av’]`. On suit donc la version corrigée, où la liste `visite` est créée vide :
+
+```text
+def parcours2(G, s):
+    p = creerPile()
+    empiler(p, s)
+    visite = []
+    while not estVide(p):
+        x = depiler(p)
+        if x not in visite:
+            visite.append(x)
+            for v in G[x]:
+                empiler(p, v)
+    return visite
+```
+
+**Question 11.** Il s’agit d’un parcours en profondeur. Avec le dictionnaire de la question 3, on obtient :
+
+```text
+['Av', 'Ni', 'Mp', 'Ar', 'Mr', 'To', 'Nc', 'Di', 'Ax']
+```
+
+Le dernier voisin empilé étant le premier dépilé, on part de Av vers Ni (dernier de sa liste), puis Mp, Ar, Mr, To, Nc, Di et enfin Ax. Tout autre parcours en profondeur depuis Av, obtenu avec un autre ordre des voisins, est acceptable. Avec l’algorithme pris à la lettre (liste `visite` contenant `s` au départ), le résultat serait `[’Av’]`.
+
+<span id="sb-2024-Polynesie-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.**
+
+- Le nœud initial est appelé **racine**.
+
+- Un nœud qui n’a pas de fils est appelé **feuille**.
+
+- Un arbre binaire est un arbre dans lequel chaque nœud a **au maximum** deux fils.
+
+- Un arbre binaire de recherche est un arbre binaire dans lequel tout nœud est associé à une clé qui est :
+
+  - supérieure à chaque clé de tous les nœuds de son **sous-arbre gauche** ;
+
+  - inférieure à chaque clé de tous les nœuds de son **sous-arbre droit**.
+
+**Question 2.** Parcours préfixe de l’arbre n<sup>o</sup> 1 (racine, puis sous-arbre gauche, puis sous-arbre droit) : 1, 0, 2, 3, 4, 5, 6.
+
+**Question 3.** Parcours suffixe de l’arbre n<sup>o</sup> 2 (sous-arbre gauche, sous-arbre droit, puis racine) : 0, 1, 2, 6, 5, 4, 3.
+
+**Question 4.** Parcours infixe de l’arbre n<sup>o</sup> 3 : 0, 1, 2, 3, 4, 5, 6 (dans un arbre binaire de recherche, le parcours infixe donne toujours les clés dans l’ordre croissant).
+
+**Question 5.** Il suffit d’insérer chaque clé après celle de son père, par exemple dans l’ordre d’un parcours préfixe :
+
+```text
+arbre_no1 = ABR()
+arbre_no2 = ABR()
+arbre_no3 = ABR()
+for cle_a_inserer in [1, 0, 2, 3, 4, 5, 6]:
+    arbre_no1.inserer(cle_a_inserer)
+for cle_a_inserer in [3, 2, 1, 0, 4, 5, 6]:
+    arbre_no2.inserer(cle_a_inserer)
+for cle_a_inserer in [3, 1, 0, 2, 5, 4, 6]:
+    arbre_no3.inserer(cle_a_inserer)
+```
+
+D’autres ordres conviennent (par exemple `[3, 5, 4, 6, 1, 0, 2]` pour l’arbre n<sup>o</sup> 3), pourvu que la racine soit insérée en premier et chaque clé après ses ancêtres.
+
+**Question 6.** Avec cette méthode, un arbre vide a pour hauteur $-1$ et un arbre réduit à sa racine a pour hauteur 0 : la hauteur est le nombre d’arêtes de la plus longue branche.
+
+- `arbre_no1` : branche 1 – 2 – 3 – 4 – 5 – 6, hauteur **5** ;
+
+- `arbre_no2` : branches 3 – 2 – 1 – 0 et 3 – 4 – 5 – 6, hauteur **3** ;
+
+- `arbre_no3` : toutes les branches ont deux arêtes, hauteur **2**.
+
+**Question 7.** On nomme la méthode `est_presente` partout (l’énoncé utilise les deux noms) :
+
+```text
+def est_presente(self, cle_a_rechercher):
+    if self.est_vide():
+        return False
+    elif cle_a_rechercher == self.cle():
+        return True
+    elif cle_a_rechercher < self.cle():
+        return self.sag().est_presente(cle_a_rechercher)
+    else:
+        return self.sad().est_presente(cle_a_rechercher)
+```
+
+**Question 8.** La clé 7 est plus grande que toutes les clés : la recherche descend toujours à droite jusqu’à un sous-arbre vide. Le nombre d’appels récursifs est donc égal au nombre de nœuds de la branche la plus à droite : 6 pour l’arbre n<sup>o</sup> 1 (1, 2, 3, 4, 5, 6), 4 pour l’arbre n<sup>o</sup> 2 (3, 4, 5, 6) et 3 pour l’arbre n<sup>o</sup> 3 (3, 5, 6). C’est donc `arbre_no3.est_presente(7)` qui nécessite le moins d’appels récursifs.
+
+**Partie B**
+
+**Question 9.** En corrigeant la parenthèse en trop de la ligne 4, la méthode renvoie `True` lorsque la différence entre la hauteur du sous-arbre gauche et celle du sous-arbre droit vaut au plus 1 en valeur absolue. Un arbre est donc *partiellement équilibré* si l’arbre est vide, ou si les hauteurs de ses deux sous-arbres (gauche et droit de la racine) diffèrent d’au plus 1. Seule la racine est examinée, pas les autres nœuds.
+
+**Question 10.**
+
+- Arbre n<sup>o</sup> 1 : le sous-arbre gauche (0) a pour hauteur 0, le sous-arbre droit (2 – 3 – 4 – 5 – 6) a pour hauteur 4 ; l’écart vaut 4 : **non** partiellement équilibré.
+
+- Arbre n<sup>o</sup> 2 : les sous-arbres 2 – 1 – 0 et 4 – 5 – 6 ont tous les deux pour hauteur 2 ; l’écart vaut 0 : partiellement équilibré.
+
+- Arbre n<sup>o</sup> 3 : les deux sous-arbres ont pour hauteur 1 ; l’écart vaut 0 : partiellement équilibré.
+
+Les arbres n<sup>o</sup> 2 et n<sup>o</sup> 3 sont partiellement équilibrés.
+
+**Question 11.**
+
+- L’arbre n<sup>o</sup> 1 n’est pas partiellement équilibré, donc pas équilibré.
+
+- Dans l’arbre n<sup>o</sup> 2, le sous-arbre gauche de racine 2 a un sous-arbre gauche (1 – 0) de hauteur 1 et un sous-arbre droit vide de hauteur $-1$ : écart de 2. Ce sous-arbre n’est pas équilibré, donc l’arbre n<sup>o</sup> 2 non plus.
+
+- Dans l’arbre n<sup>o</sup> 3, chaque nœud a deux sous-arbres de même hauteur (1 et 1 pour la racine, 0 et 0 pour les nœuds 1 et 5, $-1$ et $-1$ pour les feuilles) : il est équilibré.
+
+Seul l’arbre n<sup>o</sup> 3 est équilibré.
+
+**Question 12.** On traduit la définition : un arbre vide est équilibré ; sinon, il doit être partiellement équilibré et ses deux sous-arbres doivent être équilibrés.
+
+```text
+def est_equilibre(self):
+    if self.est_vide():
+        return True
+    return (self.est_partiellement_equilibre()
+            and self.sag().est_equilibre()
+            and self.sad().est_equilibre())
+```
+
+Sur les trois arbres, cette méthode renvoie `False`, `False` et `True`.
+
+<span id="sb-2024-Polynesie-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A : Le réseau informatique d’un hôpital**
+
+**Question 1.** Le service de neurologie est relié à R4 et le service d’imagerie à R2. Avec RIP, on cherche le moins de sauts possible ; il en faut trois, par l’un des deux chemins :
+
+- R4 – R8 – R1 – R2 ;
+
+- R4 – R8 – R7 – R2.
+
+**Question 2.** Le coût RIP est le nombre de sauts depuis R2 :
+
+<table>
+<thead>
+<tr>
+<th colspan="2" style="text-align: left;">Nœud R2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Destination</td>
+<td style="text-align: center;">Coût</td>
+</tr>
+<tr>
+<td style="text-align: center;">R1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">R3</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">R4</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">R5</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: center;">R6</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">R7</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">R8</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: center;">R9</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+
+(R5, R8 et R9 sont voisins de R1 ; R3 se joint par R9 ou R8, R4 et R6 par R8.)
+
+**Question 3.** $d = 10~\text{Gbit/s} = 10^{10}$ bit/s, donc $c = \dfrac{10^{8}}{10^{10}} = 10^{-2} = 0{,}01$.
+
+**Question 4.** Les coûts sont : 0,01 pour une liaison FTTH, $\dfrac{10^{8}}{10^{8}} = 1$ pour une liaison à 100 Mbit/s, et 0,1 pour les liaisons indiquées. Le chemin de coût minimal est **R4 – R8 – R9 – R1 – R2**, de coût $0{,}1 + 0{,}1 + 0{,}01 + 0{,}01 = 0{,}22$. Les chemins de la question 1 coûtent bien plus : R4 – R8 – R1 – R2 coûte $0{,}1 + 1 + 0{,}01 = 1{,}11$ et R4 – R8 – R7 – R2 coûte $0{,}1 + 1 + 0{,}1 = 1{,}2$.
+
+**Partie B : le dossier médical d’un patient**
+
+**Question 5.** La requête affiche le nom et le prénom des patients dont le numéro de sécurité sociale commence par 1, c’est-à-dire les hommes. Avec la table donnée : Tardus Kylian et Montpart Vincent.
+
+**Question 6.** Les dates étant de la forme `JJ/MM/AAAA`, on cherche celles qui se terminent par 2023 :
+
+```text
+SELECT DISTINCT num_SS
+FROM hospitalisation
+WHERE service = 'orthopédique' AND date LIKE '%2023';
+```
+
+(`DISTINCT` évite d’afficher plusieurs fois un patient hospitalisé plusieurs fois.)
+
+**Question 7.**
+
+```text
+SELECT type, date
+FROM examen
+JOIN patient ON examen.num_SS = patient.num_SS
+WHERE patient.nom = 'Baujean' AND patient.prenom = 'Emma';
+```
+
+**Question 8.** Il faut relier les patients aux médecins par la table `consultation` :
+
+```text
+SELECT DISTINCT patient.nom, patient.prenom
+FROM patient
+JOIN consultation ON patient.num_SS = consultation.num_SS
+JOIN medecin ON consultation.id_medecin = medecin.id_medecin
+WHERE medecin.nom = 'ARNOS' AND medecin.prenom = 'Pierre';
+```
+
+**Partie C : la sécurité des mots de passe d’un médecin**
+
+**Question 9.** (La ligne 16 est lue avec une indentation de 4 espaces.)
+
+```text
+    if len(mdp) < 12:                                     # ligne 2
+        if caractere.isdigit():                           # ligne 10
+        if caractere in liste_symboles:                   # ligne 12
+    if majuscules < 2 or chiffres < 2 or symboles < 2:    # ligne 14
+```
+
+La fonction complétée renvoie `True` pour `’@20!HôPiTaL&24#’`.
+
+**Question 10.** On tire des caractères tant que le mot de passe n’a pas la longueur voulue ou qu’un des minimums n’est pas atteint, en comptant chaque catégorie :
+
+```text
+    while len(mdp) < n or majuscules < nbr_m or chiffres < nbr_c or symboles < nbr_s:  # l. 9
+        if c.isupper():                       # ligne 13
+            majuscules = majuscules + 1       # ligne 14
+        if c.isdigit():                       # ligne 15
+            chiffres = chiffres + 1           # ligne 16
+        if c in liste_symboles:               # ligne 17
+            symboles = symboles + 1           # ligne 18
+        mdp = mdp + c                         # ligne 19
+```
+
+Le mot de passe obtenu respecte toujours les minimums ; il a au moins `n` caractères, mais il peut être plus long si les minimums ne sont pas atteints au bout de `n` tirages (le squelette ne permet pas de rejeter un caractère). On suppose bien sûr $\texttt{nbr\_m} + \texttt{nbr\_c} + \texttt{nbr\_s} \leqslant \texttt{n}$.
+
+**Question 11.** (La ligne 19 est lue avec une indentation de 4 espaces.)
+
+```text
+    while i < len(mot):                                   # ligne 5
+        if mot[i].isdigit():                              # ligne 6
+            while i < len(mot) and mot[i].isalpha():      # ligne 15
+                chaine = chaine + mot[i]                  # ligne 16
+            trouve.append(chaine)                         # ligne 18
+```
+
+Le test `i < len(mot)` de la ligne 15 est indispensable : sans lui, un mot de passe qui se termine par une lettre provoquerait une erreur (indice hors de la chaîne). `recherche_mot(’@20!NeUrO&24#’)` renvoie bien `[’neuro’]`. En revanche, le second exemple de l’énoncé ne peut pas être obtenu : le code travaille sur le mot de passe mis en minuscules et ne coupe qu’aux chiffres et aux symboles, donc `recherche_mot(’Chef!14NeuroA@85!’)` renvoie `[’chef’, ’neuroa’]`.
+
+**Question 12.** Un mot de passe extra fort est un mot de passe fort qui ne contient aucun mot de 4 lettres ou plus du dictionnaire :
+
+```text
+def mdp_extra_fort(mdp):
+    if not mdp_fort(mdp):
+        return False
+    for mot in recherche_mot(mdp):
+        if len(mot) >= 4 and mot in dicoFR:
+            return False
+    return True
+```
+
+`mdp_extra_fort(’@20!HôPiTaL&24#’)` renvoie `False`, car « hôpital » est dans `dicoFR`. On peut aussi accepter une fonction qui ne teste pas `mdp_fort` et vérifie seulement l’absence de mots du dictionnaire.
+
+## Corrigé — session 2024 — Métropole, jour 1
+
+<span id="sb-2024-Metropole-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-Metropole-J1)
+
+<span id="sb-2024-Metropole-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+Remarque : l’arc site1 $\to$ site5 vaut 2 sur la figure mais 3 dans le code (`(s5,3)`). On suit ici le code (valeur 3) et on indique entre parenthèses ce qui change avec la valeur 2.
+
+**Question 1.** La ligne 9, `s2.predecesseurs = []`, indique que site2 n’a aucun prédécesseur : aucun site ne contient de lien vers site2 (aucun arc n’arrive sur site2 dans le graphe).
+
+**Question 2.** Les prédécesseurs d’un site sont les sites qui ont un lien vers lui, avec le nombre de liens :
+
+```text
+s4.predecesseurs = [(s1,1), (s2,2)]
+s5.predecesseurs = [(s1,3), (s3,3), (s4,6)]
+```
+
+(Avec la valeur de la figure, on écrit `(s1,2)` dans la ligne 12.)
+
+**Question 3.** `s2.successeurs[1]` est le tuple d’indice 1 de la liste, c’est-à-dire `(s3,5)`, et l’élément d’indice 1 de ce tuple est `5`. L’expression vaut donc **5** : c’est le nombre de liens hypertextes du site2 vers le site3.
+
+**Question 4.** site1 est cité 4 fois par site2 et 2 fois par site4 : sa popularité vaut $4 + 2 = \mathbf{6}$.
+
+**Question 5.** On additionne les nombres de liens de tous les prédécesseurs :
+
+```text
+    def calculPopularite(self):
+        self.popularite = 0
+        for predecesseur in self.predecesseurs:
+            self.popularite = self.popularite + predecesseur[1]
+        return self.popularite
+```
+
+On obtient bien 3 pour site4 et 6 pour site1.
+
+**Question 6.** On ajoute à la fin de la liste et on retire au début : le premier élément entré est le premier sorti. C’est une **file** (structure FIFO).
+
+**Question 7.** Un parcours utilisant une file est un **parcours en largeur**.
+
+**Question 8.** On part de s1 (noirci), puis on traite ses successeurs s3, s4, s5 dans l’ordre de la liste ; leurs successeurs sont déjà tous noirs. site2 n’est jamais atteint, car aucun arc n’y mène. L’appel renvoie la liste `[s1, s3, s4, s5]`, c’est-à-dire les objets des sites site1, site3, site4 et site5, dans cet ordre.
+
+**Question 9.** Quand on trouve un site plus populaire, on mémorise sa popularité et le site :
+
+```text
+            maxPopularite = site.popularite
+            siteLePlusPopulaire = site
+```
+
+**Question 10.** Après le parcours, les popularités sont : site1 : 6, site3 : $3 + 5 + 4 = 12$, site4 : 3, site5 : $3 + 3 + 6 = 12$ (11 avec la valeur de la figure). site3 est rencontré avant site5 et la comparaison est stricte : site5 ne le remplace pas. La ligne affiche `’site3’` (dans les deux cas).
+
+**Question 11.** Du point de vue du temps de calcul, le code convient : le parcours en largeur traite chaque site une fois et chaque lien une fois (le `pop(0)` sur une liste Python coûte toutefois un temps proportionnel à sa longueur ; une vraie file, par exemple `deque`, serait préférable), et `lePlusPopulaire` parcourt la liste une seule fois. Quelques milliers de sites se traitent en une fraction de seconde.
+
+En revanche, le parcours ne visite que les sites atteignables depuis le site de départ : comme site2 ici, un site vers lequel aucun lien ne mène depuis ce départ n’est pas traité et ne peut pas être trouvé. Pour un grand nombre de sites, il faut donc relancer le parcours depuis chaque site encore blanc (ou simplement calculer la popularité de tous les sites d’une liste complète), et remettre les couleurs à `’blanche’` avant un nouveau calcul.
+
+<span id="sb-2024-Metropole-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+### Partie A
+
+**Question 1.** Par exemple (deux parmi) :
+
+- le stockage durable (persistance) des données et leur accès efficace par des requêtes ;
+
+- le respect des contraintes d’intégrité (clés primaires, clés étrangères, types) ;
+
+- la gestion des droits d’accès des utilisateurs (sécurité) ;
+
+- la gestion des accès simultanés de plusieurs utilisateurs sans incohérence.
+
+**Question 2.** RIP choisit la route qui traverse le moins de routeurs. Le bureau 1 est relié à B, et le prestataire à A ; le chemin le plus court est B $\to$ E $\to$ A (trois routeurs). Route : Bureau 1 $\to$ B $\to$ E $\to$ A $\to$ Prestataire.
+
+**Question 3.** OSPF choisit la route de coût total minimal entre C et A. Deux routes ont le même coût minimal :
+
+- C $\to$ I $\to$ G $\to$ F $\to$ D $\to$ A : $0{,}1 + 1 + 0{,}1 + 0{,}1 + 1 = 2{,}3$ ;
+
+- C $\to$ I $\to$ H $\to$ F $\to$ D $\to$ A : $0{,}1 + 1 + 0{,}1 + 0{,}1 + 1 = 2{,}3$.
+
+(La requête part donc de Bureau 2, passe par l’une de ces deux routes et arrive au Prestataire.) Les autres routes coûtent plus, par exemple C $\to$ I $\to$ G $\to$ E $\to$ D $\to$ A coûte $3{,}11$ et C $\to$ H $\to$ F $\to$ D $\to$ A coûte $3{,}2$.
+
+### Partie B
+
+**Question 4.** Une clé primaire doit identifier chaque client de façon unique. Aucun autre attribut ne le garantit : deux clients peuvent avoir le même nom, le même prénom, la même date de naissance ou le même pays. On ajoute donc un identifiant entier `id_client`, différent pour chaque client.
+
+**Question 5.** Une clé étrangère est un attribut d’une relation dont les valeurs doivent être des valeurs de la clé primaire d’une autre relation : elle crée un lien entre les deux relations et garantit que l’on ne fait référence qu’à des enregistrements existants.
+
+- `reservations` : `id_client` référence `id_client` de `clients`, et `nom_croisiere` référence `nom` de `croisieres` ;
+
+- `croisieres` : `escale_1`, `escale_2`, `escale_3` et `escale_4` référencent chacune `nom` de `villes`.
+
+(`clients` et `villes` n’ont pas de clé étrangère.) Remarque : comme `nom_croisiere` référence un nom, son type doit être `TEXT` et non `INT`.
+
+**Question 6.** Les escales de `croisieres` sont des clés étrangères vers `villes`. Or les quatre nouvelles villes n’existent pas encore dans la table `villes` : l’insertion de la croisière viole la contrainte de clé étrangère. De plus, la requête de l’IA écrit « Puerto sebo » au lieu de « Puerto saibo ».
+
+Solution : ajouter d’abord les quatre villes dans `villes` (avec leurs coordonnées réelles ; les valeurs ci-dessous sont des exemples), puis la croisière, avec les bons noms et des apostrophes droites :
+
+```text
+INSERT INTO villes VALUES ('Puerto saibo', 10.5, -66.9),
+                          ('Puerto kifecho', 11.2, -65.3),
+                          ('Puerto kifebo', 12.1, -68.9),
+                          ('Puerto repo', 13.4, -61.2);
+INSERT INTO croisieres (nom, escale_1, escale_2, escale_3, escale_4)
+VALUES ('Croisière Puerto', 'Puerto saibo', 'Puerto kifecho',
+        'Puerto kifebo', 'Puerto repo');
+```
+
+### Partie C
+
+**Question 7.** La première requête recherche l’identifiant du client Jean Barc, né le 29 juin 1972, de nationalité allemande (il faut lire `SELECT id_client`, l’attribut `id` n’existant pas) : on obtient ici 1243. La seconde affiche les identifiants de toutes les réservations faites par le client 1243 : le gestionnaire voit ainsi combien de croisières ce client a réservées, c’est-à-dire sa fidélité.
+
+**Question 8.** On fait une jointure entre `reservations` et `clients` :
+
+```text
+SELECT reservations.id_reservation
+FROM reservations
+JOIN clients ON reservations.id_client = clients.id_client
+WHERE clients.nom = 'Barc' AND clients.prenom = 'Jean'
+  AND clients.date_naissance = '1972/06/29'
+  AND clients.pays = 'Allemagne';
+```
+
+**Question 9.**
+
+```text
+UPDATE reservations
+SET nom_croisiere = 'Croisière Puerto'
+WHERE id_reservation = 20456;
+```
+
+**Question 10.**
+
+```text
+SELECT clients.nom, clients.prenom, clients.date_naissance
+FROM clients
+JOIN reservations ON clients.id_client = reservations.id_client
+WHERE reservations.nom_croisiere = 'Croisière Piano'
+   OR reservations.nom_croisiere = 'Croisière Puerto';
+```
+
+(Un client ayant plusieurs réservations de ces croisières apparaît plusieurs fois ; on peut écrire `SELECT DISTINCT` pour l’éviter.)
+
+<span id="sb-2024-Metropole-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+### Partie A : la classe `Chien`
+
+**Question 1.**
+
+```text
+chien40 = Chien(40, 'Duke', 'wheel dog', 10)
+```
+
+**Question 2.**
+
+```text
+    def changer_role(self, nouveau_role):
+        """Change le rôle du chien avec la valeur passée en
+           paramètre."""
+        self.role = nouveau_role
+```
+
+**Question 3.** Duke est le chien numéro 40 :
+
+```text
+chien40.changer_role('leader')
+```
+
+### Partie B : la classe `Equipe`
+
+**Question 4.** On reconstruit la liste en gardant tous les chiens sauf celui dont le numéro est `numero` :
+
+```text
+    def retirer_chien(self, numero):
+        nouvelle_liste = []
+        for chien in self.liste_chiens:
+            if chien.id_chien != numero:
+                nouvelle_liste.append(chien)
+        self.liste_chiens = nouvelle_liste
+```
+
+**Question 5.** Helka a le numéro 46 :
+
+```text
+eq11.retirer_chien(46)
+```
+
+L’attelage contient alors les chiens 42, 44 et 45.
+
+**Question 6.** `chaine[0]` vaut `’4’` et `chaine[2] + chaine[3]` vaut `’36’` : la fonction renvoie $4 + \dfrac{36}{60} = 4 + 0{,}6 =$ **4.6** (la durée en heures, sous forme décimale).
+
+**Question 7.** On additionne les durées converties des 9 étapes :
+
+```text
+def temps_course(equipe):
+    total = 0
+    for temps in equipe.liste_temps:
+        total = total + convert(temps)
+    return total
+```
+
+Avec la liste donnée en exemple, on obtient environ 41,03 heures (41 h 02 min).
+
+### Partie C : classement à l’issue d’une étape
+
+**Question 8.** On insère les équipes dans l’ordre eq1, eq2, …, eq11 : une équipe strictement plus rapide va à gauche, sinon à droite. Par exemple, eq3 (3h09) est plus rapide que eq1 (4h36) et que eq2 (3h57) : elle va à gauche de eq2.
+
+![](figures/6449dad207f27ad9.svg){ .tikz loading=lazy }
+
+(eq6 et eq10 sont les fils droits respectifs de eq3 et eq6, eq11 est le fils gauche de eq9 et eq7 le fils droit de eq5.)
+
+**Question 9.** Le **parcours infixe** (sous-arbre gauche, puis nœud, puis sous-arbre droit) donne les équipes de la plus rapide à la plus lente : eq3, eq6, eq10, eq2, eq11, eq9, eq1, eq5, eq7, eq4, eq8.
+
+**Question 10.** La fonction `inserer` s’appelle elle-même (lignes 8 et 13), sur le sous-arbre gauche ou droit, tant qu’elle n’a pas trouvé de place libre : c’est une fonction récursive. Le cas de base est celui où le sous-arbre concerné est vide (`None`) : on y place alors le nouveau nœud.
+
+**Question 11.**
+
+```text
+            arb.gauche = Noeud(eq)
+```
+
+```text
+            inserer(arb.gauche, eq)
+```
+
+```text
+            inserer(arb.droit, eq)
+```
+
+(La liste passée à `construction_arbre` contient en fait des objets `Equipe`, et non `Noeud` : c’est `Noeud(liste[0])` et `inserer` qui créent les nœuds.)
+
+**Question 12.** L’équipe gagnante est la plus rapide, c’est-à-dire le nœud le plus à gauche de l’arbre : on descend à gauche tant que c’est possible.
+
+```text
+        return arbre.racine.nom_equipe
+```
+
+```text
+        return est_gagnante(arbre.gauche)
+```
+
+Sur l’arbre de la question 8, on obtient le nom de l’équipe eq3 (3h09).
+
+### Partie D : classement général
+
+**Question 13.**
+
+- eq2 n’a qu’un fils (eq3, à droite) : on relie eq3 directement à eq1, à la place de eq2.
+
+- eq5 a deux fils : on le remplace par son successeur, le minimum de son sous-arbre droit (de racine eq6), c’est-à-dire le nœud le plus à gauche de ce sous-arbre : **eq9**. eq9 étant une feuille, on la retire simplement de son ancienne place.
+
+![](figures/26f95a99a21fe018.svg){ .tikz loading=lazy }
+
+L’ordre infixe est conservé : eq11, eq3, eq4, eq1, eq10, eq8, eq9, eq6, eq7.
+
+**Question 14.** L’arbre est rangé selon le temps cumulé (`temps_course`) : on descend à gauche si l’équipe cherchée est strictement plus rapide que le nœud, à droite sinon (les égalités sont à droite), et on s’arrête quand on trouve l’équipe ou quand on tombe sur un arbre vide.
+
+```text
+def rechercher(arbre, equipe):
+    if arbre is None:
+        return False
+    if arbre.racine == equipe:
+        return True
+    if temps_course(equipe) < temps_course(arbre.racine):
+        return rechercher(arbre.gauche, equipe)
+    else:
+        return rechercher(arbre.droit, equipe)
+```
+
+On peut aussi accepter une recherche dans tout l’arbre, sans utiliser l’ordre (plus simple mais plus lente, car elle peut visiter tous les nœuds) :
+
+```text
+def rechercher(arbre, equipe):
+    if arbre is None:
+        return False
+    if arbre.racine == equipe:
+        return True
+    return rechercher(arbre.gauche, equipe) or rechercher(arbre.droit, equipe)
+```
+
+Sur `a_final`, les deux versions renvoient `True` pour eq1 et `False` pour eq2 et eq5.
+
+## Corrigé — session 2024 — Métropole, jour 2
+
+<span id="sb-2024-Metropole-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-Metropole-J2)
+
+<span id="sb-2024-Metropole-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A – Bases de données**
+
+**Question 1.** Non. Une clé primaire doit prendre une valeur différente pour chaque enregistrement. Or Bob peut posséder plusieurs albums d’un même artiste : la valeur de `Nom_artiste` se répéterait dans la relation CD. C’est pour cela qu’on utilise l’identifiant `id_album`.
+
+**Question 2.** Les artistes dont le pays est la Finlande :
+
+| Nom_artiste |
+|:-----------:|
+|  Nightwish  |
+| The Rasmus  |
+
+**Question 3.** Les années des albums dont l’artiste joue du Metal (Metallica, Nightwish et Iron Maiden), une ligne par album :
+
+| Annee |
+|:-----:|
+| 1986  |
+| 2001  |
+| 1986  |
+
+**Question 4.**
+
+```text
+UPDATE CD
+SET Annee = 2000
+WHERE Titre_album = 'Wishmaster';
+```
+
+(On peut aussi utiliser la condition `WHERE id_album = 4`.)
+
+**Question 5.** Il faut joindre les trois relations : le style est dans `Artiste` et le numéro d’étagère dans `Rangement`.
+
+```text
+SELECT CD.Titre_album
+FROM CD
+JOIN Artiste ON CD.Nom_artiste = Artiste.Nom_artiste
+JOIN Rangement ON CD.id_album = Rangement.id_album
+WHERE Artiste.Style = 'Metal' AND Rangement.Numero_etagere = 1;
+```
+
+Sur les extraits donnés, cette requête ne renvoie aucun titre : les albums de l’étagère 1 sont du Rap et du Rock.
+
+**Question 6.** Une clé étrangère doit toujours faire référence à un enregistrement existant. On ne peut donc pas supprimer un enregistrement encore référencé par une autre relation. Il faut supprimer :
+
+1.  d’abord la ligne de `Rangement` (elle référence l’album 5 de CD) ;
+
+2.  puis l’album dans `CD` (il référence l’artiste The Rasmus) ;
+
+3.  enfin l’artiste dans `Artiste`, qui n’est alors plus référencé.
+
+Requête de suppression de l’album dans la relation CD :
+
+```text
+DELETE FROM CD
+WHERE id_album = 5;
+```
+
+(ou `WHERE Titre_album = ’Dead Letters’`).
+
+**Partie B – Sécurisation**
+
+**Question 7.** Dans un chiffrement symétrique, la **même clé** sert à chiffrer et à déchiffrer le message : l’émetteur et le destinataire doivent tous les deux connaître cette clé secrète, et personne d’autre.
+
+**Question 8.** Dans un chiffrement asymétrique, chaque personne possède une paire de clés : une **clé publique**, connue de tous, et une **clé privée**, gardée secrète. Un message chiffré avec la clé publique ne peut être déchiffré qu’avec la clé privée correspondante (et inversement). Il n’y a donc pas de secret à partager au préalable.
+
+**Question 9.** Le serveur chiffre la clé C avec la **clé publique de Bob** et envoie le résultat à l’ordinateur de Bob. Seul Bob possède la clé privée correspondante : il est le seul à pouvoir déchiffrer le message et récupérer C. Ensuite, le client et le serveur utilisent C pour le chiffrement symétrique de la connexion, plus rapide (c’est le principe de HTTPS/TLS).
+
+<span id="sb-2024-Metropole-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A – Quelques outils**
+
+**Question 1.**
+
+```text
+class Marchandise:
+    def __init__(self, p: int, v: int) -> 'Marchandise':
+        assert v > 0, "le volume doit être strictement positif"
+        self.prix = p
+        self.volume = v
+```
+
+**Question 2.** Le prix est le premier paramètre, le volume le second :
+
+```text
+m1 = Marchandise(20, 7)
+```
+
+**Question 3.**
+
+```text
+    def ratio(self) -> float:
+        return self.prix / self.volume
+```
+
+(La division est possible car le volume est strictement positif, grâce à l’assertion.)
+
+**Question 4.**
+
+```text
+def prixListe(tab: list) -> int:
+    total = 0
+    for marchandise in tab:
+        total = total + marchandise.prix
+    return total
+```
+
+**Partie B – Première approche de rangement**
+
+**Question 5.** Volumes : $m_1$ : 20 L, $m_2$ : 70 L, $m_3$ : 40 L, $m_4$ : 50 L. Combinaisons d’au plus 100 L :
+
+|    Combinaison     | Volume (L) | Prix (€) |
+|:------------------:|:----------:|:--------:|
+| aucune marchandise |     0      |    0     |
+|       $m_1$        |     20     |    40    |
+|       $m_2$        |     70     |   210    |
+|       $m_3$        |     40     |   160    |
+|       $m_4$        |     50     |    50    |
+|    $m_1$, $m_2$    |     90     |   250    |
+|    $m_1$, $m_3$    |     60     |   200    |
+|    $m_1$, $m_4$    |     70     |    90    |
+|    $m_3$, $m_4$    |     90     |   210    |
+
+Les autres combinaisons dépassent 100 L ($m_2$ et $m_3$ : 110 L ; $m_2$ et $m_4$ : 120 L ; $m_1$, $m_3$, $m_4$ : 110 L…). Le prix maximal est obtenu avec $m_1$ et $m_2$ : **250 €** (pour 90 L).
+
+**Question 6.** Il s’agit d’un algorithme **glouton** : à chaque étape, on fait le choix qui paraît le meilleur sur le moment (la marchandise de plus grand prix volumique qui rentre), sans revenir en arrière. L’exemple montre qu’il ne donne pas toujours la solution optimale (200 € au lieu de 250 €).
+
+**Question 7.** Il s’agit d’un tri par insertion dans l’ordre décroissant : on décale vers la droite les marchandises de ratio plus petit que celui de `marchandise`.
+
+```text
+def tri(tab: list) -> None:
+    n = len(tab)
+    for i in range(1, n):
+        marchandise = tab[i]
+        j = i-1
+        while j >= 0 and marchandise.ratio() > tab[j].ratio():
+            tab[j+1] = tab[j]
+            j = j - 1
+        tab[j+1] = marchandise
+```
+
+Le test `j >= 0` doit être placé en premier pour ne pas accéder à `tab[-1]`.
+
+**Question 8.** C’est le **tri par insertion** ; son coût dans le pire des cas est **quadratique**.
+
+**Question 9.** `volume` joue le rôle du volume restant :
+
+```text
+def charge(tab: list, volume: int) -> list:
+    tri(tab)
+    chargement = []
+    n = len(tab)
+    for i in range(n):
+        if tab[i].volume <= volume:
+            chargement.append(tab[i])
+            volume = volume - tab[i].volume
+    return chargement
+```
+
+Avec les quatre marchandises et 100 L, on obtient bien $[m_3, m_1]$ pour 200 €.
+
+**Partie C – Rangement optimisé par récursivité**
+
+**Question 10.** Attention : dans le code, la variable `option1` correspond à l’option où l’on n’utilise pas la marchandise `i` et `option2` à celle où on l’utilise (elle commence par `[tab[i]]`) ; on complète d’après le contenu des variables.
+
+```text
+def chargeOptimale(tab: list, v_restant: int, i: int) -> list:
+    if i >= len(tab):
+        return []
+    else:
+        if tab[i].volume > v_restant:
+            return chargeOptimale(tab, v_restant, i+1)
+        else:
+            option1 = chargeOptimale(tab, v_restant, i+1)
+            option2 = [tab[i]] + chargeOptimale(tab, v_restant - tab[i].volume, i+1)
+            if prixListe(option1) > prixListe(option2):
+                return option1
+            else:
+                return option2
+```
+
+L’appel `chargeOptimale(tab, 100, 0)` renvoie $[m_2, m_1]$ (en ordre décroissant de ratio), soit 250 €, la solution optimale trouvée à la question 5.
+
+<span id="sb-2024-Metropole-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A – Analyse des classes `Piste` et `Domaine`**
+
+**Question 1.** Les attributs de la classe `Piste` sont :
+
+- `nom` : chaîne de caractères (`str`) ;
+
+- `denivele` : entier (`int`), en mètres ;
+
+- `longueur` : nombre flottant (`float`), en kilomètres (certaines longueurs sont données sous forme d’entier, comme 3) ;
+
+- `couleur` : chaîne de caractères (`str`) ;
+
+- `ouverte` : booléen (`bool`).
+
+**Question 2.**
+
+```text
+    def set_couleur(self):
+        if self.denivele >= 100:
+            self.couleur = 'noire'
+        elif self.denivele >= 70:
+            self.couleur = 'rouge'
+        elif self.denivele >= 40:
+            self.couleur = 'bleue'
+        else:
+            self.couleur = 'verte'
+```
+
+Grâce aux `elif`, chaque test n’est fait que si les précédents sont faux : par exemple, la deuxième condition revient à $70 \leqslant$ dénivelé $< 100$.
+
+**Question 3.** **Proposition D** : `get_pistes` renvoie l’attribut `pistes`, une liste d’objets de type `Piste` (on appelle d’ailleurs `piste.set_couleur()` sur chacun de ses éléments).
+
+**Question 4.**
+
+```text
+for piste in lievre_blanc.get_pistes():
+    if piste.get_couleur() == 'verte':
+        piste.ouverte = False
+```
+
+Ici, les pistes Verneys, Esseillon et Hermine sont fermées.
+
+**Question 5.** On suit l’ordre des paramètres annoncé (`couleur` puis `lst`) :
+
+```text
+def pistes_de_couleur(couleur, lst):
+    noms = []
+    for piste in lst:
+        if piste.get_couleur() == couleur:
+            noms.append(piste.get_nom())
+    return noms
+```
+
+L’appel `pistes_de_couleur(’noire’, lievre_blanc.get_pistes())` renvoie `[’Petit Bonheur’, ’Forêt’, ’Duvallon’]`. Remarque : l’exemple de l’énoncé passe les arguments dans l’ordre inverse ; il suffit alors d’écrire l’en-tête `def pistes_de_couleur(lst, couleur):`.
+
+**Question 6.**
+
+```text
+def semi_marathon(L):
+    distance = 0
+    liste_pistes = lievre_blanc.get_pistes()
+    for nom in L:
+        for piste in liste_pistes:
+            if piste.get_nom() == nom:
+                distance = distance + piste.get_longueur()
+    return distance > 21.1
+```
+
+Pour `entrainement2` : $1{,}8 + 10{,}1 + 3{,}4 = 15{,}3$ km, la fonction renvoie `False`. Pour `entrainement1`, la piste s’appelle `’Château enneigé’` (avec un accent) dans le programme : avec ce nom, on obtient $2{,}5 + 10{,}7 + 5{,}5 + 6{,}8 = 25{,}5$ km et `True`. Écrit sans accent comme dans l’exemple, le nom ne correspond à aucune piste et la fonction renverrait `False`.
+
+**Partie B – Recherche par force brute**
+
+**Question 7.**
+
+```text
+print(domaine['E']['F'])
+```
+
+Cette instruction affiche `10.1`.
+
+**Question 8.** Les voisins de `s` sont les clés du dictionnaire `G[s]` :
+
+```text
+def voisins(G, s):
+    liste = []
+    for sommet in G[s]:
+        liste.append(sommet)
+    return liste
+```
+
+**Question 9.**
+
+```text
+def longueur_chemin(G, chemin):
+    precedent = chemin[0]
+    longueur = 0
+    for i in range(1, len(chemin)):
+        longueur = longueur + G[precedent][chemin[i]]
+        precedent = chemin[i]
+    return longueur
+```
+
+Pour `[’B’, ’E’, ’F’, ’H’]` : $1{,}8 + 10{,}1 + 3{,}4 = 15{,}3$.
+
+**Question 10.** La fonction `parcours` s’appelle elle-même (ligne 7), avec un chemin plus long d’un sommet. Les appels s’arrêtent d’eux-mêmes quand tous les voisins du dernier sommet sont déjà dans le chemin (la boucle n’effectue alors aucun appel).
+
+**Question 11.** On garde les chemins qui partent de `depart` et se terminent par `arrivee`, en n’ajoutant pas un chemin déjà présent dans le résultat.
+
+```text
+def parcours_dep_arr(G, depart, arrivee):
+    liste = parcours(G, depart)
+    resultat = []
+    for chemin in liste:
+        if chemin[0] == depart and chemin[-1] == arrivee:
+            if chemin not in resultat:
+                resultat.append(chemin)
+    return resultat
+```
+
+Remarque : un premier appel à `parcours` ne renvoie en fait aucun doublon. Les doublons apparaissent lors des appels suivants, car la liste par défaut `lst_chemins = []` est créée une seule fois et conserve les chemins des appels précédents, y compris ceux qui partent d’un autre sommet : d’où le test `chemin[0] == depart`.
+
+**Question 12.**
+
+```text
+def plus_court(G, depart, arrivee):
+    liste_chemins = parcours_dep_arr(G, depart, arrivee)
+    chemin_plus_court = liste_chemins[0]
+    minimum = longueur_chemin(G, chemin_plus_court)
+    for chemin in liste_chemins:
+        longueur = longueur_chemin(G, chemin)
+        if longueur < minimum:
+            minimum = longueur
+            chemin_plus_court = chemin
+    return chemin_plus_court
+```
+
+`plus_court(domaine, ’D’, ’A’)` renvoie `[’D’, ’C’, ’B’, ’F’, ’G’, ’A’]`, de longueur $2{,}5 + 3 + 4{,}6 + 2{,}6 + 7{,}5 = 20{,}2$ km.
+
+**Question 13.** Le chemin le plus court n’est pas forcément le plus rapide : en ski de fond, la vitesse dépend beaucoup du dénivelé (une montée raide se fait lentement), de la difficulté de la piste et de son état (enneigement, piste fermée…). Ici, le chemin trouvé emprunte les pistes noires Petit Bonheur et Forêt, à fort dénivelé.
+
+Un meilleur critère serait le **temps de parcours estimé** de chaque piste, calculé à partir de sa longueur et de son dénivelé (ou de sa couleur), en ne gardant que les pistes ouvertes ; on cherche alors le chemin de durée minimale.
+
+## Corrigé — session 2024 — Métropole (remplacement, septembre), jour 1
+
+<span id="sb-2024-MetropoleRemplacement-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-MetropoleRemplacement-J1)
+
+<span id="sb-2024-MetropoleRemplacement-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Une chaîne de caractères, par exemple `CHAR(5)` (ou `VARCHAR(5)`, `TEXT`). Un type entier ne convient pas : il ferait perdre le zéro initial des codes postaux comme 01000 ou 06000, et on ne fait jamais de calcul sur un code postal.
+
+**Question 2.** La requête voulue compte les numéros de téléphone différents de la table : les cinq numéros sont distincts, le résultat est **5**.
+
+Remarque : écrit entre apostrophes, `’Telephone’` est en réalité une chaîne constante, la même pour chaque ligne ; exécutée telle quelle (SQLite), la requête renvoie donc 1. La requête correcte est `SELECT COUNT(DISTINCT Telephone) FROM Agences;`, qui renvoie 5.
+
+**Question 3.** Une clé primaire doit identifier chaque enregistrement de façon unique. Il faudrait donc que deux agences n’aient jamais le même numéro de téléphone (et que chaque agence en ait un), et que cela reste vrai pour toutes les agences ajoutées plus tard.
+
+**Question 4.** Relation `couple_voitures_agences`(`id` : INT, `#id_agence` : INT, `#id_voiture` : INT), où `id_agence` fait référence à `id_agence` de la table `Agences` et `id_voiture` à `id_voiture` de la table `Voitures`.
+
+On peut aussi accepter de prendre le couple (`id_agence`, `id_voiture`), ou `id_voiture` seul si une voiture n’est que dans une agence à la fois, comme clé primaire.
+
+**Question 5.** L’agence Deep Place a pour identifiant 5 :
+
+```text
+INSERT INTO couple_voitures_agences (id_agence, id_voiture)
+VALUES (5, 2);
+```
+
+(si la clé `id` n’est pas auto-incrémentée, on la donne aussi : `INSERT INTO couple_voitures_agences VALUES (1, 5, 2);`).
+
+**Question 6.** L’agence s’appelle « Le Carosse » dans la table, avec l’identifiant 2 :
+
+```text
+UPDATE couple_voitures_agences
+SET id_agence = 2
+WHERE id_voiture = 2;
+```
+
+Remarque : l’énoncé écrit « Le Carrosse » ; une requête qui chercherait ce nom dans la table `Agences` ne trouverait rien, d’où l’utilisation de l’identifiant.
+
+**Question 7.**
+
+```text
+SELECT Voitures.type, Voitures.marque, Agences.Agence
+FROM Voitures
+JOIN couple_voitures_agences
+  ON Voitures.id_voiture = couple_voitures_agences.id_voiture
+JOIN Agences
+  ON couple_voitures_agences.id_agence = Agences.id_agence;
+```
+
+**Partie B**
+
+**Question 8.** Il faut deux insertions : la voiture dans `Voitures`, puis le couple dans `couple_voitures_agences`. Comme `id_voiture` est auto-incrémenté, la voiture qui vient d’être insérée a le plus grand identifiant : on le récupère dans la seconde requête avec la sous-requête `SELECT MAX(id_voiture) FROM Voitures` (on suppose que personne d’autre n’insère de voiture au même moment).
+
+```text
+def insert_voiture(liste_valeurs, id_agence):
+    marque, modele, kilometrage, nombre_places, type_v, carburant = liste_valeurs
+    requete1 = ("INSERT INTO Voitures (marque, modele, kilometrage, "
+                + "nombre_places, type, carburant) VALUES ('"
+                + marque + "', '" + modele + "', " + str(kilometrage) + ", "
+                + str(nombre_places) + ", '" + type_v + "', '" + carburant + "')")
+    if not execute_requete_insert(requete1):
+        return False
+    requete2 = ("INSERT INTO couple_voitures_agences (id_agence, id_voiture) "
+                + "VALUES (" + str(id_agence) + ", "
+                + "(SELECT MAX(id_voiture) FROM Voitures))")
+    return execute_requete_insert(requete2)
+```
+
+Avec l’exemple de l’énoncé, la Fiat reçoit l’identifiant 11 et le couple (3, 11) est enregistré ; la fonction renvoie `True`.
+
+**Question 9.**
+
+- `liste_valeurs` doit contenir exactement six valeurs, dans l’ordre des attributs de `Voitures` (sans `id_voiture`) : `marque`, `modele`, `type` et `carburant` des chaînes de caractères (sans apostrophe, qui casserait la requête), `kilometrage` un entier positif ou nul et `nombre_places` un entier strictement positif ;
+
+- `id_agence` doit être un entier qui est l’identifiant d’une agence existant dans la table `Agences` (contrainte de clé étrangère).
+
+<span id="sb-2024-MetropoleRemplacement-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** P2 est dans le même réseau local L1 que P1, relié à l’interface 1 de R1 (192.168.1.1/24) : son adresse est de la forme 192.168.1.$x$. Par exemple **192.168.1.11**. Il faut éviter 192.168.1.0 (adresse du réseau), 192.168.1.255 (adresse de diffusion), 192.168.1.1 (routeur R1) et 192.168.1.10 (P1).
+
+**Question 2.** L2 est relié à l’interface 3 de R9, d’adresse 192.168.18.1/24 : l’adresse du réseau L2 est **192.168.18.0/24**. Avec 8 bits pour la partie hôte, il y a $2^8 = 256$ adresses, moins l’adresse du réseau (192.168.18.0) et celle de diffusion (192.168.18.255), soit 254 adresses de machines. L’une est déjà prise par le routeur R9 (192.168.18.1) : il reste **253** adresses possibles pour P3 et P4.
+
+**Partie B**
+
+**Question 3.**
+
+```text
+G = {
+    'R1': ['R2', 'R3', 'R4', 'R6'],
+    'R2': ['R1', 'R3', 'R5'],
+    'R3': ['R1', 'R2', 'R5', 'R6'],
+    'R4': ['R1', 'R6'],
+    'R5': ['R2', 'R3', 'R6', 'R7'],
+    'R6': ['R1', 'R3', 'R4', 'R5', 'R7', 'R8'],
+    'R7': ['R5', 'R6', 'R8', 'R9'],
+    'R8': ['R6', 'R7', 'R9'],
+    'R9': ['R7', 'R8']
+}
+```
+
+**Question 4.** Avec RIP, on cherche pour chaque destination le chemin qui a le moins de sauts.
+
+| Destination | Suivant | Nombre de sauts |
+|:------------|:--------|:----------------|
+| R2          | R2      | 1               |
+| R3          | R3      | 1               |
+| R4          | R4      | 1               |
+| R5          | R2      | 2               |
+| R6          | R6      | 1               |
+| R7          | R6      | 2               |
+| R8          | R6      | 2               |
+| R9          | R6      | 3               |
+
+Pour R5, les suivants R3 ou R6 conviennent aussi (2 sauts dans les trois cas).
+
+**Question 5.** Par exemple P1 $\to$ S1 $\to$ R1 $\to$ R6 $\to$ R7 $\to$ R9 $\to$ S2 $\to$ P3 (le chemin par R1 $\to$ R6 $\to$ R8 $\to$ R9 convient aussi). Entre les routeurs, le paquet fait **3 sauts** (R1$\to$R6, R6$\to$R7, R7$\to$R9), ce qui est le minimum, conformément à la ligne R9 de la table de R1.
+
+**Question 6.** Ligne $i$, colonne $j$ : 1 s’il y a une liaison entre R$(i+1)$ et R$(j+1)$, 0 sinon.
+
+```text
+M = [[0, 1, 1, 1, 0, 1, 0, 0, 0],
+     [1, 0, 1, 0, 1, 0, 0, 0, 0],
+     [1, 1, 0, 0, 1, 1, 0, 0, 0],
+     [1, 0, 0, 0, 0, 1, 0, 0, 0],
+     [0, 1, 1, 0, 0, 1, 1, 0, 0],
+     [1, 0, 1, 1, 1, 0, 1, 1, 0],
+     [0, 0, 0, 0, 1, 1, 0, 1, 1],
+     [0, 0, 0, 0, 0, 1, 1, 0, 1],
+     [0, 0, 0, 0, 0, 0, 1, 1, 0]]
+```
+
+**Question 7.** Le degré d’un sommet est la somme des coefficients de sa ligne.
+
+```text
+def degre(MATRICE):
+    d = []
+    for ligne in MATRICE:
+        cpt = 0
+        for valeur in ligne:
+            cpt = cpt + valeur
+        d.append(cpt)
+    return d
+```
+
+**Question 8.** `degre(M)` renvoie `[4, 3, 4, 2, 4, 6, 4, 3, 2]`.
+
+(La somme vaut 32, soit deux fois le nombre d’arêtes, 16.)
+
+**Question 9.** Seuls deux sommets ont un degré impair : R2 et R8 (degré 3). Le graphe étant connexe, il admet une chaîne eulérienne : le robot peut parcourir chaque fibre optique une et une seule fois. Il doit partir de R2 et finir en R8 (ou l’inverse).
+
+**Partie C**
+
+**Question 10.** Coût des liaisons : 100 Mb/s $= 10^8$ bit/s donne $C = 1$ ; 50 Mb/s donne $C = \dfrac{10^8}{5\times 10^7} = 2$ ; 10 Mb/s donne $C = 10$.
+
+Le chemin de coût minimal de R1 à R9 est R1 $\to$ R2 $\to$ R5 $\to$ R6 $\to$ R7 $\to$ R9, de coût $1 + 1 + 1 + 1 + 2 = \mathbf{6}$. Le paquet suit donc la route P1 $\to$ S1 $\to$ R1 $\to$ R2 $\to$ R5 $\to$ R6 $\to$ R7 $\to$ R9 $\to$ S2 $\to$ P3.
+
+Les autres chemins coûtent plus : par exemple R1-R3-R5-R6-R7-R9 ou R1-R4-R6-R7-R9 coûtent 7, et tout chemin par une liaison à 10 Mb/s coûte au moins 10.
+
+<span id="sb-2024-MetropoleRemplacement-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.**
+
+| Étage | Écriture *Maya* | Valeur du “chiffre” de l’étage | Valeur dans la conversion |
+|:--:|:--:|:---|:---|
+| 3 | ![](img/sb_2024_MetropoleRemplacement_J1_annexe_etage3.png){ .photo loading=lazy style="height:33px" } | $1\times 5 + 3\times 1 = 8$ | $8\times 20^2 = 3200$ |
+| 2 | ![](img/sb_2024_MetropoleRemplacement_J1_annexe_etage2.png){ .photo loading=lazy style="height:42px" } | $2\times 5 + 1\times 1 = 11$ | $11\times 20^1 = 220$ |
+| 1 | ![](img/sb_2024_MetropoleRemplacement_J1_annexe_etage1.png){ .photo loading=lazy style="height:35px" } | $3\times 5 = 15$ | $15\times 20^0 = 15$ |
+
+**Question 2.** En additionnant les valeurs des trois étages : $8\times 20^2 + 11\times 20 + 15 = 3200 + 220 + 15 = 3435$.
+
+Inversement, $3435 = 171\times 20 + 15$, puis $171 = 8\times 20 + 11$ et $8 = 0\times 20 + 8$ : les chiffres en base 20 sont 15 (trois traits), 11 (deux traits et un point) et 8 (un trait et trois points), du bas vers le haut, ce qui est bien la figure 2.
+
+**Question 3.** L’étage du bas est empilé en premier :
+
+```text
+M = Maya()
+M.ajouter([0, 0, 3])
+M.ajouter([0, 1, 2])
+M.ajouter([0, 3, 1])
+```
+
+**Question 4.**
+
+```text
+    def nbEtages(self):
+        """ renvoie le nombre de chiffres de la pile """
+        return len(self.nombre)
+```
+
+**Question 5.** La coquille vaut 0, chaque point 1 et chaque trait 5. (On lit la modélisation avec `c = 1` quand il y a une coquille, comme dans les exemples.)
+
+```text
+def valeurChiffre(L):
+    return L[1] + 5 * L[2]
+```
+
+On obtient bien `valeurChiffre([0, 2, 3])` $= 2 + 15 = 17$ et `valeurChiffre([1, 0, 0])` $= 0$.
+
+**Question 6.** Le sommet de la pile est l’étage le plus haut, de poids $20^{n-1}$ s’il y a $n$ étages ; on dépile en divisant le poids par 20 à chaque étage.
+
+```text
+    def MayaToDec(self):
+        coeff = 20**(self.nbEtages() - 1)
+        ch_Dec = 0
+        while not self.estVide():
+            ch_Maya = self.retirer()
+            ch_Dec = ch_Dec + (valeurChiffre(ch_Maya)) * coeff
+            coeff = coeff // 20
+        return ch_Dec
+```
+
+Remarque : cette méthode vide la pile de l’objet (après l’appel, `M.nombre` vaut `[]`).
+
+**Question 7.** Pour $n$ non nul, il y a $n // 5$ traits et $n \% 5$ points ; pour 0, une coquille.
+
+```text
+def decompChiffre(n):
+    if n == 0:
+        return [1, 0, 0]
+    return [0, n % 5, n // 5]
+```
+
+Exemples : $17 = 3\times 5 + 2$ donne `[0, 2, 3]`, et 0 donne `[1, 0, 0]`.
+
+**Question 8.** La liste renvoyée par `DecToVige` commence par le chiffre des unités, qui doit être en bas de la pile : on l’empile en premier.
+
+```text
+def DecToMaya(n):
+    M = Maya()
+    for a in DecToVige(n):
+        M.ajouter(decompChiffre(a))
+    return M
+```
+
+Avec `DecToVige(3435)` $=$ `[15, 11, 8]`, on obtient bien `[[0, 0, 3], [0, 1, 2], [0, 3, 1]]`.
+
+**Question 9.** Multiplier par 20 revient à décaler tous les chiffres d’un étage vers le haut et à mettre un zéro (une coquille) en bas, comme on ajoute un 0 à droite en base 10.
+
+```text
+    def multiplie(self):
+        resultat = Maya()
+        resultat.ajouter([1, 0, 0])
+        for chiffre in self.nombre:
+            resultat.ajouter(chiffre)
+        return resultat
+```
+
+L’objet de départ n’est pas modifié. (Pour le nombre 0, il faudrait renvoyer 0 lui-même plutôt que deux coquilles.)
+
+**Question 10.** On suppose corrigées les deux erreurs de syntaxe signalées (indentation des lignes 4 à 7, et `p + t == 0` à la ligne 13).
+
+- `mystere([0, 1, 1], [0, 3, 1], 0)` : $p = 4 \% 5 = 4$ et la retenue reste 0 ; $t = 2 \% 4 = 2$, retenue 0 ; pas de coquille. Résultat : `([0, 4, 2], 0)` (on a bien $6 + 8 = 14$).
+
+- `mystere([0, 1, 1], [0, 4, 2], 0)` : $1 + 4 = 5$ donc $p = 0$ et retenue 1 ; $1 + 2 + 1 = 4$ donc $t = 0$ et retenue 1 ; $p + t = 0$ avec une retenue, d’où une coquille. Résultat : `([1, 0, 0], 1)` (on a bien $6 + 14 = 20$ : chiffre 0 et retenue 1).
+
+La fonction additionne deux chiffres *Maya* et une retenue : 5 points donnent un trait, 4 traits donnent une retenue de 20 pour l’étage supérieur.
+
+**Question 11.** On additionne les étages du bas vers le haut en propageant la retenue avec `mystere`. S’il reste une retenue à la fin, on ajoute un étage contenant un point.
+
+```text
+    def somme(self, maya2):
+        if self.nbEtages() == maya2.nbEtages():
+            resultat = Maya()
+            ret = 0
+            for i in range(self.nbEtages()):
+                chiffre, ret = mystere(self.nombre[i], maya2.nombre[i], ret)
+                resultat.ajouter(chiffre)
+            if ret == 1:
+                resultat.ajouter([0, 1, 0])
+            return resultat
+```
+
+Remarque : la dernière condition de `mystere` est fausse dans certains cas : par exemple $1 + 0$ donne `[1, 1, 0]` (coquille et point) et $0 + 0$ donne `[0, 0, 0]` (sans coquille). Pour que `somme` soit toujours juste, on remplace cette condition par `if p + t == 0:` (le chiffre obtenu est nul exactement quand il n’y a ni point ni trait).
+
+## Corrigé — session 2024 — Métropole (remplacement), jour 2
+
+<span id="sb-2024-MetropoleRemplacement-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2024-MetropoleRemplacement-J2)
+
+<span id="sb-2024-MetropoleRemplacement-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A : boucle `while`**
+
+**Question 1.** `i` prend successivement les valeurs 7, 8, 9, 10. Quand `i` vaut 10, la condition `i != 10` est fausse, la boucle s’arrête : `f1(7)` termine (et renvoie 10).
+
+**Question 2.** Oui : `i` vaut $-2, -1, 0, \ldots, 10$ ; après 12 tours de boucle, `i` vaut 10 et la boucle s’arrête. `f1(-2)` renvoie **10**.
+
+**Question 3.** `i` prend les valeurs 12, 13, 14, 15, 16… `i` augmente à chaque tour et est déjà plus grand que 10 : il ne vaudra jamais 10. L’appel `f1(12)` ne termine pas.
+
+**Question 4.** `i` augmente de 1 à chaque tour en partant de $n$ : il atteint 10 si et seulement si $n \leqslant 10$. L’appel `f1(n)` termine pour tous les entiers $n \leqslant 10$ (et renvoie alors 10).
+
+**Partie B : fonction récursive**
+
+**Question 5.** Oui : $\texttt{f2(4)} = 4 + \texttt{f2(2)} = 4 + 2 + \texttt{f2(0)} = 4 + 2 + 0$. `f2(4)` renvoie **6**.
+
+**Question 6.** Non : `f2(5)` appelle `f2(3)`, qui appelle `f2(1)`, puis `f2(-1)`, `f2(-3)`… L’argument diminue de 2 à chaque appel en restant impair : il ne vaut jamais 0, le cas de base n’est jamais atteint et les appels récursifs ne s’arrêtent pas. (En pratique, Python s’arrête avec une erreur `RecursionError`, lorsque la pile d’appels est pleine.)
+
+**Question 7.** En partant d’un entier naturel $n$, on passe par $n-2$, $n-4$… : on atteint 0 si et seulement si $n$ est pair. `f2(n)` termine exactement pour les entiers naturels **pairs**.
+
+**Question 8.** Une fonction qui s’appelle elle-même sans jamais atteindre de cas de base :
+
+```text
+def infini(n):
+    return infini(n)
+```
+
+**Partie C : le problème de l’arrêt**
+
+**Question 9.** Si `arret(code_paradoxe, code_paradoxe)` renvoie `True`, la prochaine instruction est `infini(42)` (ligne 3). Cet appel ne termine pas, donc `paradoxe(code_paradoxe)` **ne termine pas**. Or `arret` avait répondu `True`, c’est-à-dire « l’appel termine » : sa réponse est fausse.
+
+**Question 10.** Si `arret(code_paradoxe, code_paradoxe)` renvoie `False`, la prochaine instruction est `return 0` (ligne 5). L’appel `paradoxe(code_paradoxe)` renvoie 0 : il **termine**. Or `arret` avait répondu `False`, c’est-à-dire « l’appel ne termine pas » : là encore sa réponse est fausse.
+
+**Question 11.** `arret(code_paradoxe, code_paradoxe)` doit renvoyer `True` ou `False`, et dans les deux cas la réponse est contredite par le comportement réel de `paradoxe(code_paradoxe)`. Il est donc impossible qu’une fonction `arret` donne toujours la bonne réponse : elle ne peut pas exister. C’est le raisonnement par l’absurde de Turing (1936) : le problème de l’arrêt est **indécidable**.
+
+<span id="sb-2024-MetropoleRemplacement-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Chaque pile est dessinée avec son sommet en haut.
+
+**Fin de l’étape 1** : on a dépilé 1, 2, 3 de `jeu` et empilé dans `moitie1`.  
+![](figures/c46ce2b748a8bf27.svg){ .tikz loading=lazy }
+
+**Fin de l’étape 2** : on a dépilé 4, 5, 6 et empilé dans `moitie2`.  
+![](figures/dc513206b465f09a.svg){ .tikz loading=lazy }
+
+**Fin de l’étape 3** : on a empilé dans `jeu`, dans l’ordre, 3, 6, 2, 5, 1, 4.  
+![](figures/84b614be0fc99167.svg){ .tikz loading=lazy }
+
+**Question 2.** Le sommet doit être 1 et le bas $n$ : on empile d’abord $n$, puis $n-1$, …, jusqu’à 1.
+
+```text
+def produire_jeu(n):
+    resultat = Pile()
+    for i in range(n, 0, -1):
+        resultat.empile(i)
+    return resultat
+```
+
+(On peut aussi écrire `for i in range(n):` et `resultat.empile(n - i)`.)
+
+**Question 3.** En numérotant les lignes à partir de `def` (ligne 1) :
+
+- ligne 3 : il manque les parenthèses pour créer la pile : `m2 = Pile()` ;
+
+- ligne 4 : chaque moitié contient $n/2$ cartes : `for i in range(n // 2):` ;
+
+- ligne 6 : de même, `for i in range(n // 2):` (sinon on dépilerait une pile vide).
+
+```text
+def scinder_jeu(p, n):
+    m1 = Pile()
+    m2 = Pile()
+    for i in range(n // 2):
+        m1.empile(p.depile())
+    for i in range(n // 2):
+        m2.empile(p.depile())
+    return m1, m2
+```
+
+**Question 4.** Les deux moitiés ont la même taille : à chaque tour on prend un élément de `m1` puis un de `m2`.
+
+```text
+def recombiner(m1, m2):
+    jeu = Pile()
+    while not m1.est_vide():
+        jeu.empile(m1.depile())
+        jeu.empile(m2.depile())
+    return jeu
+```
+
+**Question 5.**
+
+```text
+def faro(p, n):
+    m1, m2 = scinder_jeu(p, n)
+    return recombiner(m1, m2)
+```
+
+Avec le jeu de 6 cartes, on obtient bien la pile de sommet 4, puis 1, 5, 2, 6, 3.
+
+**Question 6.**
+
+```text
+# piles différentes mais de même taille
+p3 = Pile()
+p3.empile(1)
+p3.empile(2)
+p4 = Pile()
+p4.empile(2)
+p4.empile(1)
+assert not identiques(p3, p4)
+# piles identiques
+p5 = Pile()
+p5.empile(1)
+p5.empile(2)
+assert identiques(p3, p5)
+assert identiques(Pile(), Pile())
+```
+
+`p3` et `p4` contiennent les mêmes éléments dans un ordre différent ; `p3` et `p5` sont identiques (le dernier test vérifie aussi le cas de deux piles vides).
+
+**Question 7.** On applique le mélange jusqu’à retrouver le jeu initial, en comptant les mélanges (au moins un). Comme `identiques` ne modifie pas les piles, on peut garder une pile `initial` pour la comparaison.
+
+```text
+def ordre_faro(n):
+    initial = produire_jeu(n)
+    jeu = faro(produire_jeu(n), n)
+    nb = 1
+    while not identiques(jeu, initial):
+        jeu = faro(jeu, n)
+        nb = nb + 1
+    return nb
+```
+
+Par exemple, `ordre_faro(6)` renvoie 3 et `ordre_faro(52)` renvoie 52 avec ce mélange.
+
+<span id="sb-2024-MetropoleRemplacement-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A : Configuration réseau dans la DMZ**
+
+**Question 1.** Une adresse IPv4 est composée de **4 octets** (32 bits).
+
+**Question 2.** Avec le masque 255.255.255.0, les adresses attribuables vont de 172.16.0.1 à 172.16.0.254 (172.16.0.0 est l’adresse du réseau, 172.16.0.255 celle de diffusion).
+
+- `Serveur_web` : `172.16.0.1` ;
+
+- `Serveur_BDD` : `172.16.0.2`.
+
+**Question 3.** La commande `ping` envoie un message (requête ICMP « echo ») à une adresse IP et attend la réponse : elle permet de tester si une machine est joignable depuis le poste, c’est-à-dire si la liaison réseau entre les deux fonctionne (et de mesurer le temps d’aller-retour).
+
+**Question 4.** `PC_A1` communique avec `PC_A2` (même réseau 192.168.1.0/24) mais pas avec sa passerelle. En effet, la passerelle par défaut 192.168.0.254 n’appartient pas au réseau 192.168.1.0/24 du poste : le poste ne peut pas la joindre directement, et ne peut donc envoyer aucun paquet hors de son réseau local. La passerelle doit être l’interface du routeur A située dans le réseau du bâtiment A : il faut configurer la passerelle par défaut **192.168.1.254**.
+
+**Partie B : Routage**
+
+**Question 5.** Le serveur d’impression est dans le réseau 192.168.2.0, relié au routeur D. On suit les tables : A envoie vers 10.0.0.2 (B), B vers 10.0.2.1 (C), C vers 10.0.3.2 (D), et D est directement relié au réseau 192.168.2.0.
+
+`PC_A1 -> A -> B -> C -> D -> Serveur_impression`
+
+**Question 6.** Les tables sont statiques : elles ne changent pas quand la liaison est coupée. Les paquets suivent `PC_A1 -> A -> B -> C`, puis C les envoie toujours vers 10.0.3.2 (D) par la liaison coupée : ils sont perdus et **n’arrivent pas** à destination, alors qu’il existait un autre chemin par E.
+
+**Question 7.** La métrique est le nombre de routeurs à traverser après C pour atteindre un routeur directement relié au réseau de destination (comme pour les lignes déjà remplies).
+
+<table>
+<thead>
+<tr>
+<th colspan="3" style="text-align: left;">Routeur <code>C</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Destination</td>
+<td style="text-align: left;">Prochain saut</td>
+<td style="text-align: left;">Métrique</td>
+</tr>
+<tr>
+<td style="text-align: left;">172.16.0.0</td>
+<td style="text-align: left;">10.0.2.2</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">192.168.0.0</td>
+<td style="text-align: left;">10.0.2.2</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">192.168.1.0</td>
+<td style="text-align: left;">10.0.2.2</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">192.168.2.0</td>
+<td style="text-align: left;">10.0.3.2</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">192.168.3.0</td>
+<td style="text-align: left;">10.0.4.2</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">10.0.0.0</td>
+<td style="text-align: left;">10.0.2.2</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">10.0.1.0</td>
+<td style="text-align: left;">10.0.2.2</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">10.0.2.0</td>
+<td style="text-align: left;"><span class="math inline">−</span></td>
+<td style="text-align: left;"><span class="math inline">−</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">10.0.3.0</td>
+<td style="text-align: left;"><span class="math inline">−</span></td>
+<td style="text-align: left;"><span class="math inline">−</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">10.0.4.0</td>
+<td style="text-align: left;"><span class="math inline">−</span></td>
+<td style="text-align: left;"><span class="math inline">−</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">10.0.5.0</td>
+<td style="text-align: left;">10.0.3.2</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.0.0.0</td>
+<td style="text-align: left;">10.0.2.2</td>
+<td style="text-align: left;">2</td>
+</tr>
+</tbody>
+</table>
+
+Pour 10.0.5.0 (liaison D–E), D et E y sont tous deux reliés : le prochain saut 10.0.4.2 (E), avec la même métrique 1, est aussi correct.
+
+**Question 8.** Le chemin qui traverse le moins de routeurs est le même que précédemment : `PC_A1 -> A -> B -> C -> D -> Serveur_impression`.
+
+**Question 9.** RIP ne tient compte que du nombre de routeurs traversés, pas du débit des liaisons. Or la liaison C–D n’a qu’un débit de 10 Mb/s, alors que le détour C–E–D utilise deux liaisons à 1 Gb/s, cent fois plus rapides. De même, la liaison A–B n’est qu’à 100 Mb/s, alors que le passage par `Routeur_intranet` (1 Gb/s puis 10 Gb/s) est plus rapide. Un protocole qui tient compte de la bande passante (comme OSPF) choisirait plutôt `A -> Routeur_intranet -> B -> C -> E -> D`.
+
+**Question 10.** Le réseau 10.0.3.0 n’est plus accessible directement depuis C, et la route vers 192.168.2.0 passe désormais par E. La ligne modifiée devient :
+
+| 192.168.2.0 | 10.0.4.2 |  2  |
+|:-----------:|:--------:|:---:|
+
+(Si C passait par D pour 10.0.5.0, cette ligne devient aussi 10.0.4.2 avec la métrique 1.)
+
+Nouveau chemin : `PC_A1 -> A -> B -> C -> E -> D -> Serveur_impression`.
+
+**Partie C : Exploitation de la base de données**
+
+**Question 11.**
+
+```text
+SELECT titre_parution FROM parution;
+```
+
+(On peut ajouter `DISTINCT` pour n’avoir chaque titre qu’une fois.)
+
+**Question 12.** Cette requête renvoie, pour chaque page mise en forme en police Arial de taille 12, le numéro de la parution à laquelle elle appartient et son numéro de page, le tout trié par numéro de parution croissant.
+
+**Question 13.**
+
+```text
+SELECT num_image, titre_image, poids
+FROM image
+WHERE poids > 1000;
+```
+
+**Question 14.** Cette requête renvoie les numéros des parutions qui comportent (sur au moins une de leurs pages) une image dont le titre contient « Appolo ». Un même numéro peut apparaître plusieurs fois s’il y a plusieurs images de ce type.
+
+Remarque : écrite telle quelle, la requête est refusée par le SGBD, car `num_parution` existe dans les tables `parution` et `page` (nom ambigu). Il faut écrire `SELECT parution.num_parution` (ou `SELECT DISTINCT parution.num_parution`).
+
+**Question 15.** Elle ajoute à la table `image` une image de numéro 2923, intitulée « Volcans du massif central », avec un descriptif vide, de 400 sur 400 et d’un poids de 1430 ko. Si une image de numéro 2923 existait déjà, l’insertion serait refusée (clé primaire en double).
+
+**Question 16.** L’apostrophe de « d’attraction » est doublée à l’intérieur de la chaîne SQL :
+
+```text
+INSERT INTO texte
+VALUES (2754, 'Vulcania', 'Parc d''attraction', 250);
+```
+
+**Question 17.** Le texte numéro 2034 est supprimé de la table `texte`. Comme aucune ligne de `comporte_texte` ne le référence, la contrainte de clé étrangère est respectée et la suppression est acceptée (si une page le référençait, la suppression serait refusée).
+
+**Question 18.**
+
+```text
+DELETE FROM comporte_texte WHERE num_texte = 2034;
+```
+
+## Corrigé — session 2025 — Amérique du Nord, jour 1
+
+<span id="sb-2025-AmeriqueNord-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-AmeriqueNord-J1)
+
+<span id="sb-2025-AmeriqueNord-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Oui. On suit les réponses : « Feuilles simples ? » non, « Disposées de façon alternée ? » oui, « Bord denté ? » oui. On arrive à la feuille **Sorbier**.
+
+**Question 2.** Non. On suit : « Feuilles simples ? » oui, « Disposées de façon alternée ? » oui, « Insérées en hélice ? » oui, « En forme d’ovale ? » non : on arrive à une feuille vide. Aucun végétal connu de l’arbre ne présente ces caractéristiques.
+
+**Question 3.** On construit l’arbre à partir des feuilles, en écrivant les questions exactement comme les clés de `folia_sorbier` :
+
+```text
+arbre_2 = Noeud('Simples ?',
+                Feuille_resultat([]),
+                Noeud('Alternées ?',
+                      Noeud('Bord denté ?',
+                            Feuille_resultat(['Sorbier']),
+                            Feuille_resultat(['Robinier', 'Noyer'])),
+                      Feuille_resultat([])))
+```
+
+**Question 4.**
+
+```text
+    def est_resultat(self):        # dans la classe Noeud
+        return False
+```
+
+**Question 5.**
+
+```text
+    def est_resultat(self):        # dans la classe Feuille_resultat
+        return True
+```
+
+**Question 6.** Une feuille permet d’identifier les végétaux de sa liste :
+
+```text
+    def nb_vegetaux(self):         # dans la classe Feuille_resultat
+        return len(self.vegetaux)
+```
+
+**Question 7.** Les végétaux identifiables à partir d’un nœud sont ceux de ses deux sous-arbres :
+
+```text
+    def nb_vegetaux(self):         # dans la classe Noeud
+        return self.sioui.nb_vegetaux() + self.sinon.nb_vegetaux()
+```
+
+Par exemple, `arbre_2.nb_vegetaux()` renvoie 3 (sorbier, robinier, noyer).
+
+**Question 8.**
+
+```text
+    def liste_questions(self):     # dans la classe Feuille_resultat
+        return []
+```
+
+**Question 9.** La question du nœud, suivie des questions de ses deux sous-arbres :
+
+```text
+    def liste_questions(self):     # dans la classe Noeud
+        return ([self.question] + self.sioui.liste_questions()
+                + self.sinon.liste_questions())
+```
+
+`arbre_2.liste_questions()` renvoie `[’Simples ?’, ’Alternées ?’, ’Bord denté ?’]`.
+
+**Question 10.** On vérifie que chaque question de l’arbre est une clé du dictionnaire :
+
+```text
+def est_bien_renseigne(dico_vegetal, arbre):
+    for question in arbre.liste_questions():
+        if not (question in dico_vegetal):
+            return False
+    return True
+```
+
+`est_bien_renseigne(folia_sorbier, arbre_2)` renvoie `True`.
+
+**Question 11.** On garde l’ordre des paramètres annoncé (`dico_vegetal`, puis `arbre`) : l’exemple s’écrit donc `identifier_vegetaux(folia_sorbier, arbre_2)`. On descend dans l’arbre en suivant les réponses du dictionnaire jusqu’à une feuille :
+
+```text
+def identifier_vegetaux(dico_vegetal, arbre):
+    if arbre.est_resultat():
+        return arbre.vegetaux
+    if dico_vegetal[arbre.question]:
+        return identifier_vegetaux(dico_vegetal, arbre.sioui)
+    else:
+        return identifier_vegetaux(dico_vegetal, arbre.sinon)
+```
+
+`identifier_vegetaux(folia_sorbier, arbre_2)` renvoie `[’Sorbier’]`. On peut aussi accepter l’ordre de l’exemple (`arbre`, puis `dico_vegetal`), à condition de l’utiliser aussi dans les appels récursifs.
+
+<span id="sb-2025-AmeriqueNord-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.**
+
+```text
+    def passer_transit(self):      # dans la classe Colis
+        self.etat = 'transit'
+```
+
+**Question 2.**
+
+```text
+def ajouter_colis(liste, colis):
+    if colis.poids <= 25:
+        liste.append(colis)
+    else:
+        print('Dépassement du poids maximal autorisé')
+```
+
+**Question 3.**
+
+```text
+def nb_colis(liste):
+    return len(liste)
+```
+
+Avec `liste_colis` contenant `colisA` et `colisB`, on obtient 2.
+
+**Question 4.**
+
+```text
+def poids_total(liste):
+    total = 0
+    for c in liste :
+        total = total + c.poids
+    return total
+```
+
+Pour `liste_colis`, on obtient $5{,}0 + 10{,}25 = 15{,}25$.
+
+**Question 5.**
+
+```text
+def liste_colis_etat(liste, statut):
+    resultat = []
+    for c in liste:
+        if c.etat == statut:
+            resultat.append(c)
+    return resultat
+```
+
+**Question 6.** C’est un **tri par sélection** : à chaque tour, on cherche le colis le plus lourd parmi ceux qui restent et on le place en position `i`. Son coût dans le pire des cas est **quadratique**, en $O(n^2)$ (il fait $(n-1) + (n-2) + \dots + 1 = \frac{n(n-1)}{2}$ comparaisons).
+
+**Question 7.** Par exemple le **tri fusion**, de coût $O(n \log n)$ dans le pire des cas. On peut aussi citer le tri par insertion, de coût $O(n^2)$ dans le pire des cas.
+
+**Question 8.**
+
+```text
+def chargement_glouton(liste, rang, capacite):
+    if rang == len(liste):
+        return []
+    elif liste[rang].poids <= capacite:
+        return [liste[rang]] + chargement_glouton(liste, rang + 1,
+                                                  capacite - liste[rang].poids)
+    else:
+        return chargement_glouton(liste, rang + 1, capacite)
+```
+
+Le premier appel est `chargement_glouton(liste, 0, capacite)`. Si le colis de rang `rang` rentre, on le charge et la capacité restante diminue de son poids ; sinon, on le laisse et on passe au suivant.
+
+**Question 9.** Chaque appel récursif augmente `rang` de 1 : pour une liste de $n$ colis, il y a $n + 1$ appels imbriqués. Python limite la profondeur de la pile d’appels (environ 1 000 appels par défaut) : si la liste contient trop de colis, cette limite est dépassée et on obtient l’erreur `RecursionError`.
+
+**Question 10.** Comme le signale l’énoncé, on parcourt **tous** les colis et on ajoute chaque colis qui rentre encore dans le camion (sans s’arrêter au premier colis trop lourd), comme le fait la version récursive :
+
+```text
+def chargement_glouton2(liste, capacite):
+    colis_a_charger = []
+    charge = 0
+    for c in liste:
+        if charge + c.poids <= capacite:
+            colis_a_charger.append(c)
+            charge = charge + c.poids
+    return colis_a_charger
+```
+
+Par exemple, avec une capacité de 10 kg et des colis de 8, 5 et 2 kg, on charge 8 et 2 kg, comme `chargement_glouton`. Ce résultat ne maximise pas toujours le poids chargé : avec des colis de 6, 5 et 5 kg, le glouton ne charge que 6 kg alors que 10 kg étaient possibles.
+
+<span id="sb-2025-AmeriqueNord-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A : base de données**
+
+**Question 1.** L’attribut `annee` contient des années (nombres entiers) : il est de type `INT`.
+
+**Question 2.** L’association accueille des enfants de 0 à 18 ans : on peut imposer que l’année de naissance soit comprise entre l’année en cours moins 18 et l’année en cours (par exemple entre 2007 et 2025 pour l’année 2025). Cela évite des saisies absurdes comme 1012 ou 2112.
+
+**Question 3.** L’attribut `num_parent` : c’est une clé étrangère qui fait référence à l’attribut `tel` de la table **parent** (sa valeur doit être le téléphone d’un parent existant).
+
+**Question 4.** On choisit `tel` comme clé primaire de la table **parent**. Un numéro de téléphone identifie un seul parent, alors que plusieurs parents peuvent avoir le même nom ou le même code postal. C’est d’ailleurs l’attribut vers lequel pointe la clé étrangère `num_parent`.
+
+**Question 5.** Le téléphone erroné `33600782812` est utilisé comme valeur de `num_parent` par au moins un enfant. Si on modifie la clé primaire `tel` dans la table **parent**, ces lignes de la table **enfant** feraient référence à un parent qui n’existe plus : la contrainte de référence (intégrité référentielle) serait violée, d’où l’erreur.
+
+**Question 6.**
+
+```text
+INSERT INTO parent VALUES ('Bauges', 33619782812, 73340);
+UPDATE enfant SET num_parent = 33619782812 WHERE num_parent = 33600782812;
+DELETE FROM parent WHERE tel = 33600782812;
+```
+
+On crée d’abord le parent avec le bon numéro, puis on rattache ses enfants à ce numéro ; l’ancien parent n’est alors plus référencé et peut être supprimé.
+
+**Question 7.** Les enfants nés avant 2014, par année croissante :
+
+|  prenom  |
+|:--------:|
+| Nakamura |
+|   Hawa   |
+|   Kian   |
+|  Adrien  |
+
+Hawa et Kian étant nés tous les deux en 2012, l’ordre entre ces deux lignes peut être inversé.
+
+**Question 8.**
+
+```text
+SELECT prenom
+FROM enfant
+WHERE num_parent = 3619861122
+ORDER BY prenom;
+```
+
+Tous les autres numéros du sujet ont 11 chiffres et commencent par 336 : le numéro `3619861122` est sans doute mal recopié (pour `33619861122`) ; la requête s’écrit de la même façon avec le bon numéro.
+
+**Question 9.**
+
+```text
+SELECT enfant.id, enfant.prenom
+FROM enfant
+JOIN parent ON enfant.num_parent = parent.tel
+WHERE parent.codep = 38520;
+```
+
+**Partie B : graphes et algorithmique**
+
+**Question 10.** La mésentente est une relation symétrique : si un enfant A ne peut pas sortir avec un enfant B, alors B ne peut pas sortir avec A. Une arête sans sens suffit donc à la représenter.
+
+**Question 11.**
+
+![](figures/2b65a2917309332c.svg){ .tikz loading=lazy }
+
+**Question 12.** Le degré d’un sommet est le nombre de ses voisins :
+
+```text
+def degre(g, s):
+    return len(g[s])
+```
+
+Par exemple, `degre(g1, ’Octavie’)` renvoie 3.
+
+**Question 13.** On décale vers la droite les sommets de degré plus petit que celui du sommet courant, puis on place ce dernier dans la case libérée :
+
+```text
+        while j >= 0 and degre(g, sommets[j]) < degre(g, sommet_courant):
+            sommets[j + 1] = sommets[j]
+            j = j - 1
+        sommets[j + 1] = sommet_courant
+```
+
+Pour `g1`, on obtient `[’Octavie’, ’Virgile’, ’Elise’, ’Pierre’, ’Raphael’, ’Sixtine’]` (degrés 3, 3, 2, 2, 2, 0).
+
+**Question 14.** C’est un **tri par insertion**. Dans le pire des cas (sommets rangés par degré croissant), chaque sommet est comparé à tous ceux qui le précèdent : $1 + 2 + \dots + (n-1) = \frac{n(n-1)}{2}$ comparaisons. Le coût est **quadratique**, en $n^2$.
+
+**Question 15.** Octavie, Elise et Virgile sont deux à deux voisins : il leur faut trois couleurs différentes. On peut prendre Octavie : 0, Elise : 1, Virgile : 2 ; puis Pierre (voisin d’Octavie) : 1, Raphael (voisin de Pierre et de Virgile) : 0, et Sixtine (sans voisin) : 0.
+
+![](figures/131f83be2704258b.svg){ .tikz loading=lazy }
+
+Aucune arête ne relie deux sommets de même couleur (vérifié par programme). D’autres colorations à trois couleurs conviennent.
+
+**Question 16.**
+
+```text
+def colorer_graphe(g, dc):
+    # Pré-condition : les clés de dc sont les sommets
+    # de g, et les valeurs de dc sont toutes à -1
+    for s in dc:
+        couleur = plus_petite_couleur_hors_voisins(g, dc, s)
+        dc[s] = couleur
+```
+
+Les voisins pas encore colorés ont la valeur $-1$, qui n’est jamais une couleur choisie : ils ne gênent pas.
+
+**Question 17.** On initialise le dictionnaire, puis on colore dans l’ordre des degrés décroissants :
+
+```text
+def welsh_powell(g):
+    # initialisation à -1 pour tous les sommets dans le dictionnaire dc
+    dc = {}
+    for s in g:
+        dc[s] = -1
+    # coloration en suivant l'approche de Welsh-Powell
+    for s in sommets_tries(g):
+        couleur = plus_petite_couleur_hors_voisins(g, dc, s)
+        dc[s] = couleur
+    return dc
+```
+
+Pour `g1`, on obtient une coloration à trois couleurs : Octavie : 0, Virgile : 1, Elise : 2, Pierre : 1, Raphael : 0, Sixtine : 0.
+
+## Corrigé — session 2025 — Amérique du Nord, jour 2
+
+<span id="sb-2025-AmeriqueNord-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-AmeriqueNord-J2)
+
+<span id="sb-2025-AmeriqueNord-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** $97 = 64 + 32 + 1$, donc `a` s’écrit `01100001` sur 8 bits.
+
+**Question 2.** L’élément d’indice $i$ du résultat est `tab[i // 3]` : chaque bit est répété trois fois de suite (et non le message entier trois fois).
+
+```text
+[0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1]
+```
+
+**Question 3.**
+
+```text
+    if x in nb_occ:
+      nb_occ[x] = nb_occ[x] + 1
+    else:
+      nb_occ[x] = 1
+```
+
+L’exemple de la documentation donne bien `{1: 2, 0: 1}`.
+
+**Question 4.**
+
+```text
+  for cle in dict.keys():
+    if dict[cle] > valeur_max:
+      cle_max = cle
+      valeur_max = dict[cle]
+  return cle_max
+```
+
+Comme toutes les valeurs sont positives et que `valeur_max` vaut $-1$ au départ, la première clé examinée devient toujours la clé maximale provisoire.
+
+**Partie B**
+
+**Question 5.** On compte les bits à 1. Lignes : 3, 2 et 2 ; colonnes : 2, 3 et 2. Seules la ligne 1 et la colonne 2 ont un nombre impair de 1 : l’erreur est à leur intersection.
+
+|  1  | ![](figures/be77b9813d1c086e.svg){ .tikz .tikz-inline loading=lazy } |  1  |
+|:---:|:---------:|:---:|
+|  1  |     1     |  0  |
+|  0  |     1     |  1  |
+
+Il s’agit du bit $b_2$, qui valait `0` avant la transmission.
+
+**Question 6.** On compte les 1 de chaque colonne et on renvoie l’indice de la première colonne qui en contient un nombre impair (avec une seule erreur, il n’y en a qu’une) :
+
+```text
+def erreur_colonne(mat):
+    for j in range(len(mat[0])):
+        nb_un = 0
+        for i in range(len(mat)):
+            nb_un = nb_un + mat[i][j]
+        if nb_un % 2 == 1:
+            return j
+```
+
+Avec la matrice de la question 5, la fonction renvoie 1 (deuxième colonne).
+
+**Partie C**
+
+**Question 7.** Le code `1010000` n’est pas dans le tableau. Le seul code du tableau qui n’en diffère que d’un bit est `1110000` (deuxième bit inversé) ; il est associé au mot `1000`. Le mot initial est donc **`1000`**.
+
+**Question 8.**
+
+```text
+    code = [bit for bit in code_recu]
+```
+
+```text
+      code[indice] = (code[indice] + 1) % 2
+```
+
+```text
+        code[indice] = code_recu[indice]
+```
+
+Ligne 17 : on fait une vraie copie, pour ne pas modifier la liste reçue. Ligne 20 : le reste de la division par 2 transforme 0 en 1 et 1 en 0. Ligne 25 : on remet le bit d’origine. Les deux exemples de l’énoncé sont retrouvés.
+
+**Question 9.** L’arbre a une hauteur 7 et il est complet : chaque suite de 7 bits mène à une feuille. Il comporte donc $2^7 =$ **128 feuilles**.
+
+**Question 10.**
+
+```text
+  if code[i] == 0:
+    return decode(arbre.gauche, code, i + 1)
+  if code[i] == 1:
+    return decode(arbre.droit, code, i + 1)
+```
+
+On lit le bit d’indice `i`, on descend du côté correspondant et on passe au bit suivant. Le décodage s’appelle avec `decode(arbre, code, 0)` ; par exemple, pour `0101010`, on obtient `’0010’` (testé sur l’arbre complet construit par programme).
+
+<span id="sb-2025-AmeriqueNord-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Les bonbons sont mangés dans l’ordre `0, 3, 6, 2, 7, 5, 1`, et le bonbon restant est celui d’indice **`4`**. (Après 0, on compte trois bonbons encore présents : 1, 2, 3 ; puis 4, 5, 6 ; puis 7, 1, 2 ; puis 4, 5, 7 ; puis 1, 4, 5 ; puis 1, 4, 1.)
+
+**Question 2.** Une erreur `NameError` signale l’utilisation d’un nom (variable, fonction…) qui n’a pas été défini. Ici, `true` n’existe pas : en Python, les booléens s’écrivent avec une majuscule. Il faut écrire :
+
+```text
+collier = [True for i in range(8)]
+```
+
+**Question 3.**
+
+```text
+def dernier(n):
+    collier = [True for i in range(n)]
+    indice = 0
+    collier[indice] = False
+    for etape in range(n-1):
+        nb_bonbons_vus = 0
+        while nb_bonbons_vus < 3:
+            indice += 1
+            if indice == n:
+                indice = 0
+            if collier[indice]:
+                nb_bonbons_vus += 1
+        collier[indice] = False
+    return indice
+```
+
+Ligne 9 : on revient au début du collier après le dernier bonbon. Ligne 11 : on ne compte que les bonbons encore présents. On obtient `dernier(5)` $= 1$ et `dernier(8)` $= 4$.
+
+**Partie B**
+
+**Question 4.** Une file est une structure **FIFO** (premier entré, premier sorti).
+
+**Question 5.** Après les cinq ajouts, la file contient `0 1 2 3 4`. `f.defile()` retire 0 ; les deux instructions suivantes font passer 1, puis 2, de la tête à la queue. L’affichage final est :
+
+```text
+(Tête) 3 4 1 2 (Queue)
+```
+
+Dans une vraie console, l’instruction `f.defile()` afficherait aussi la valeur renvoyée, `0`, avant cette ligne.
+
+**Question 6.** On place tous les bonbons dans une file. On mange le premier ; puis, tant que la file n’est pas vide, on fait passer deux bonbons de la tête à la queue et on mange le suivant. Le dernier bonbon mangé est le bonbon restant.
+
+```text
+def dernier_file(n):
+    f = File()
+    for i in range(n):
+        f.enfile(i)
+    mange = f.defile()
+    while not f.est_vide():
+        f.enfile(f.defile())
+        f.enfile(f.defile())
+        mange = f.defile()
+    return mange
+```
+
+Quand il ne reste qu’un bonbon, il est défilé puis renfilé deux fois avant d’être mangé : la fonction reste correcte. Elle renvoie les mêmes valeurs que `dernier` (testé pour $n$ de 1 à 39).
+
+**Partie C**
+
+**Question 7.** Ce sont les **attributs** de la classe `Bonbon`.
+
+**Question 8.** `zero.succ` est `un`, donc `a` vaut `1`. `un.succ.succ` est `zero`, dont le prédécesseur est `deux`, donc `b` vaut `2`.
+
+**Question 9.**
+
+```text
+       nouveau = Bonbon(i)
+       actuel.succ = nouveau
+       nouveau.pred = actuel
+```
+
+```text
+   actuel.succ = premier
+   premier.pred = actuel
+```
+
+Les lignes 9 et 10 referment le collier : le dernier bonbon créé est relié au premier. Pour $n = 1$, on obtient bien le bonbon seul de la figure 4.
+
+**Question 10.** `creer_collier(4)` construit le collier 0 – 1 – 2 – 3. Les deux instructions suivantes relient directement le bonbon 3 (prédécesseur de 0) au bonbon 1 (successeur de 0) : le bonbon 0 est retiré du collier. On obtient un collier de trois bonbons commençant par le bonbon 1 :
+
+![](figures/a27989727fd204b4.svg){ .tikz loading=lazy }
+
+(Le successeur de 3 est 1 et le prédécesseur de 1 est 3.)
+
+**Question 11.** **Proposition C** : `bonbon.valeur == bonbon.succ.valeur`. Quand il ne reste qu’un bonbon, son successeur est lui-même. Les propositions A, B et D utilisent des noms (`valeur.succ`, `pred`, `succ`) qui ne désignent rien et provoqueraient une erreur.
+
+**Question 12.**
+
+```text
+def dernier_chaine(n):
+   bonbon = creer_collier(n)
+   while bonbon.valeur != bonbon.succ.valeur:
+        bonbon.pred.succ = bonbon.succ
+        bonbon.succ.pred = bonbon.pred
+        bonbon = bonbon.succ.succ.succ # décalage de 3 bonbons
+   return bonbon.valeur
+```
+
+Lignes 4 et 5 : on retire (on mange) le bonbon courant en reliant son prédécesseur et son successeur. Le bonbon retiré garde son attribut `succ` : à partir de lui, on avance de trois bonbons encore présents. On obtient `dernier_chaine(5)` $= 1$ et `dernier_chaine(8)` $= 4$. On peut aussi accepter la condition `bonbon.succ != bonbon` à la ligne 3.
+
+<span id="sb-2025-AmeriqueNord-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Une clé primaire doit identifier chaque ligne de manière unique. Or un même vol peut être réservé par plusieurs passagers : la valeur `AI0006` apparaît deux fois dans la table `reservation` (passagers 1 et 2). `id_vol` ne peut donc pas être une clé primaire.
+
+**Question 2.** Le couple `(id_vol, id_passager)` : un passager ne réserve qu’une fois un même vol, donc ce couple est unique pour chaque ligne.
+
+**Question 3.** Une clé étrangère est un attribut d’une relation qui fait référence à la clé primaire d’une autre relation. Elle permet de relier les tables entre elles (par des jointures) et garantit la cohérence des données (intégrité référentielle) : on ne peut pas y mettre une valeur qui n’existe pas dans la table référencée. Par exemple, `reservation.id_vol` fait référence à `vol.id_vol`.
+
+**Question 4.** Les vols qui arrivent à l’aéroport CDG :
+
+| id_vol |
+|:------:|
+| AI0015 |
+| AI0258 |
+| AI0292 |
+
+**Question 5.**
+
+```text
+SELECT aeroport.ville
+FROM vol
+JOIN aeroport ON vol.aeroport_arr = aeroport.id_aeroport
+WHERE vol.aeroport_dep = 'CDG';
+```
+
+On obtient Washington, Sydney et Tokyo.
+
+**Question 6.**
+
+```text
+UPDATE passager
+SET d_totale = d_totale + 6
+WHERE id_passager = 5;
+```
+
+La distance totale de la passagère 5 passe de 10 à 16. On peut aussi accepter `SET d_totale = 16`.
+
+**Question 7.** L’identifiant `AI0256` est déjà celui du vol CDG – SYD. Comme `id_vol` est la clé primaire de la table `vol`, deux lignes ne peuvent pas avoir la même valeur : l’insertion est refusée. Il faut choisir un identifiant qui n’existe pas encore, par exemple :
+
+```text
+INSERT INTO vol
+VALUES ('AI0300', 'CDG', 'YUL', 6);
+```
+
+**Partie B**
+
+**Question 8.** `graphe_airinfo[’T’][’P’]` vaut `10` : c’est la distance du vol Tokyo – Paris.
+
+**Question 9.** Il y a une liaison directe si `ville2` est une clé du dictionnaire des voisins de `ville1` :
+
+```text
+def vol_direct(graphe, ville1, ville2):
+    return ville2 in graphe[ville1]
+```
+
+**Question 10.**
+
+```text
+def liste_villes_proches(graphe, ville, d_max):
+    proches = []
+    for voisine in graphe[ville]:
+        if graphe[ville][voisine] <= d_max:
+            proches.append(voisine)
+    return proches
+```
+
+Les deux exemples de l’énoncé donnent bien `[]` et `[’B’, ’S’]`.
+
+**Question 11.**
+
+![](figures/c91334e8bd6877ed.svg){ .tikz loading=lazy }
+
+**Question 12.** **Proposition A**. Dans le graphe d’AirInfo, W est relié à P, et P est relié à T et S, T à B : tous les sommets sont reliés. Dans le graphe de Droidevant, aucune arête ne relie le groupe {W, P, B} au groupe {T, S} : il n’est pas connexe.
+
+**Question 13.** La fonction `parcours` s’appelle elle-même (dernière ligne) : c’est une fonction récursive. Les appels s’arrêtent quand toutes les voisines de la ville sont déjà visitées.
+
+**Question 14.** En suivant l’ordre des clés des dictionnaires :
+
+- `visitees1` vaut `[’W’, ’P’, ’T’, ’B’, ’S’]` ;
+
+- `visitees2` vaut `[’W’, ’P’, ’B’]`.
+
+Depuis W, on va à P, puis à la première voisine non visitée de P, T, puis à B (voisine de T) ; on revient à T pour aller à S. Dans le second graphe, T et S ne sont jamais atteints.
+
+**Question 15.** **Proposition C** : un parcours en profondeur (on va le plus loin possible avant de revenir en arrière).
+
+**Question 16.**
+
+```text
+    visitees = []
+    parcours(graphe, visitees, depart)
+    return len(visitees) == len(graphe)
+```
+
+Le graphe est connexe si et seulement si le parcours depuis un sommet atteint tous les sommets.
+
+**Question 17.** Deux lignes sont affichées :
+
+```text
+['W', 'P', 'T', 'B'] 25
+['W', 'P', 'S', 'T', 'B'] 40
+```
+
+($6 + 10 + 9 = 25$ et $6 + 17 + 8 + 9 = 40$.)
+
+**Question 18.** L’appel affiche tous les chemins qui vont de `ville` à `arrivee` sans passer deux fois par la même ville, chacun suivi de sa longueur totale (somme des poids des arêtes).
+
+## Corrigé — session 2025 — Centres étrangers (groupe 1), jour 1
+
+<span id="sb-2025-CentresEtrangers-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-CentresEtrangers-J1)
+
+<span id="sb-2025-CentresEtrangers-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** La balise 12 porte un triangle et un pentagone (itinéraires vert et noir) :
+
+```text
+balise12 = Balise(12, ['vert', 'noir'])
+```
+
+**Question 2.** La balise 9 est reliée aux balises 8, 11 et 12 :
+
+```text
+balise9.voisines = [balise8, balise11, balise12]
+```
+
+**Question 3.** `methode1` renvoie la liste des numéros des voisines : `[2, 5, 6]`.
+
+**Question 4.** `methode2(’rouge’)` retire `’rouge’` de la liste des couleurs, puis `methode3(’vert’)` ajoute `’vert’` à la fin. L’affichage est `[’noir’, ’vert’]`.
+
+**Question 5.** La boucle s’arrête quand on est arrivé à la balise de fin ; on avance vers une voisine de la bonne couleur qui n’est pas encore dans le chemin.
+
+```text
+    while balise.num_balise != balise_fin.num_balise:
+        for b in balise.voisines:
+            if (couleur in b.couleurs_balise) and (b not in chemin):
+                balise = b
+                chemin.append(balise)
+```
+
+(La consigne parle des lignes 4 à 8, mais ce sont les lignes 6 à 9 qui contiennent des trous.) Testé : `itineraire(balise1, balise12, ’vert’)` renvoie `[1, 3, 6, 7, 10, 12]` ; l’itinéraire noir donne `[1, 3, 6, 4, 5, 10, 12]` et l’itinéraire rouge de 1 à 8 donne `[1, 2, 4, 6, 11, 9, 8]`.
+
+**Question 6.** On part de 1 et on va toujours vers la plus petite voisine non encore visitée ; quand il n’y en a plus, on revient en arrière.
+
+- 1 $\to$ 2 $\to$ 4 $\to$ 5 $\to$ 10 $\to$ 7 $\to$ 6 $\to$ 3 ;
+
+- 3 n’a plus de voisine libre, on revient à 6 $\to$ 11 $\to$ 9 $\to$ 8 ;
+
+- on revient à 9 $\to$ 12.
+
+Ordre des balises rencontrées : **1, 2, 4, 5, 10, 7, 6, 3, 11, 9, 8, 12**.
+
+**Partie B**
+
+**Question 7.**
+
+```text
+balise4.voisines = [(balise2, 13), (balise5, 21), (balise6, 15)]
+```
+
+**Question 8.** `mystere` renvoie la voisine non visitée la plus proche en temps. Les voisines de la balise 10 sont 5 (6 min), 7 (12 min) et 12 (7 min) : la console affiche `5`.
+
+**Question 9.** Depuis 1 : 2 (5 min, contre 12 pour 3) ; depuis 2 : 4 (seule voisine non visitée) ; depuis 4 : 6 (15 min, contre 21 pour 5) ; depuis 6 : 11 (8 min, contre 10 pour 7 et 11 pour 3) ; depuis 11 : 9 ; depuis 9 : 12 (4 min, contre 9 pour 8). Balises rencontrées : **1, 2, 4, 6, 11, 9, 12**.
+
+**Question 10.**
+
+```text
+    while balise_fin not in chemin:
+        prochaine = mystere(balise)
+        if prochaine != None:
+            prochaine.visitee = True
+            balise = prochaine
+            chemin.append(balise)
+        else:
+            return None
+```
+
+Testé : on retrouve l’itinéraire de la question 9 ; de la balise 12 à la balise 1, le sportif va en 9 puis en 8 où il est bloqué, et la fonction renvoie `None`.
+
+**Question 11.** Proposition A : algorithme glouton.
+
+**Question 12.** Avantage : il est simple et rapide, car on ne fait qu’un choix local à chaque étape sans explorer tous les itinéraires possibles. Inconvénient : la solution obtenue n’est pas forcément la meilleure, et il peut même ne pas en trouver. Ici l’itinéraire glouton dure $5 + 13 + 15 + 8 + 16 + 4 = 61$ minutes, alors que 1 $\to$ 3 $\to$ 6 $\to$ 11 $\to$ 9 $\to$ 12 ne dure que $12 + 11 + 8 + 16 + 4 = 51$ minutes (durée minimale, vérifiée par l’algorithme de Dijkstra).
+
+<span id="sb-2025-CentresEtrangers-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** `plateau[1]` est la deuxième ligne `[8, 14, 6, 7]` et l’élément d’indice 2 de cette ligne vaut `6` : `v = 6`.
+
+**Question 2.**
+
+```text
+def plateau_init(n, m, cartes):
+    shuffle(cartes)
+    plateau = []
+    for i in range(n):
+        plateau.append([cartes[i+j*n] for j in range(m)])
+    return plateau
+```
+
+Les indices `i+j*n` (avec $0 \leqslant i \lt  n$ et $0 \leqslant j \lt  m$) sont tous différents et compris entre 0 et $n \times m - 1$ : chaque carte est utilisée au plus une fois (tirage sans remise).
+
+**Question 3.** On parcourt les 9 cases du carré $3 \times 3$ centré sur $(i, j)$ en gardant celles qui sont différentes de $(i, j)$ et à l’intérieur du plateau.
+
+```text
+def cartes_voisines(n, m, i, j):
+    voisines = []
+    for i2 in range(i-1, i+2):
+        for j2 in range(j-1, j+2):
+            if (i2, j2) != (i, j) and \
+                i2 in range(n) and \
+                j2 in range(m):
+                voisines.append((i2, j2))
+    return voisines
+```
+
+Testé : la carte $(0, 0)$ a 3 voisines, la carte $(1, 1)$ en a 8.
+
+**Question 4.**
+
+- `e1` est une chaîne valide (cases deux à deux voisines, toutes différentes) : $9 + 8 + 6 + 7 = 30$.
+
+- `e2` n’est pas une chaîne : $(1, 2)$ et $(2, 0)$ ne sont pas voisines (deux colonnes d’écart). La somme des cartes vaudrait $14 + 6 + 12 = 32$, mais elle n’a pas de sens ici.
+
+- `e3` n’existe pas : la case $(1, 4)$ est en dehors du plateau, qui n’a que 4 colonnes (indices 0 à 3).
+
+**Question 5.**
+
+```text
+def chaine_evalue(plateau, chaine):
+    total = 0
+    for (i, j) in chaine:
+        total = total + plateau[i][j]
+    return total
+```
+
+Testé : 27 pour la chaîne $6 + 7 + 6 + 8$ de l’énoncé, 30 pour `e1`.
+
+**Question 6.** Le parcours en largeur examine les chaînes par longueur croissante : d’abord toutes les chaînes d’une carte, puis toutes celles de deux cartes, etc. La première chaîne trouvée dont la somme vaut la cible est donc forcément une des plus courtes, et on peut s’arrêter dès qu’on la trouve. Un parcours en profondeur prolonge au contraire une chaîne le plus loin possible avant de revenir en arrière : la première solution trouvée peut être longue, et il faudrait explorer toutes les chaînes pour être sûr d’avoir la plus courte.
+
+**Question 7.**
+
+```text
+def explore(plateau, cible):
+    n, m = len(plateau), len(plateau[0])
+    a_visiter = file_init()
+    for i in range(n):
+        for j in range(m):
+            file_ajoute(a_visiter, [(i,j)])
+
+    while not file_est_vide(a_visiter):
+        chemin = file_retire(a_visiter)
+        if chaine_evalue(plateau, chemin) == cible:
+            return chemin
+        dernier = chemin[-1]
+        i0, j0 = dernier
+        for i, j in cartes_voisines(n, m, i0, j0):
+            if (i, j) not in chemin:
+                file_ajoute(a_visiter,
+                    chemin + [ (i,j) ])
+
+    # Pas de solutions
+    return None
+```
+
+Testé avec une file implémentée par une liste Python : pour la cible 27, la fonction renvoie `[(0, 0), (0, 1), (1, 1)]`, c’est-à-dire $6 + 7 + 14$ ; pour la cible 14 elle renvoie la chaîne d’une seule carte `[(1, 1)]` ; pour la cible 1 elle renvoie `None`.
+
+**Question 8.** On crée au début une liste vide `solutions`. Dans la boucle, quand la somme du chemin retiré vaut la cible, au lieu de faire `return chemin`, on ajoute ce chemin à `solutions` et on continue le parcours. À la fin de la boucle (file vide), on renvoie `solutions` (liste vide s’il n’y a aucune solution).
+
+Comme toutes les cartes sont des entiers positifs, il est inutile de prolonger un chemin dont la somme atteint ou dépasse déjà la cible : on n’ajoute ses prolongements dans la file que si sa somme est strictement inférieure à la cible, ce qui limite beaucoup le nombre de chemins explorés. (Si l’on ne veut que les solutions les plus courtes, on arrête le parcours dès qu’on retire de la file un chemin plus long que la première solution trouvée.)
+
+<span id="sb-2025-CentresEtrangers-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** `print(enregistrement[’latitude’])` (dans la console, `enregistrement[’latitude’]` suffit).
+
+**Question 2.** L’appel renvoie le tuple `(’2024-06-27’, ’23:36:01’)`. La première boucle recopie les 10 premiers caractères (indices 0 à 9), c’est-à-dire la date ; la seconde recopie les 8 caractères d’indices 11 à 18, c’est-à-dire l’heure sans les fractions de seconde (le caractère `’T’` d’indice 10 est sauté). La fonction renvoie les deux chaînes sous forme d’un tuple (date, horaire).
+
+**Question 3.** `len(frames)` vaut `4` (quatre dictionnaires dans la liste) et `len(frames[1])` vaut `5` (cinq clés dans le dictionnaire).
+
+**Question 4.**
+
+```text
+def detecter_anomalie(releve):
+    return releve['altitude'] < 0 or releve['altitude'] > 35000
+```
+
+**Question 5.**
+
+```text
+def liste_num_serie(frames):
+    numeros = []
+    for releve in frames:
+        if releve['num_serie'] not in numeros:
+            numeros.append(releve['num_serie'])
+    return numeros
+```
+
+Testé : `liste_num_serie(frames)` renvoie `[623, 500, 700]`.
+
+**Question 6.** Pour $n$ points, il y a $n - 1$ trajets entre points successifs :
+
+```text
+def distance_totale(dep):
+    total = 0
+    for i in range(len(dep) - 1):
+        total = total + distance_haversine(dep[i], dep[i+1])
+    return total
+```
+
+(Testé avec une fonction `distance_haversine` écrite pour l’occasion : on retrouve 51,5 pour l’exemple et 46,1 puis 73,5 pour les deux déplacements, au dixième près selon les arrondis.)
+
+**Question 7.** Les sous-arbres gauche et droit sont des arbres vides, c’est-à-dire des instances de `Sonde` dont tous les attributs valent `None` :
+
+```text
+sonde623 = Sonde(623, 38.38825, 27.09004, '2024-06-27',
+                 Sonde(None, None, None, None, None, None),
+                 Sonde(None, None, None, None, None, None))
+```
+
+On peut aussi accepter `Sonde(623, 38.38825, 27.09004, ’2024-06-27’, None, None)`, puisque l’énoncé ne précise pas ces deux arguments ; mais avec `None` comme sous-arbres, la méthode `rechercher` de la question 10 échouerait (`None` n’a pas de méthode `rechercher`).
+
+**Question 8.** 900 $> 623$ puis $> 700$ : à droite de 700. 650 $> 623$ puis $< 700$ : à gauche de 700. 300 $< 623$ puis $< 500$ : à gauche de 500.
+
+![](figures/549f4518989a5402.svg){ .tikz loading=lazy }
+
+(Les nœuds ajoutés sont en trait épais.)
+
+**Question 9.** Le parcours **infixe** (sous-arbre gauche, racine, sous-arbre droit) donne les numéros dans l’ordre croissant : 300, 500, 575, 623, 650, 700, 900.
+
+**Question 10.**
+
+```text
+    def rechercher(self, numero):
+        if self.est_vide():
+            return None
+        if numero == self.num_serie:
+            return self
+        elif numero < self.num_serie:
+            return self.gauche.rechercher(numero)
+        else:
+            return self.droit.rechercher(numero)
+```
+
+Testé sur l’arbre de la question 8 : on retrouve la sonde 575, et `None` pour un numéro absent.
+
+**Question 11.** La méthode `rechercher` s’appelle elle-même, sur le sous-arbre gauche ou sur le sous-arbre droit : elle est donc récursive. Ses cas de base sont l’arbre vide (on renvoie `None`) et la sonde trouvée (on renvoie `self`) ; comme on descend d’un niveau à chaque appel, on finit toujours par atteindre un cas de base.
+
+**Question 12.** `id_abonne` : c’est un identifiant numérique attribué à chaque abonné, deux abonnés différents ont des valeurs différentes, il identifie donc chaque enregistrement. (On peut aussi accepter `email`, propre à chaque personne, alors que `nom` ou `prenom` peuvent être partagés par plusieurs abonnés.)
+
+**Question 13.** Dans `info_recuperation` : `num_serie`, qui fait référence à la clé primaire de `sonde`, et `id_abonne`, qui fait référence à la clé primaire de `abonne`.
+
+**Question 14.** La requête porte sur la table `abonne` (écrite `Abonnes` dans le sujet) : seuls les abonnés 32 et 24 ont un identifiant supérieur à 20.
+
+|  `nom`  | `prenom` |
+|:-------:|:--------:|
+| Détoile |  Diane   |
+| Girard  | Antoine  |
+
+L’ordre des lignes n’est pas imposé (pas de `ORDER BY`).
+
+**Question 15.** Antoine Girard est l’abonné 24 :
+
+```text
+INSERT INTO info_recuperation
+VALUES (14, 480, 24, '2024-07-10', 47.230, 12.244);
+```
+
+**Question 16.**
+
+```text
+SELECT info_recuperation.num_serie, abonne.nom,
+       info_recuperation.date_recup
+FROM info_recuperation
+JOIN abonne ON info_recuperation.id_abonne = abonne.id_abonne;
+```
+
+Les requêtes des questions 14 à 16 ont été jouées avec sqlite3 sur les extraits de l’énoncé.
+
+## Corrigé — session 2025 — Centres étrangers (groupe 1), jour 2
+
+<span id="sb-2025-CentresEtrangers-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-CentresEtrangers-J2)
+
+<span id="sb-2025-CentresEtrangers-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Une clé primaire identifie de façon unique chaque enregistrement d’une table : deux lignes ne peuvent pas avoir la même valeur de clé primaire (`id_joueur` pour un joueur, `id_equipe` pour une équipe, `id_match` pour un match). C’est aussi grâce à elle que les autres tables peuvent faire référence à un enregistrement par une clé étrangère (par exemple `j_1` dans `equipe` désigne un `id_joueur`).
+
+**Question 2.** Sans `id_match`, la clé primaire de `match` serait le couple (`eq_1`, `eq_2`). On ne pourrait alors pas enregistrer deux matchs entre les deux mêmes équipes (match retour, match de classement, finale…), puisque ces deux lignes auraient la même clé primaire.
+
+**Question 3.**
+
+| `prenom` |
+|:--------:|
+|  Henri   |
+|  Laure   |
+| Brigitte |
+|  Laure   |
+
+(joueurs 26, 27, 29 et 30, nés avant 1985 ; Laure apparaît deux fois).
+
+**Question 4.**
+
+```text
+SELECT DISTINCT prenom FROM joueur WHERE ann_naiss < 1985;
+```
+
+**Question 5.**
+
+```text
+SELECT nom, ann_naiss, num_port FROM joueur WHERE commune = 'Bois-Plage';
+```
+
+**Question 6.** On fait la jointure entre `joueur` et `equipe` sur la clé étrangère `j_1` :
+
+```text
+SELECT joueur.nom, joueur.prenom
+FROM joueur
+JOIN equipe ON equipe.j_1 = joueur.id_joueur
+WHERE equipe.nom = 'Les Kangourous';
+```
+
+**Question 7.**
+
+```text
+UPDATE equipe SET points = 5 WHERE nom = 'Volley Warriors';
+```
+
+(On peut aussi utiliser la condition `WHERE id_equipe = 10`.)
+
+**Question 8.**
+
+```text
+DELETE FROM joueur WHERE id_joueur = 35;
+```
+
+!!! remarque "Attention"
+
+    Le joueur 35 est le joueur `j_4` de l’équipe 10 : si le SGBD vérifie les clés étrangères, cette suppression est refusée tant que l’équipe 10 fait référence à lui. Il faut d’abord modifier la ligne de l’équipe 10 (par exemple remplacer `j_4` par l’identifiant du joueur qui le remplace) avant de supprimer le joueur.
+
+**Question 9.**
+
+```text
+SELECT id_match FROM match WHERE eq_1 = 12 OR eq_2 = 12;
+```
+
+**Question 10.** Il faut deux jointures : du match vers son équipe 1, puis de cette équipe vers son joueur 1.
+
+```text
+SELECT match.id_match
+FROM match
+JOIN equipe ON match.eq_1 = equipe.id_equipe
+JOIN joueur ON equipe.j_1 = joueur.id_joueur
+WHERE joueur.commune = 'Bois-Plage';
+```
+
+**Question 11.** Le match est gagné par l’équipe 1 lorsque `eq_gagnante` est égal à `eq_1`. Un joueur peut avoir gagné plusieurs matchs : on utilise `DISTINCT`.
+
+```text
+SELECT DISTINCT joueur.nom, joueur.prenom
+FROM match
+JOIN equipe ON match.eq_1 = equipe.id_equipe
+JOIN joueur ON equipe.j_1 = joueur.id_joueur
+WHERE match.eq_gagnante = match.eq_1
+ORDER BY joueur.nom, joueur.prenom;
+```
+
+Toutes les requêtes ont été testées avec sqlite3 sur les extraits de l’énoncé complétés par quelques lignes (équipes 3 et 12, équipe « Les Kangourous », matchs supplémentaires).
+
+<span id="sb-2025-CentresEtrangers-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+### Partie A
+
+**Question 1.** $\texttt{0x45} + \texttt{0x57}$ : $5 + 7 = 12$, c’est-à-dire `C` en hexadécimal, et $4 + 5 = 9$. La somme vaut `0x9C` (soit 156), qui tient sur un octet : la clé de `’EW’` est **`0x9C`**.
+
+**Question 2.** Les deux clés sont **égales** : `’SAC’` et `’CAS’` contiennent exactement les mêmes lettres, et l’addition ne dépend pas de l’ordre des termes, donc la somme des codes ASCII (et son octet de poids faible) est la même.
+
+**Question 3.**
+
+```text
+def code_hachage(mot):
+    somme = 0
+    for caractere in mot:
+        somme = somme + ord(caractere)
+    return somme % 0x100
+```
+
+Testé : on retrouve 234 pour `’NSI’`, 44 pour `’ADMINISTRATEUR’`, ainsi que les clés des premiers mots du dictionnaire `d`.
+
+**Question 4.** `0x100` vaut 256. `somme % 0x100` est le reste de la division de `somme` par 256 : c’est exactement l’octet de poids faible de la somme (les deux derniers chiffres hexadécimaux), les octets de poids fort étant supprimés. La clé est donc un entier compris entre 0 et 255 (de `0x00` à `0xFF`).
+
+### Partie B
+
+**Question 5.** Dans le pire cas (le mot doit être placé à la fin de la liste), la boucle compare `mot` à chacun des $n$ mots de la liste : il y a $n$ comparaisons. L’ordre de grandeur est linéaire, en $O(n)$.
+
+**Question 6.** `c in dico` (expression booléenne qui vaut `True` si la clé est présente).
+
+**Question 7.**
+
+```text
+def ajouter_mot_dict(dict_mots, mot):
+    cle = code_hachage(mot)
+    if cle in dict_mots:
+        ajouter_mot_liste(dict_mots[cle], mot)
+    else:
+        dict_mots[cle] = [mot]
+```
+
+La liste `dict_mots[cle]` est modifiée en place par `ajouter_mot_liste`, il n’est donc pas nécessaire de la réaffecter. Testé : `’SAC’` et `’CAS’` se retrouvent dans la même liste `[’CAS’, ’SAC’]`.
+
+### Partie C
+
+!!! remarque "Attention"
+
+    Telle qu’elle est écrite, la fonction `est_present` ne respecte pas sa spécification (ligne 6 : `0` au lieu de `debut`, et `fin` traité comme un indice inclus), et la liste de l’exemple n’est pas triée. Une version correcte, avec `fin` exclu, est :
+
+```text
+def est_present(liste, mot, debut, fin):
+    if debut >= fin:
+        return False
+    milieu = (debut + fin) // 2
+    if liste[milieu] > mot:
+        return est_present(liste, mot, debut, milieu)
+    elif liste[milieu] < mot:
+        return est_present(liste, mot, milieu + 1, fin)
+    else:
+        return True
+```
+
+(Vérifiée sur 2000 tests aléatoires en la comparant à `mot in liste[debut:fin]`.)
+
+**Question 8.** Avec le code de l’énoncé :
+
+- premier appel : `debut = 0`, `fin = 5` ; `milieu = 2`, `’PYTHON’ > ’NSI’` : on cherche à gauche ;
+
+- deuxième appel : `debut = 0`, `fin = 1` ; `milieu = 0`, `’FONCTION’ < ’NSI’` : on cherche à droite ;
+
+- troisième appel : `debut = 1`, `fin = 1` ; `milieu = 1`, `liste[1]` vaut `’NSI’` : la fonction renvoie `True`.
+
+Les couples (`debut`, `fin`) successifs sont donc (0, 5), (0, 1) et (1, 1). On obtient les mêmes appels avec la liste triée `[’FONCTION’, ’NSI’, ’OBJET’, ’PYTHON’, ’RAM’]`.
+
+**Question 9.** À chaque étape, une seule comparaison avec le mot du milieu permet d’éliminer la moitié des mots restants (ceux qui sont du mauvais côté, puisque la liste est triée). La zone de recherche est divisée par deux à chaque appel, alors qu’une recherche simple n’élimine qu’un mot par comparaison et peut devoir examiner toute la liste.
+
+**Question 10.** Le nombre de comparaisons est de l’ordre de $\log_2(n)$ (complexité logarithmique) : c’est le nombre de fois qu’on peut diviser $n$ par 2 avant d’arriver à 1. Par exemple, une vingtaine de comparaisons suffit pour un million de mots.
+
+**Question 11.** On calcule la clé du mot : si elle n’est pas dans le dictionnaire, le mot est absent ; sinon on cherche le mot par dichotomie dans la liste associée.
+
+```text
+def mot_present(dict_mots, mot):
+    cle = code_hachage(mot)
+    if cle not in dict_mots:
+        return False
+    liste = dict_mots[cle]
+    return est_present(liste, mot, 0, len(liste))
+```
+
+Testé avec la version corrigée de `est_present` : tous les mots ajoutés sont trouvés, et `’ZZZ’`, `’ACS’` (même clé que `’SAC’`) ne le sont pas. (Avec le code de l’énoncé, qui considère `fin` comme inclus, il faudrait appeler `est_present(liste, mot, 0, len(liste) - 1)`.)
+
+<span id="sb-2025-CentresEtrangers-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Par exemple $3 \rightarrow 9 \rightarrow 1 \rightarrow 2 \rightarrow 4 \rightarrow 8$ : 8 a pour seuls diviseurs 1, 2 et 4, déjà utilisés, et aucun multiple entre 1 et 9, donc le chemin n’est pas prolongeable. Les chemins $3 \rightarrow 9 \rightarrow 1 \rightarrow 2 \rightarrow 8 \rightarrow 4$ et $3 \rightarrow 9 \rightarrow 1 \rightarrow 2 \rightarrow 6$ conviennent aussi (ce sont les trois seules possibilités, vérifié par programme).
+
+### Partie A : Modélisation du jeu par un graphe
+
+**Question 2.** `valeur` prend successivement les valeurs 1, 2, 3, 4, 5, 6, 7, 8 et 9 (`range(1, 10)`).
+
+**Question 3.** `jeu_9[0]` est le premier sommet créé : `jeu_9[0].valeur` vaut `1`.
+
+**Question 4.** On relie `self` au sommet `s` si `s` est un autre sommet que `self` (`s != self`, un entier n’est pas relié à lui-même) et si `s.valeur` divise `self.valeur`, c’est-à-dire si le reste de la division de `self.valeur` par `s.valeur` est nul.
+
+**Question 5.** (On lit `jeu_9[5].relier_diviseurs(jeu_9)`, la variable `jeu` n’existant qu’à l’intérieur de `creer_jeu`.) `jeu_9[5]` représente l’entier 6, dont les diviseurs (autres que lui-même) sont 1, 2 et 3. `jeu_9[5].diviseurs` contient donc la liste des trois objets `Sommet` représentant 1, 2 et 3, c’est-à-dire `[jeu_9[0], jeu_9[1], jeu_9[2]]`.
+
+**Question 6.** Au moment où on crée le sommet `valeur`, la liste `jeu` contient déjà tous les entiers plus petits, donc tous ses diviseurs ; on relie le nouveau sommet à ceux-ci (ce qui l’ajoute aussi dans leurs listes de multiples) :
+
+```text
+        sommet.relier_diviseurs(jeu)
+```
+
+**Question 7.**
+
+```text
+        return [sommet.valeur for sommet in self.diviseurs]
+```
+
+Testé : `jeu_9[7].lister_diviseurs()` renvoie `[1, 2, 4]`. Remarque : `jeu_9[1].lister_multiples()` renvoie `[4, 6, 8]` (les multiples de 2), et non `[4, 8]` comme indiqué dans l’énoncé.
+
+**Question 8.** Le sommet représentant 3 est `jeu_9[2]` ; son seul diviseur est 1 et ses multiples sont 6 et 9.
+
+```text
+l_div_3 = jeu_9[2].lister_diviseurs()
+l_mult_3 = jeu_9[2].lister_multiples()
+assert 1 in l_div_3
+assert 6 in l_mult_3
+assert 9 in l_mult_3
+```
+
+On peut ajouter `assert len(l_div_3) == 1` et `assert len(l_mult_3) == 2` pour vérifier qu’il n’y a pas de voisin en trop.
+
+### Partie B : Structure de file
+
+**Question 9.** C’est une précondition : on ne peut défiler que si la file n’est pas vide. Si on appelle `defiler` sur une file vide, le programme s’arrête avec une `AssertionError` au lieu de lire une case qui n’existe pas (`IndexError`) ou de rendre l’attribut `decalage` incohérent.
+
+**Question 10.** Les éléments présents sont ceux de la liste à partir de l’indice `decalage` :
+
+```text
+    def taille(self) :
+        """Renvoie le nombre d'éléments présents dans
+        la file"""
+        return len(self.donnees) - self.decalage
+```
+
+**Question 11.**
+
+```text
+f = File()
+f.enfiler(1)
+f.enfiler(2)
+f.enfiler(3)
+assert f.taille() == 3
+assert f.defiler() == 1
+assert f.defiler() == 2
+assert f.defiler() == 3
+assert f.est_vide()
+```
+
+### Partie C : Résolution du jeu
+
+**Question 12.**
+
+```text
+    while not f.est_vide():
+        chemin = f.defiler()
+        dernier = chemin[-1]
+        voisins = dernier.diviseurs + dernier.multiples
+        prolongeable = False
+        for voisin in voisins:
+            if voisin not in chemin:
+                prolongeable = True
+                f.enfiler(chemin + [voisin])
+```
+
+Testé : pour le jeu à 9 entiers on obtient bien 377 chemins non prolongeables, et pour 10 à 14 sommets les valeurs du tableau de l’énoncé (800, 925, 5279, 5935, 9896).
+
+**Question 13.**
+
+```text
+def valeurs_chemin(chemin):
+    valeurs = []
+    for sommet in chemin:
+        valeurs.append(sommet.valeur)
+    return valeurs
+```
+
+(ou en une ligne : `return [sommet.valeur for sommet in chemin]`).
+
+**Question 14.** (La fonction utilisée est `valeurs_chemin`, écrite à la question 13.)
+
+```text
+chemins = []
+for chemin in rechercher_chemins(jeu_9):
+    chemins.append(valeurs_chemin(chemin))
+```
+
+**Question 15.** On cherche d’abord la longueur maximale, puis on garde les chemins qui l’atteignent.
+
+```text
+def extraire_plus_longs_chemins(L_chemins):
+    longueur_max = 0
+    for chemin in L_chemins:
+        if len(chemin) > longueur_max:
+            longueur_max = len(chemin)
+    resultat = []
+    for chemin in L_chemins:
+        if len(chemin) == longueur_max:
+            resultat.append(chemin)
+    return resultat
+```
+
+La fonction renvoie toujours une liste de chemins : pour le premier exemple de l’énoncé, elle renvoie `[[1, 3, 6, 2, 4, 8]]` ; pour le second, `[[3, 1, 5], [4, 1, 7]]`. Pour le jeu à 9 entiers, on obtient 16 chemins de 8 nombres, par exemple $4, 8, 2, 6, 3, 9, 1, 5$.
+
+**Question 16.** Non. Le programme énumère *tous* les chemins non prolongeables et garde dans la file tous les chemins partiels, or leur nombre augmente très vite avec le nombre de sommets (de façon exponentielle) : d’après le tableau, il est multiplié par plus de 25 entre 9 et 14 sommets, et en poursuivant l’exécution on dépasse le million de chemins dès 20 sommets. Le temps de calcul et la mémoire nécessaires deviennent rapidement trop grands : le programme ne permet de résoudre le jeu que pour un petit nombre de sommets.
+
+## Corrigé — session 2025 — Asie, jour 1
+
+<span id="sb-2025-Asie-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-Asie-J1)
+
+<span id="sb-2025-Asie-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** La boucle s’exécute 10 fois : à chaque tour `x` diminue de 1 et `y` augmente de 1. Elle s’arrête quand `x` vaut 0. Après exécution : `x = 0` et `y = 20` (ce qui est cohérent avec `x + y` qui vaut 20 dans la suite de l’énoncé).
+
+**Question 2.** Le code source d’un programme Python est un texte : une suite de caractères (lettres, chiffres, espaces, retours à la ligne…) enregistrée dans un fichier. Ce texte peut donc être stocké dans une variable de type `str`, et c’est l’interpréteur qui lui donne un sens en l’exécutant.
+
+**Question 3.**
+
+- `programme3` **termine** : `x` prend les valeurs 10, 8, 6, 4, 2, 0 et la condition `x != 0` devient fausse.
+
+- `programme4` **ne termine pas** : `x` augmente (12, 14, …) et reste toujours strictement positif.
+
+- `programme5` **termine** : la condition `x < 0` est fausse dès le départ, le corps de la boucle n’est jamais exécuté.
+
+- `programme6` **ne termine pas** : `x` prend les valeurs 10, 6, 2, $-2$, $-6$… et ne vaut jamais 0.
+
+**Question 4.** `arret_essai1` exécute le programme puis renvoie `True`. Si le programme termine, elle renvoie bien `True` ; mais si le programme ne termine pas, `exec(programme)` ne rend jamais la main : `arret_essai1` ne termine pas non plus et ne renvoie jamais `False`. Elle ne répond donc pas au problème, puisque `arret` doit s’arrêter dans tous les cas.
+
+**Question 5.** L’algorithme de Boyer-Moore place le motif sous le texte et compare les caractères **de droite à gauche**, en partant de la fin du motif. En cas de différence, on ne décale pas le motif d’une seule position : grâce à une table calculée à l’avance sur le motif (position de la dernière occurrence de chaque caractère dans le motif), on le décale directement pour aligner le caractère du texte qui a provoqué l’échec avec sa dernière occurrence dans le motif, ou on saute au-delà de ce caractère s’il n’apparaît pas dans le motif. On évite ainsi beaucoup de comparaisons inutiles, surtout pour les longs motifs.
+
+**Question 6.** On teste toutes les positions possibles du mot `"while"` (5 caractères) :
+
+```text
+def arret_essai2(programme):
+    n = len(programme)
+    for i in range(n - 4):
+        if programme[i:i+5] == "while":
+            return False
+    return True
+```
+
+On peut aussi utiliser la fonction fournie : `return not recherche("while", programme)`.
+
+**Question 7.**
+
+- Le programme suivant ne contient pas `while`, donc `arret_essai2` renvoie `True`, et pourtant il ne s’arrête pas : la liste s’allonge à chaque tour, la boucle `for` ne finit jamais.
+
+  ```text
+  L = [0]
+  for x in L:
+      L.append(x + 1)
+  ```
+
+  (Une fonction récursive sans cas de base pose le même problème.)
+
+- `programme5` contient `while`, donc `arret_essai2` renvoie `False`, et pourtant il s’arrête (la boucle n’est jamais exécutée). De même pour `programme3`, ou pour un programme où `"while"` n’apparaît que dans un commentaire.
+
+**Question 8.**
+
+```text
+def terminaison_inverse(programme):
+    if arret(programme):
+        boucle_infinie()
+```
+
+Si `programme` termine, `arret` renvoie `True` et on part dans une boucle infinie ; sinon la fonction se termine immédiatement.
+
+**Question 9.** Exécuter `programme_paradoxal` revient à exécuter l’appel `terminaison_inverse(programme_paradoxal)`.
+
+- Si `programme_paradoxal` termine, alors `arret(programme_paradoxal)` vaut `True` et `terminaison_inverse` appelle `boucle_infinie()` : le programme paradoxal ne termine pas. Contradiction.
+
+- S’il ne termine pas, alors `arret(programme_paradoxal)` vaut `False` et `terminaison_inverse` se termine aussitôt : le programme paradoxal termine. Contradiction.
+
+Dans les deux cas on aboutit à une contradiction : le programme paradoxal ne peut ni terminer ni ne pas terminer.
+
+**Question 10.** La seule hypothèse faite est l’existence de la fonction `arret`. Elle mène à une contradiction, donc elle est fausse : il est impossible d’écrire une fonction `arret` qui décide, pour tout programme, s’il termine ou non. Le problème de l’arrêt est **indécidable** (résultat de Turing, 1936).
+
+**Question 11.** Non. Le raisonnement n’utilise rien de propre à Python : seulement le fait qu’un programme est une donnée (un texte) qu’on peut passer à un autre programme, et qu’on peut écrire un test et une boucle infinie. Il s’applique donc à tout langage de programmation (et à tout modèle de calcul équivalent aux machines de Turing) : c’est une limite fondamentale du calcul, pas une limitation du langage.
+
+<span id="sb-2025-Asie-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+### Partie A : Coder du texte
+
+**Question 1.** `txt` contient 10 caractères (S, I, X, l’espace, A, N, A, N, A, S), chacun codé sur un octet : la taille est de **10 octets**, soit $10 \times 8 =$ **80 bits**.
+
+**Question 2.** D’après la table : S = 53, I = 49, X = 58, espace (SP) = 20, A = 41, N = 4E. D’où :
+
+`53 49 58 20 41 4E 41 4E 41 53`
+
+### Partie B : Compression de Huffman
+
+**Question 3.**
+
+|       Symbole        |  S  |  I  |  X  | SP (espace) |  A  |  N  |
+|:--------------------:|:---:|:---:|:---:|:-----------:|:---:|:---:|
+| Nombre d’occurrences |  2  |  1  |  1  |      1      |  3  |  2  |
+
+**Question 4.** La somme des nombres d’occurrences ($2+1+1+1+3+2 = 10$) est le nombre total de caractères du texte, c’est-à-dire sa longueur (ici aussi sa taille en octets).
+
+**Question 5.**
+
+```text
+def occurrence(texte):
+    dico = {}
+    for lettre in texte:
+        if lettre in dico:
+            dico[lettre] = dico[lettre]+1
+        else:
+            dico[lettre] = 1
+    return dico
+```
+
+(Testé : on retrouve le dictionnaire de l’énoncé pour `"DEECDDEBFACCECCEDBAEE"`, et `{’S’: 2, ’I’: 1, ’X’: 1, ’ ’: 1, ’A’: 3, ’N’: 2}` pour `txt`.)
+
+**Question 6.** D’après la figure 2, l’arbre le plus prioritaire est celui de plus petit poids, le premier extrait est greffé à gauche, et un nouvel arbre est inséré avant les arbres de poids supérieur ou égal au sien. On range les symboles de même poids dans l’ordre de leur apparition dans le texte.
+
+- Étape 0 : I(1), X(1), SP(1), S(2), N(2), A(3).
+
+- Étape 1 : greffe de I et X (poids 2), insérée avant S : SP(1), \[I,X\](2), S(2), N(2), A(3).
+
+- Étape 2 : greffe de SP et \[I,X\] (poids 3), insérée avant A : S(2), N(2), \[SP,\[I,X\]\](3), A(3).
+
+- Étape 3 : greffe de S et N (poids 4) : \[SP,\[I,X\]\](3), A(3), \[S,N\](4).
+
+- Étape 4 : greffe de \[SP,\[I,X\]\] et A (poids 6) : \[S,N\](4), \[\[SP,\[I,X\]\],A\](6).
+
+- Étape 5 : greffe des deux derniers arbres : racine de poids 10.
+
+![](figures/fa44685720d56c23.svg){ .tikz loading=lazy }
+
+Comme plusieurs symboles ont le même nombre d’occurrences, d’autres ordres de départ donnent d’autres arbres, tout aussi corrects : ils conduisent tous à un texte codé de même longueur (25 bits, vérifié par programme sur tous les ordres possibles).
+
+**Question 7.** Le poids de la racine est la somme des poids de toutes les feuilles, c’est-à-dire le nombre total de caractères du texte : 10.
+
+**Question 8.** On utilise un parcours en profondeur (par exemple préfixe) depuis la racine, en mémorisant le chemin suivi : on ajoute 0 quand on descend à gauche, 1 quand on descend à droite, et quand on arrive sur une feuille, le chemin obtenu est le code de son symbole.
+
+**Question 9.** Avec l’arbre de la question 6 :
+
+| Symbole |  S  |  N  |  A  | SP  |  I   |  X   |
+|:-------:|:---:|:---:|:---:|:---:|:----:|:----:|
+|  Code   | 00  | 01  | 11  | 100 | 1010 | 1011 |
+
+**Question 10.** Les feuilles de l’arbre ne sont pas toutes à la même profondeur : les codes n’ont donc pas tous le même nombre de bits (ici de 2 à 4 bits). Les symboles les plus fréquents sont près de la racine et ont les codes les plus courts, les symboles rares ont les codes les plus longs.
+
+**Question 11.** On remplace chaque caractère de `SIX ANANAS` par son code :
+
+`00 1010 1011 100 11 01 11 01 11 00`
+
+soit `0010101011100110111011100`, c’est-à-dire 25 bits.
+
+**Question 12.** Le texte passe de 80 bits à 25 bits. Le taux de compression vaut
+
+$$\frac{80 - 25}{80} = \frac{55}{80} = 0{,}6875 \approx 69\ \%.$$
+
+Cette valeur est bien comprise entre 20 % et 90 % : l’assertion de l’introduction est vérifiée sur cet exemple (il faudrait toutefois aussi transmettre la table de codage pour pouvoir décoder).
+
+<span id="sb-2025-Asie-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+### Partie A
+
+!!! remarque "Attention"
+
+    Un nom comme `numero-licence` n’est pas un identifiant SQL valide (il est lu comme une soustraction). Dans les requêtes ci-dessous, les attributs sont écrits avec un tiret bas (`numero_licence`, `id_kimono`…) ; une réponse utilisant les noms de l’énoncé est évidemment correcte. Toutes les requêtes ont été testées avec sqlite3.
+
+**Question 1.** Un kimono est en cours de location lorsque la date de fin est la chaîne vide :
+
+```text
+SELECT id_kimono FROM location WHERE fin = '';
+```
+
+**Question 2.**
+
+```text
+SELECT COUNT(id_kimono) FROM kimono WHERE taille_kimono = 130;
+```
+
+(`COUNT(*)` convient aussi.)
+
+**Question 3.** On fait une jointure entre `adherent` et `location` et on ne garde que la location du kimono 42 qui n’est pas terminée :
+
+```text
+SELECT nom, prenom
+FROM adherent
+JOIN location ON adherent.numero_licence = location.numero_licence
+WHERE location.id_kimono = 42 AND location.fin = '';
+```
+
+**Question 4.**
+
+```text
+UPDATE adherent
+SET taille_adherent = taille_adherent + 10
+WHERE taille_adherent < 160;
+```
+
+**Question 5.** Le kimono 25 est peut-être référencé dans `location` (clé étrangère) : il faut d’abord supprimer ces locations, puis le kimono lui-même.
+
+```text
+DELETE FROM location WHERE id_kimono = 25;
+DELETE FROM kimono WHERE id_kimono = 25;
+```
+
+Dans l’ordre inverse, la seconde suppression serait refusée tant qu’une location fait référence au kimono 25.
+
+### Partie B
+
+**Question 6.** `’M12102021NIRRE01’` (M pour masculin, date 12/10/2021, NIRRE pour les cinq premières lettres de NIRRER, et 01 s’il n’y a pas d’homonyme).
+
+**Question 7.** Date de naissance : 23/09/1974 (adhérent de sexe masculin). Le nom de famille commence par MARTI : par exemple MARTIN ou MARTINEZ.
+
+**Question 8.** `’STEPHANIE’`
+
+**Question 9.** `tab_adherents[0][’numero-licence’]`
+
+**Question 10.**
+
+```text
+def nombre_adherents(table, annee):
+    compteur = 0
+    for adherent in table:
+        if adherent['annee'] == annee:
+            compteur = compteur + 1
+    return compteur
+```
+
+**Question 11.** On cherche d’abord la plus petite année de naissance, puis on garde tous les adhérents nés cette année-là. On part de `’2025’`, plus grande que toutes les années possibles.
+
+```text
+def adherent_plus_age(table):
+    annee_min = '2025'
+    for adherent in table:
+        if adherent['annee'] < annee_min:
+            annee_min = adherent['annee']
+    resultat = []
+    for adherent in table:
+        if adherent['annee'] == annee_min:
+            resultat.append(adherent)
+    return resultat
+```
+
+**Question 12.** On reconstruit les 14 premiers caractères attendus (sexe, date JJMMAAAA, cinq premières lettres du nom, déjà en majuscules dans la table) et on les compare au début du numéro de licence :
+
+```text
+def verification_licence(adherent):
+    attendu = adherent['sexe'] + adherent['jour'] + adherent['mois'] \
+              + adherent['annee'] + extraire(adherent['nom'], 0, 5)
+    numero = adherent['numero-licence']
+    return extraire(numero, 0, 14) == attendu
+```
+
+Les fonctions des questions 10 à 12 ont été testées sur les deux adhérentes de l’énoncé et sur quelques adhérents ajoutés (dont deux nés la même année la plus ancienne, et un numéro de licence volontairement faux).
+
+## Corrigé — session 2025 — Asie, jour 2
+
+<span id="sb-2025-Asie-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-Asie-J2)
+
+<span id="sb-2025-Asie-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A : Accès et modification des données**
+
+**Question 1.**
+
+```text
+        self.jour = jour
+        self.mois = mois
+        self.annee = annee
+```
+
+**Question 2.** `Date(1, 5, 2000)` représente le 1<sup>er</sup> mai 2000 (jour 1, mois 5, année 2000).
+
+**Question 3.** `d = Date(19, 6, 2024)`
+
+**Question 4.**
+
+```text
+    def get_annee(self):
+        return self.annee
+```
+
+**Question 5.**
+
+```text
+    def set_mois(self, mois):
+        self.mois = mois
+```
+
+**Question 6.** Février est le deuxième mois : il est à l’indice 1 de la liste.
+
+```text
+if self.est_bissextile():
+      self.nb_jours_par_mois[1] = 29
+```
+
+**Partie B : sur l’année de l’instance courante**
+
+**Question 7.**
+
+```text
+    def est_bissextile(self):
+        if self.annee % 400 == 0:
+            return True
+        if self.annee % 4 == 0 and self.annee % 100 != 0:
+            return True
+        return False
+```
+
+(Testé : 2000 et 2024 sont bissextiles, 1900, 2025 et 2100 ne le sont pas.) On peut aussi écrire en une ligne : `return (self.annee % 4 == 0 and self.annee % 100 != 0) or self.annee % 400 == 0`.
+
+**Question 8.** La méthode part de `nb_jours = 20` puis ajoute les mois précédents en remontant : `mois` vaut 1 (février, 28 jours, 2001 n’est pas bissextile) puis 0 (janvier, 31 jours). La console affiche `79` ($20 + 28 + 31$).
+
+**Question 9.**
+
+```text
+def nb_jours_restants(self):
+    j = 365
+    if self.est_bissextile():
+        j = 366
+    return j - self.nb_jours_passes()
+```
+
+**Partie C : entre deux dates**
+
+!!! remarque "Attention"
+
+    Pour exécuter `nb_jours_depuis`, il faut écrire `Date(1, 1, annee)` (avec une majuscule) et aligner le dernier `return` sur le `for`. Par ailleurs, la méthode est fausse quand `other` est plus tôt dans la même année que `self` (il faudrait alors renvoyer `self.nb_jours_passes() - other.nb_jours_passes()`). Ces défauts ne changent pas les résultats demandés ci-dessous.
+
+**Question 10.**
+
+```text
+>>> d1.nb_jours_depuis(d2)
+0
+>>> d1.nb_jours_depuis(d3)
+-1
+>>> d1.nb_jours_depuis(d4)
+-1
+>>> d1.nb_jours_depuis(d5)
+731
+```
+
+- `d2` est la même date que `d1` : 0.
+
+- `d3` (15 juillet 2024) est postérieure à `d1` dans la même année : $-1$.
+
+- `d4` est dans une année postérieure : $-1$.
+
+- `d5` (15 juin 2022) : `d1.nb_jours_passes()` $= 31+29+31+30+31+15 = 167$, `d5.nb_jours_restants()` $= 365 - 166 = 199$, puis on ajoute l’année 2023 (365 jours) : $167 + 199 + 365 = 731$ (deux ans, dont le 29 février 2024).
+
+**Question 11.** On compare la date à celle du 1<sup>er</sup> janvier 1970 :
+
+```text
+def timestamp(self):
+    d = Date(1, 1, 1970)
+    return self.nb_jours_depuis(d) * 24 * 3600
+```
+
+Pour `Date(1, 1, 2024)` on obtient `1704067200`, qui est le timestamp du 1<sup>er</sup> janvier 2024 à minuit en temps universel (UTC) ; la valeur 1704063600 de l’énoncé correspond à minuit à l’heure de Paris (UTC+1), une heure plus tôt.
+
+<span id="sb-2025-Asie-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** C’est l’**ordonnanceur** (*scheduler*) du système d’exploitation.
+
+**Question 2.** Un processus peut être **prêt** (il attend que le processeur lui soit attribué), **élu** (il est en cours d’exécution sur le processeur) ou **bloqué** (il attend une ressource, par exemple la fin d’une entrée-sortie). On ajoute parfois les états « nouveau » (en cours de création) et « terminé ».
+
+**Question 3.** Proposition 2 : une **file**. Parmi les processus de même priorité, le premier arrivé doit être le premier servi (FIFO), ce qui est équitable : aucun processus n’est doublé par un processus arrivé après lui.
+
+**Question 4.**
+
+```text
+class Processus:
+    def __init__(self, PID, priorite, temps_CPU):
+        self.priorite = priorite
+        self.PID = PID
+        self.temps_utilisation = 0
+        self.temps_CPU = temps_CPU
+```
+
+**Question 5.** Dans la simulation de l’énoncé, un processus est ajouté au début de sa file et c’est le dernier élément de la file qui est élu.
+
+```text
+Cycle 1: CPU=P1  liste_files=[[P3, P2], [], []]
+Cycle 2: CPU=P2  liste_files=[[P3], [P1], []]
+Cycle 3: CPU=P3  liste_files=[[], [P2, P1], []]
+Cycle 4: CPU=P3  liste_files=[[], [P2, P1], []]
+Cycle 5: CPU=P1  liste_files=[[], [P2], [P3]]
+```
+
+- Cycle 3 : P2 est interrompu (P3 de même priorité 0 attend), passe en priorité 1 et rejoint P1 dans la deuxième file ; P3 est élu.
+
+- Cycle 4 : seuls des processus de priorité 1 attendent, moins prioritaires que P3 (priorité 0) : P3 continue, sa priorité passe à 1. Les files ne changent pas.
+
+- Cycle 5 : P2 et P1 ont la même priorité 1 que P3 : P3 est retiré, passe en priorité 2 et va dans la troisième file ; le plus ancien de la file de priorité 1, P1, est élu.
+
+**Question 6.** À chaque fois qu’il s’exécute, le processus long voit sa valeur de priorité augmenter de 1 : au bout de quelques cycles elle vaut 4, puis éventuellement davantage, et elle ne diminue jamais. Or de nouveaux processus courts arrivent sans cesse avec la priorité 0 et occupent les files de priorité 0 à 3 : il y a toujours un processus plus prioritaire que le processus long qui attend. Il n’est donc plus jamais élu : c’est un phénomène de **famine**. (Une simulation avec un processus de durée 1000 et des processus courts renouvelés le confirme : il reste bloqué en priorité 4 après seulement 4 unités de temps d’exécution.)
+
+**Question 7.** Pendant qu’il attend, le `temps_d_attente` du processus long augmente à chaque cycle. Dès qu’il dépasse `Max_Temps`, sa priorité est relevée ; en attendant assez longtemps, elle redevient la meilleure possible (0) et le processus finit par être élu. Chaque fois qu’il est élu, son temps d’utilisation augmente : il finit donc par atteindre 1000 et le processus termine. Plus aucun processus ne peut attendre indéfiniment.
+
+**Question 8.** Les files sont rangées par priorité croissante : la première file non vide donne la meilleure priorité, qui est son indice.
+
+```text
+def meilleur_priorite(liste_files):
+    for i in range(len(liste_files)):
+        if len(liste_files[i]) > 0:
+            return i
+    return None
+```
+
+Sur l’exemple `[[], [p2], [p3, p1]]`, la fonction renvoie bien 1.
+
+**Question 9.** On prend le plus ancien processus de la première file non vide (le dernier de la liste, comme dans la simulation de la question 5) :
+
+```text
+def prioritaire(liste_files):
+    i = meilleur_priorite(liste_files)
+    if i is None:
+        return None
+    return liste_files[i].pop()
+```
+
+**Question 10.** On convient que `gerer` renvoie le processus en cours d’exécution à la fin du cycle (`None` s’il n’y en a pas) et que `p` vaut `None` si aucun processus n’est en cours. On utilise une fonction auxiliaire qui place un processus au début de la file correspondant à sa priorité (en créant la file si besoin).
+
+```text
+def ajouter(p, liste_files):
+    while len(liste_files) <= p.priorite:
+        liste_files.append([])
+    liste_files[p.priorite].insert(0, p)
+
+def gerer(p, liste_files):
+    if p is None:
+        # aucun processus en cours : on en élit un (s'il y en a)
+        return prioritaire(liste_files)
+    if p.temps_utilisation == p.temps_CPU:
+        # processus terminé : on le retire du processeur
+        return None
+    p.temps_utilisation = p.temps_utilisation + 1
+    meilleure = meilleur_priorite(liste_files)
+    ancienne_priorite = p.priorite
+    p.priorite = p.priorite + 1
+    if meilleure is not None and meilleure <= ancienne_priorite:
+        # un processus au moins aussi prioritaire attend
+        ajouter(p, liste_files)
+        return prioritaire(liste_files)
+    return p
+```
+
+En appelant `gerer` à chaque cycle à partir de `CPU = None` et `liste_files = [[P3, P2, P1], [], []]`, on retrouve exactement la simulation de la question 5.
+
+\forestset{
+  interne/.style={draw, rectangle, font=, inner sep=2pt},
+  feuille/.style={draw, circle, inner sep=0pt, minimum size=4.2mm, font=},
+  non/.style={edge label={node[midway,above left=-1pt,font=]{Non}}},
+  oui/.style={edge label={node[midway,above right=-1pt,font=]{Oui}}},
+  eN/.style={edge label={node[midway,left=-1pt,font=]{N}}},
+  eO/.style={edge label={node[midway,right=-1pt,font=]{O}}},
+}
+
+<span id="sb-2025-Asie-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.**
+
+```text
+SELECT nom_patient, prenom FROM Patient WHERE age > 60;
+```
+
+(Sur les données de l’énoncé : Woods Caroll.)
+
+**Question 2.** Les symptômes sont dans la table `Symptome` :
+
+```text
+UPDATE Symptome SET toux = 'Non' WHERE nom_patient = 'Heartman';
+```
+
+**Question 3.** On joint `Diagnostic` et `Symptome` sur le nom du patient :
+
+```text
+SELECT COUNT(*)
+FROM Diagnostic
+JOIN Symptome ON Diagnostic.nom_patient = Symptome.nom_patient
+WHERE Diagnostic.nom_maladie = 'Covid-19' AND Symptome.toux = 'Oui';
+```
+
+**Question 4.** (On lit `INSERT INTO Patient`, la table s’appelant `Patient`.) L’attribut `nom_patient` est la clé primaire de `Patient`, et la valeur `’Douglas’` y figure déjà (Bob Douglas). Deux enregistrements ne peuvent pas avoir la même clé primaire : la contrainte d’unicité est violée et l’insertion est refusée (sqlite3 : « UNIQUE constraint failed: Patient.nom_patient »).
+
+**Question 5.** Le nom de famille ne permet pas d’identifier un patient. On peut prendre comme clé primaire de `Patient` le numéro de sécurité sociale `numero_secu`, propre à chaque personne, et remplacer dans `Symptome` et `Diagnostic` l’attribut `nom_patient` par `numero_secu` (clé primaire et clé étrangère vers `Patient`) :
+
+`Patient(``numero_secu``, nom_patient, prenom, age)`
+
+`Symptome(``#numero_secu``, toux, fievre, nausee, anosmie)`
+
+`Diagnostic(``#numero_secu``, #nom_maladie)`
+
+On peut aussi accepter : ajouter à `Patient` un identifiant entier unique `id_patient` servant de clé primaire (et de clé étrangère dans les autres tables).
+
+**Partie B**
+
+**Question 6.** Toux : oui (à droite), fièvre : oui (à droite), nausée : non (à gauche), anosmie : non (à gauche) : on arrive sur une feuille $+$. Le diagnostic est **positif**.
+
+**Question 7.** L’assertion vérifie que le nœud n’est pas une feuille : seul un nœud interne porte un symptôme. Si on appelle `symptome` sur une feuille, le programme s’arrête avec une erreur `AssertionError` au lieu de renvoyer un diagnostic comme s’il s’agissait d’un symptôme.
+
+**Question 8.** Attribut : `valeur` (ou `gauche`, `droit`). Méthode : `est_feuille` (ou `symptome`, `diagnostic`).
+
+**Question 9.** (Le dictionnaire `patient` donné en exemple est celui du patient de la question 6.)
+
+```text
+def applique(arbre, patient):
+    if arbre.est_feuille():
+        return arbre.diagnostic()
+    else:
+        if patient[arbre.symptome()]:
+            return applique(arbre.droit, patient)
+        else:
+            return applique(arbre.gauche, patient)
+```
+
+Testé sur l’arbre de la figure 1 : on retrouve le diagnostic négatif de l’exemple de l’énoncé et le diagnostic positif de la question 6.
+
+**Question 10.** L’arbre est complet sur 5 niveaux : $1 + 2 + 4 + 8 + 16 = 31$ nœuds (15 nœuds internes et 16 feuilles).
+
+**Question 11.** On applique la règle en partant du bas. Parmi les huit nœuds `anosmie`, six ont deux feuilles identiques et sont remplacés par une feuille ; puis, sous « toux oui, fièvre oui », le nœud `nausee` a maintenant deux feuilles $+$ et est remplacé à son tour par $+$. Aucune autre réduction n’est possible. On obtient un arbre de taille 17 :
+
+\begin{forest}
+for tree={s sep=2mm, l sep=7mm, anchor=north}
+[toux, interne
+  [fievre, interne, non
+    [nausee, interne, non
+      [anosmie, interne, non [$-$, feuille, eN] [$+$, feuille, eO]]
+      [$-$, feuille, oui]]
+    [nausee, interne, oui
+      [$+$, feuille, non]
+      [$-$, feuille, oui]]]
+  [fievre, interne, oui
+    [nausee, interne, non
+      [$+$, feuille, non]
+      [anosmie, interne, oui [$-$, feuille, eN] [$+$, feuille, eO]]]
+    [$+$, feuille, oui]]]
+\end{forest}
+
+(Vérifié par programme : l’arbre réduit donne le même diagnostic que l’arbre de départ pour les 16 combinaisons de symptômes.)
+
+**Question 12.** On réduit d’abord les deux sous-arbres, puis on teste le nœud lui-même (en utilisant l’attribut `droit` de la classe `Noeud`) :
+
+```text
+def reduire(self):
+    """fonction récursive qui réduit la taille d'un arbre de
+    décision sans changer les décisions prises"""
+    if self.est_feuille():
+        return
+    self.gauche.reduire()
+    self.droit.reduire()
+    if self.gauche.est_feuille() and self.droit.est_feuille() \
+       and self.gauche.valeur == self.droit.valeur :
+        self.valeur = self.gauche.valeur
+        self.gauche = None
+        self.droit = None
+```
+
+!!! remarque "Attention"
+
+    La dernière ligne de l’énoncé est `self.droite = ...` : il faut écrire `self.droit = None`, sinon le nœud n’est jamais reconnu comme une feuille et la réduction ne remonte pas dans l’arbre.
+
+**Partie C**
+
+**Question 13.**
+
+```text
+def verifie(num_secu):
+    n = num_secu // 100
+    k = num_secu % 100
+    return (n + k) % 97 == 0
+```
+
+Les quatre numéros de l’exercice sont bien formés ; en changeant le dernier chiffre de 207053523800187, la fonction renvoie `False`.
+
+**Question 14.** Il faut que $n + k$ soit un multiple de 97. Si $r$ est le reste de la division de $n$ par 97, il suffit d’ajouter $97 - r$ :
+
+```text
+def cle(n):
+    return 97 - n % 97
+```
+
+Par exemple, `cle(2070535238001)` renvoie 87, la clé de l’énoncé. La clé obtenue est comprise entre 1 et 97, donc s’écrit bien sur deux chiffres.
+
+## Corrigé — session 2025 — Polynésie, jour 1
+
+<span id="sb-2025-Polynesie-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-Polynesie-J1)
+
+<span id="sb-2025-Polynesie-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** $R_1$ est directement relié à $R_2$, $R_4$ et $R_5$ (aucun routeur traversé) ; $R_6$ n’est relié qu’à $R_5$ et $R_4$ :
+
+<table>
+<thead>
+<tr>
+<th colspan="3" style="text-align: left;">Table de routage <span class="math inline"><em>R</em><sub>1</sub></span> (RIP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">destination</td>
+<td style="text-align: center;">prochain saut</td>
+<td style="text-align: center;">distance</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>2</sub></span></td>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>2</sub></span></td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>3</sub></span></td>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>2</sub></span></td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>4</sub></span></td>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>4</sub></span></td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>5</sub></span></td>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>5</sub></span></td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>6</sub></span></td>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>5</sub></span></td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+
+(Pour $R_3$, le prochain saut $R_4$ convient aussi, avec la même distance 1.)
+
+**Question 2.** La requête suit la route $LAN_1 \to R_1 \to R_5 \to R_6 \to$ Internet : un seul routeur intermédiaire ($R_5$) entre $R_1$ et $R_6$.
+
+**Question 3.** Les coûts valent 100 pour 1 Mbps, 10 pour 10 Mbps et 1 pour 100 Mbps. Les liaisons à 1 Mbps sont très coûteuses : les meilleurs chemins passent par $R_2$ puis par les liaisons à 100 Mbps.
+
+<table>
+<thead>
+<tr>
+<th colspan="4" style="text-align: left;">Table de routage <span class="math inline"><em>R</em><sub>1</sub></span> (OSPF)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">destination</td>
+<td style="text-align: center;">prochain saut</td>
+<td style="text-align: center;">distance</td>
+<td style="text-align: left;">chemin (détail)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>2</sub></span></td>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>2</sub></span></td>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;"><span class="math inline"><em>R</em><sub>1</sub><em>R</em><sub>2</sub></span> : 10</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>3</sub></span></td>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>2</sub></span></td>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;"><span class="math inline"><em>R</em><sub>1</sub><em>R</em><sub>2</sub><em>R</em><sub>3</sub></span> : <span class="math inline">10 + 1</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>4</sub></span></td>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>2</sub></span></td>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;"><span class="math inline"><em>R</em><sub>1</sub><em>R</em><sub>2</sub><em>R</em><sub>3</sub><em>R</em><sub>4</sub></span> : <span class="math inline">10 + 1 + 1</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>5</sub></span></td>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>2</sub></span></td>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;"><span class="math inline"><em>R</em><sub>1</sub><em>R</em><sub>2</sub><em>R</em><sub>3</sub><em>R</em><sub>4</sub><em>R</em><sub>5</sub></span> : <span class="math inline">10 + 1 + 1 + 1</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>6</sub></span></td>
+<td style="text-align: center;"><span class="math inline"><em>R</em><sub>2</sub></span></td>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;"><span class="math inline"><em>R</em><sub>1</sub><em>R</em><sub>2</sub><em>R</em><sub>3</sub><em>R</em><sub>4</sub><em>R</em><sub>5</sub><em>R</em><sub>6</sub></span> : <span class="math inline">10 + 1 + 1 + 1 + 1</span></td>
+</tr>
+</tbody>
+</table>
+
+(Par exemple, $R_1R_4$ direct coûte 100 et $R_1R_2R_4$ coûte 20, plus que 12.)
+
+**Question 4.** $LAN_1 \to R_1 \to R_2 \to R_3 \to R_4 \to R_5 \to R_6 \to$ Internet (coût 14).
+
+**Question 5.** Sans $R_2$, $R_1$ ne peut sortir que par une liaison à 1 Mbps (coût 100), vers $R_4$ ou vers $R_5$. La nouvelle route est $LAN_1 \to R_1 \to R_5 \to R_6 \to$ Internet, de distance $100 + 1 = 101$ (le chemin $R_1R_4R_5R_6$ coûte 102).
+
+**Partie B**
+
+**Question 6.** $168 = (10101000)_2$, $1 = (00000001)_2$, $100 = (01100100)_2$ :
+
+|   machine (binaire)   | 11000000 | 10101000 | 00000001 | 01100100 |
+|:---------------------:|:--------:|:--------:|:--------:|:--------:|
+|   masque (binaire)    | 11111111 | 11000000 | 00000000 | 00000000 |
+|   réseau (binaire)    | 11000000 | 10000000 | 00000000 | 00000000 |
+| réseau (déc. pointée) |   192    |   128    |    0     |    0     |
+
+L’adresse du réseau est `192.128.0.0`.
+
+**Question 7.**
+
+|     réseau (binaire)     | 11000000 | 10000000 | 00000000 | 00000000 |
+|:------------------------:|:--------:|:--------:|:--------:|:--------:|
+|     masque (binaire)     | 11111111 | 11000000 | 00000000 | 00000000 |
+|   complément du masque   | 00000000 | 00111111 | 11111111 | 11111111 |
+|   broadcast (binaire)    | 11000000 | 10111111 | 11111111 | 11111111 |
+| broadcast (déc. pointée) |   192    |   191    |   255    |   255    |
+
+L’adresse de broadcast est `192.191.255.255`.
+
+**Question 8.** Le masque `255.255.0.0` garde les deux premiers octets :
+
+- adresse du réseau : `172.16.0.0` ;
+
+- adresse de broadcast : `172.16.255.255` ;
+
+- il reste 16 bits pour numéroter les machines, soit $2^{16} = 65\,536$ adresses, moins l’adresse du réseau et celle de broadcast : $65\,534$ adresses de machines. La passerelle `172.16.255.254` en occupe déjà une : le serveur peut donc distribuer $65\,533$ adresses.
+
+*Remarque : l’énoncé ne précise pas s’il faut décompter la passerelle ; la réponse $65\,534$ est aussi acceptable si on ne la retire pas.*
+
+**Question 9.**
+
+```text
+            tmp.append(ip[i] & crible[i])
+        return ".".join([str(x) for x in tmp])
+```
+
+`join` attend des chaînes de caractères : il faut convertir les entiers avec `str`. On obtient bien `’192.128.0.0’` pour l’exemple.
+
+**Question 10.** On ajoute 1 au dernier octet ; s’il atteint 256, il repasse à 0 et on propage une retenue sur l’octet précédent. Les octets sont traités de droite à gauche, donc chaque nouvel octet est placé *devant* la liste :
+
+```text
+            valeur, retenue = somme % 256, somme // 256
+            liste_suivante = [str(valeur)] + liste_suivante
+```
+
+Les deux exemples du docstring donnent bien `’192.168.1.101’` et `’192.168.2.0’`.
+
+<span id="sb-2025-Polynesie-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** État de départ : ![](figures/e31edb45bcf1252f.svg){ .tikz .tikz-inline loading=lazy }. On peut jouer :
+
+- la case 1 (toujours jouable) : on y pose un pion, d’où ![](figures/79c8d6b793ea58bd.svg){ .tikz .tikz-inline loading=lazy } ;
+
+- la case 3, qui suit la première case remplie (la case 2) : on enlève son pion, d’où ![](figures/fd7a583b8e29f10a.svg){ .tikz .tikz-inline loading=lazy }.
+
+**Question 2.**
+
+```text
+def initialiser(n):
+    tab = []
+    for i in range(n):
+        tab.append(False)
+    return tab
+```
+
+**Question 3.**
+
+```text
+def victoire(tab):
+    for etat_case in tab:
+        if etat_case == False:
+            return False
+    return True
+```
+
+**Question 4.**
+
+```text
+def indice_premiere_case_occupee(tab):
+    for i in range(len(tab)):
+        if tab[i]:
+            return i
+    return None
+```
+
+**Question 5.** La case d’indice 0 est toujours jouable ; une autre case n’est jouable que si le baguenaudier n’est ni vide ni rempli et si elle suit la première case remplie :
+
+```text
+def coup_valide(tab, case):
+    if case < 0 or case >= len(tab):
+        return False
+    if case == 0:
+        return True
+    premiere = indice_premiere_case_occupee(tab)
+    if premiere is None or victoire(tab):
+        return False
+    return case == premiere + 1
+```
+
+Sur la situation de la figure 1, seules les cases d’indices 0 et 3 (cases 1 et 4) sont jouables. On peut aussi accepter une version sans le test `victoire(tab)` : il ne change le résultat que pour un baguenaudier entièrement rempli.
+
+**Question 6.**
+
+```text
+def changer_case(tab, case):
+    if coup_valide(tab, case):
+        tab[case] = not tab[case]
+    return tab
+```
+
+Les trois exemples de l’énoncé sont vérifiés.
+
+**Question 7.**
+
+```text
+        print('Vider case ' + str(n))
+```
+
+**Question 8.** `vider(3)` appelle `vider(1)`, affiche « Vider case 3 », appelle `remplir(1)` puis `vider(2)` (qui appelle `vider(0)`, affiche « Vider case 2 », appelle `remplir(0)` et `vider(1)`). Affichage :
+
+```text
+Vider case 1
+Vider case 3
+Remplir case 1
+Vider case 2
+Vider case 1
+```
+
+**Question 9.** Pour remplir $n$ cases : on remplit les $n-1$ premières, on vide les $n-2$ premières (la case $n-1$ reste remplie et est la première remplie), on remplit la case $n$, puis on remplit à nouveau les $n-2$ premières.
+
+```text
+def remplir(n):
+    if n == 1:
+        print('Remplir case 1')
+    elif n > 1:
+        remplir(n-1)
+        vider(n-2)
+        print('Remplir case ' + str(n))
+        remplir(n-2)
+```
+
+En simulant les coups affichés, `remplir(3)` et `remplir(4)` redonnent exactement les suites d’états des figures 2 et 3, et chaque coup est valide.
+
+**Question 10.** Non, ce code n’est pas adapté.
+
+- Le nombre de coups double environ à chaque case ajoutée (1, 2, 5, 10, 21, 42… coups pour $n = 1, 2, 3\ldots$, de l’ordre de $2^{n+1}/3$) : pour 2000 cases, il faudrait de l’ordre de $10^{600}$ affichages, ce qui ne se terminerait jamais en pratique.
+
+- De plus, `vider(2000)` commence par une chaîne de 1000 appels imbriqués (`vider(1998)`, `vider(1996)`…) : la limite de récursion de Python (1000 par défaut) est dépassée et le programme s’arrête sur une `RecursionError`.
+
+<span id="sb-2025-Polynesie-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** `gen_mdp(12, True, True, False)` (toute longueur supérieure ou égale à 8 convient).
+
+**Question 2.** D’après la table ASCII, les minuscules ont les codes 97 à 122, les majuscules 65 à 90, et les caractères spéciaux encadrés les codes 33 à 47 et 58 à 64 :
+
+```text
+    minuscules = [chr(i) for i in range(97, 123)]
+    majuscules = [chr(i) for i in range(65, 91)]
+    caracteres_speciaux = [chr(i) for i in range(33, 48)] \
+                          + [chr(i) for i in range(58, 65)]
+```
+
+**Question 3.**
+
+```text
+    if cont_min:
+        jeu_caracteres = jeu_caracteres + minuscules
+    if cont_maj:
+        jeu_caracteres = jeu_caracteres + majuscules
+    if cont_spe:
+        jeu_caracteres = jeu_caracteres + caracteres_speciaux
+```
+
+**Question 4.** On tire un indice au hasard entre 0 et `n - 1` :
+
+```text
+        mot_de_passe = mot_de_passe + jeu_caracteres[randint(0, n - 1)]
+```
+
+**Question 5.** Avec `gen_mdp(12, True, False, True)`, chaque caractère est tiré au hasard dans l’ensemble des minuscules et des caractères spéciaux. Rien n’oblige le mot de passe obtenu à contenir au moins un caractère de chaque catégorie : il peut, par hasard, n’être formé que de minuscules (ou que de caractères spéciaux), ce que le site refusera.
+
+**Partie B**
+
+**Question 6.** L’attribut `mot_de_passe` est la clé primaire de la table `compte` : deux enregistrements ne peuvent pas avoir la même valeur pour cet attribut. Le SGBD refuserait donc l’insertion d’un second compte avec un mot de passe déjà présent.
+
+**Question 7.**
+
+```text
+SELECT url FROM site;
+```
+
+**Question 8.**
+
+```text
+UPDATE compte
+SET mot_de_passe = 'yhTS?d@UTJe'
+WHERE mot_de_passe = '@rDfohpj!&';
+```
+
+**Question 9.** Un mot de passe non renouvelé depuis plus d’un an au 20 mars 2025 a une date de renouvellement antérieure au 20 mars 2024 :
+
+```text
+SELECT DISTINCT id_site
+FROM compte
+WHERE renouvellement < '2024-03-20';
+```
+
+**Question 10.** Avec le format AAAA-MM-JJ, l’ordre lexicographique des chaînes est le même que l’ordre chronologique des dates (on compare d’abord l’année, puis le mois, puis le jour). Ce n’est pas le cas avec JJ-MM-AAAA : par exemple `’02-01-2025’` \< `’15-06-2020’` alors que le 2 janvier 2025 est postérieur au 15 juin 2020. Les comparaisons et les tris sur `renouvellement` sont donc corrects.
+
+**Question 11.**
+
+```text
+SELECT compte.utilisateur, compte.mot_de_passe
+FROM compte
+JOIN site ON site.id = compte.id_site
+WHERE site.nom_site = 'Votremailp'
+ORDER BY compte.renouvellement;
+```
+
+**Question 12.** Les informations d’un site (nom, URL) ne sont stockées qu’une seule fois, même si Alice y a plusieurs comptes : on évite la redondance, et un changement d’URL se fait en modifiant une seule ligne, sans risque d’incohérence entre plusieurs copies.
+
+**Partie C**
+
+**Question 13.** Depuis le répertoire `Documents`, on remonte dans `home` avec `..` :
+
+```text
+chiffrement('gestionnaire.db', '../Perso/secret.db', '../Perso/cle')
+```
+
+(Les chemins absolus `’/home/Documents/gestionnaire.db’`, `’/home/Perso/secret.db’` et `’/home/Perso/cle’` conviennent aussi.)
+
+**Question 14.** $\texttt{A3} = 1010\,0011$ et $\texttt{59} = 0101\,1001$, donc $\texttt{A3}~\text{XOR}~\texttt{59} = 1111\,1010$, soit **FA** en hexadécimal.
+
+**Question 15.** On examine les quatre cas possibles :
+
+| `a` | `b` | `a XOR b` | `(a XOR b) XOR b` |
+|:---:|:---:|:---------:|:-----------------:|
+|  0  |  0  |     0     |         0         |
+|  0  |  1  |     1     |         0         |
+|  1  |  0  |     1     |         1         |
+|  1  |  1  |     0     |         1         |
+
+La dernière colonne est égale à la colonne `a` : $(a \text{ XOR } b) \text{ XOR } b = a$.
+
+**Question 16.** Le chiffrement est **symétrique** : la même clé sert à chiffrer et à déchiffrer. D’après la question 15, appliquer à nouveau le XOR avec la clé au fichier chiffré redonne le fichier d’origine (il suffit d’appeler `chiffrement` sur `secret.db` avec la même clé).
+
+**Question 17.** Les droits `-rw-r--r--` donnent le droit de lecture au groupe `eleves` et à tous les autres utilisateurs : n’importe qui sur la machine peut copier `secret.db` et tenter de le déchiffrer. Alice doit retirer ces droits avec `chmod 600 secret.db` (ou `chmod go-r secret.db`), pour obtenir `-rw-------`. Elle doit surtout protéger de la même façon le fichier `cle` : si un autre utilisateur peut le lire, il déchiffre le fichier immédiatement.
+
+**Partie D**
+
+**Question 18.**
+
+- P1 : respectée. Le mot de passe est la clé primaire de `compte` : deux comptes ne peuvent pas avoir le même mot de passe.
+
+- P2 : partiellement respectée. `gen_mdp` produit des mots de passe aléatoires de la longueur voulue, avec minuscules, majuscules et caractères spéciaux, mais jamais de chiffres, et sans garantir la présence de chaque catégorie (question 5).
+
+- P3 : à surveiller. Alice ne communique pas ses mots de passe, mais tant que les droits du fichier chiffré (et de la clé) laissent les autres utilisateurs le lire, ses mots de passe sont exposés ; une fois les droits corrigés, la pratique est respectée.
+
+- P4 : respectée. Alice construit justement un gestionnaire de mots de passe, qui les mémorise dans une base et les génère aléatoirement.
+
+## Corrigé — session 2025 — Polynésie, jour 2
+
+<span id="sb-2025-Polynesie-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-Polynesie-J2)
+
+<span id="sb-2025-Polynesie-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A : La classe `Carte`**
+
+**Question 1.**
+
+```text
+class Carte:
+    def __init__(self, valeur):
+        self.valeur = valeur
+        self.TdB = self.calcul_TdB()
+```
+
+**Question 2.** Les règles se cumulent : on additionne les têtes de bœuf de chaque règle vérifiée, et on en met une seule si aucune règle ne s’applique.
+
+```text
+    def calcul_TdB(self):
+        tdb = 0
+        if self.valeur % 11 == 0:
+            tdb = tdb + 5
+        if self.valeur % 10 == 0:
+            tdb = tdb + 3
+        if self.valeur % 10 == 5:
+            tdb = tdb + 2
+        if tdb == 0:
+            tdb = 1
+        return tdb
+```
+
+On obtient bien 7 pour la carte 55, et par exemple 5 pour 22, 3 pour 100, 2 pour 15 et 1 pour 7.
+
+**Question 3.**
+
+```text
+    def est_superieure_a(self, autre):
+        return self.valeur > autre.valeur
+```
+
+**Partie B : La classe `Paquet`**
+
+**Question 4.**
+
+```text
+        for carte in self.contenu:
+            print(carte.valeur)
+```
+
+```text
+        self.contenu.append(carte)
+```
+
+**Question 5.**
+
+```text
+    def nombre_TdB(self):
+        total = 0
+        for carte in self.contenu:
+            total = total + carte.TdB
+        return total
+```
+
+**Question 6.** On fait 10 tours ; à chaque tour, chaque joueur reçoit la première carte restante du paquet, qui en est retirée avec `pop(0)` :
+
+```text
+    def distribuer(self, nbr):
+        paquets = [Paquet([]) for i in range(nbr)]
+        for tour in range(10):
+            for j in range(nbr):
+                carte = self.contenu.pop(0)
+                paquets[j].ajouter_carte(carte)
+        return paquets
+```
+
+Avec 2 joueurs, chacun reçoit 10 cartes et il en reste 84 dans le paquet initial.
+
+**Partie C : La classe `Joueur`**
+
+**Question 7.** `J1 = Joueur("Joueur 1", L[0])`
+
+**Question 8.**
+
+```text
+jeu = [Carte(i) for i in range(1, 105)]
+```
+
+```text
+jeu_initial = Paquet(jeu)
+```
+
+```text
+distri = jeu_initial.distribuer(2)
+```
+
+<span id="sb-2025-Polynesie-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.**
+
+```text
+SELECT nom
+FROM champignon
+WHERE lamelle = 'oui' AND couleur = 'orange';
+```
+
+**Question 2.** Un champignon sans pied a un pied de longueur 0, et la taille 15 doit être comprise entre la taille minimale et la taille maximale du chapeau :
+
+```text
+SELECT nom
+FROM champignon
+WHERE pied_min = 0 AND pied_max = 0
+  AND chapeau_min <= 15 AND chapeau_max >= 15;
+```
+
+**Question 3.** C’est l’attribut `id_ordre`.
+
+**Question 4.**
+
+```text
+SELECT champignon.nom
+FROM champignon
+JOIN ordre ON ordre.id = champignon.id_ordre
+WHERE ordre.classe = 'agaricomycètes';
+```
+
+**Question 5.** L’ordre des amanitales a l’identifiant 4 :
+
+```text
+INSERT INTO champignon (id, nom, id_ordre, lamelle, couleur,
+                        chapeau_min, chapeau_max, pied_min, pied_max)
+VALUES (56, 'amanite solitaire', 4, 'oui', 'blanc', 6, 20, 4, 10);
+```
+
+(Sans la liste des attributs, il faut donner les valeurs dans l’ordre des colonnes de la table.)
+
+**Question 6.**
+
+- ordre (id, nom, classe)
+
+- toxicite (id_tox, type, effets)
+
+- champignon (id, nom, #id_ordre, lamelle, couleur, chapeau_min, chapeau_max, pied_min, pied_max, #id_toxicite)
+
+où `#id_ordre` référence `ordre.id` et `#id_toxicite` référence `toxicite.id_tox`.
+
+**Question 7.** La toxicité « très toxique » a l’identifiant 1 :
+
+```text
+UPDATE champignon
+SET id_toxicite = 1
+WHERE nom = 'amanite citrine';
+```
+
+**Question 8.**
+
+```text
+SELECT champignon.nom
+FROM champignon
+JOIN ordre ON ordre.id = champignon.id_ordre
+JOIN toxicite ON toxicite.id_tox = champignon.id_toxicite
+WHERE ordre.nom = 'amanitales' AND toxicite.type = 'très toxique';
+```
+
+**Partie B**
+
+**Question 9.**
+
+```text
+for e in liste_champi:
+    if e.saison == 'été':
+        print(e.nom)
+```
+
+**Question 10.** L’attribut `cuisson` du lactaire délicieux vaut `’12 minutes à feu moyen’`. Le test `c.cuisson == 'feu moyen'` compare les deux chaînes en entier : elles ne sont pas égales (la première contient d’autres caractères), donc le résultat est `False`, même si l’information « feu moyen » figure bien dans la cuisson.
+
+*Remarque : tel qu’il est écrit, ce programme ne peut pas s’exécuter, car `return` n’est permis qu’à l’intérieur d’une fonction ; on raisonne en supposant ces lignes placées dans une fonction.*
+
+**Question 11.** On cherche le mot `’moyen’` dans le texte de la cuisson, sans exiger l’égalité des chaînes :
+
+```text
+def cuisson_feu_moyen(liste_champi):
+    for c in liste_champi:
+        if c.nom == 'Lactaire délicieux':
+            return recherche_textuelle(c.cuisson, 'moyen')
+```
+
+Pour le lactaire délicieux, cette fonction renvoie `True`. (`recherche_textuelle` cherche un seul mot ; c’est pourquoi on cherche `’moyen’` plutôt que `’feu moyen’`.) On peut aussi accepter `recherche_textuelle(c.cuisson, 'feu moyen')` si l’on admet que la fonction sait aussi chercher une expression de plusieurs mots.
+
+<span id="sb-2025-Polynesie-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Une pile fonctionne selon le principe « dernier entré, premier sorti » (LIFO) : on ajoute (empiler) et on retire (dépiler) les éléments au même endroit, le sommet. L’élément retiré est toujours le dernier ajouté.
+
+**Question 2.** Une file fonctionne selon le principe « premier entré, premier sorti » (FIFO) : on ajoute (enfiler) les éléments en queue et on les retire (défiler) en tête. L’élément retiré est toujours le plus ancien.
+
+**Question 3.** La relation « être voisin » est symétrique : si un mot diffère d’un autre d’une seule lettre, l’inverse est vrai aussi. Une arête sans orientation suffit donc pour relier deux mots voisins.
+
+**Question 4.** *gars* et *mars* sont voisins, *mars* et *mors*, *mors* et *ours*, *ours* et *purs*. Toutes les autres paires de mots sont à distance 2 (par exemple *mars* et *ours*). Le graphe est donc une chaîne :
+
+![](figures/f1621dafacf954e8.svg){ .tikz loading=lazy }
+
+**Partie B**
+
+**Question 5.**
+
+```text
+def chaine_vers_tab(mot):
+    tab_lettres = []
+    for lettre in mot:
+        tab_lettres.append(lettre)
+    return tab_lettres
+```
+
+**Question 6.** `tab` contient au départ les quatre lettres de `mot1`. Pour chaque lettre de `mot2` qui est encore dans `tab`, on en retire une seule occurrence : chaque lettre commune aux deux mots est ainsi « appariée » une seule fois, quelle que soit sa position. À la fin, `tab` ne contient plus que les lettres de `mot1` qui n’ont pas de correspondante dans `mot2` : ce sont exactement les lettres qu’il faut changer. Comme les deux mots ont le même nombre de lettres, `len(tab)` est bien le nombre minimum de lettres à modifier, c’est-à-dire la distance. Par exemple, `distance(’mars’, ’mors’)` vaut 1 (il reste `[’a’]`).
+
+**Question 7.**
+
+```text
+def renvoie_voisins(mot):
+    tab_voisins = []
+    for voisin_possible in TAB_MOTS:
+        if distance(mot, voisin_possible) == 1:
+            tab_voisins.append(voisin_possible)
+    return tab_voisins
+```
+
+Avec `TAB_MOTS = [’gars’, ’mars’, ’mors’, ’ours’, ’purs’]`, on retrouve les résultats donnés dans la partie C. (Le mot lui-même n’est pas renvoyé, car sa distance à lui-même vaut 0.)
+
+**Partie C**
+
+**Question 8.** Suite de l’exécution :
+
+- Troisième tour de boucle (`mot` vaut `’gars’`, différent de `’ours’`) :
+
+  - on défile `’mors’` ;
+
+  - ses voisins sont `’mars’`, déjà dans `parent`, et `’ours’`, qui n’y est pas : `’ours’` a pour parent `’mors’` et on l’enfile ;
+
+  - `parent = {’mars’: None, ’gars’: ’mars’, ’mors’: ’mars’, ’ours’: ’mors’}` ;
+
+  - `file_voisins` contient uniquement `’ours’`.
+
+- Quatrième tour de boucle (`mot` vaut `’mors’`, différent de `’ours’`) :
+
+  - on défile `’ours’` ;
+
+  - ses voisins sont `’mors’`, déjà dans `parent`, et `’purs’`, qui a pour parent `’ours’` et que l’on enfile ;
+
+  - `parent = {’mars’: None, ’gars’: ’mars’, ’mors’: ’mars’, ’ours’: ’mors’, ’purs’: ’ours’}` ;
+
+  - `file_voisins` contient uniquement `’purs’`.
+
+- La file n’est pas vide, mais `mot` vaut maintenant `’ours’`, le mot final : la boucle s’arrête et la fonction renvoie le dernier dictionnaire `parent`.
+
+**Question 9.** On remonte de parent en parent ; le mot de départ a pour parent `None` :
+
+```text
+def renvoie_pile(parent, mot_final):
+    ma_pile = Pile()
+    mot = mot_final
+    while mot != None:
+        ma_pile.empiler(mot)
+        mot = parent[mot]
+    return ma_pile
+```
+
+**Question 10.** Le sommet de la pile est le mot de départ : en dépilant, on obtient les mots dans l’ordre du chemin.
+
+```text
+def construit_chemin(ma_pile):
+    tab = []
+    while not ma_pile.est_vide():
+        mot = ma_pile.depiler()
+        tab.append(mot)
+    return tab
+```
+
+**Question 11.**
+
+```text
+def chercher_chemin(mot_depart, mot_final):
+    parent = dic_parent(mot_depart, mot_final)
+    ma_pile = renvoie_pile(parent, mot_final)
+    return construit_chemin(ma_pile)
+```
+
+`chercher_chemin(’mars’, ’ours’)` renvoie `[’mars’, ’mors’, ’ours’]`.
+
+## Corrigé — session 2025 — Métropole, jour 1
+
+<span id="sb-2025-Metropole-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-Metropole-J1)
+
+<span id="sb-2025-Metropole-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Une clé primaire doit avoir une valeur différente pour chaque enregistrement. Or le numéro de série n’est unique que pour une même marque : deux guitares de marques différentes peuvent avoir le même. C’est le cas dans l’extrait : la Gibson d’`id` 4 et la Fender d’`id` 8 ont toutes les deux le numéro `81757532`.
+
+**Question 2.**
+
+| `marque` |     `modele`     |
+|:--------:|:----------------:|
+|  Gibson  | Les Paul Goldtop |
+|  Fender  |   Stratocaster   |
+
+**Question 3.**
+
+```text
+SELECT annee
+FROM inventaire
+WHERE modele = 'Les Paul Standard';
+```
+
+**Question 4.**
+
+```text
+SELECT modele, annee
+FROM inventaire
+WHERE marque = 'Gibson'
+ORDER BY annee;
+```
+
+(`ORDER BY annee` trie par ordre croissant ; on peut écrire `ORDER BY annee ASC`. On peut aussi n’afficher que la colonne `modele`.)
+
+**Question 5.**
+
+```text
+UPDATE inventaire
+SET annee = 1957
+WHERE id = 1;
+```
+
+**Partie B**
+
+**Question 6.** Une clé étrangère doit faire référence à une clé primaire qui existe déjà. On crée donc d’abord la table `marque` (sans clé étrangère), puis la table `modele` (qui fait référence à `marque`), et enfin la table `guitare` (qui fait référence à `modele`).
+
+**Question 7.** On joint `guitare` et `modele` pour connaître le nom du modèle.
+
+```text
+SELECT guitare.num_ser, guitare.annee
+FROM guitare
+JOIN modele ON guitare.id_modele = modele.id
+WHERE modele.nom = 'Les Paul Standard';
+```
+
+Sur l’extrait : (@90663, 1959) et (81757532, 1987).
+
+**Question 8.**
+
+```text
+DELETE FROM guitare
+WHERE id = 3;
+```
+
+**Question 9.** On insère d’abord la marque, puis le modèle, puis la guitare, pour respecter les contraintes de clés étrangères.
+
+```text
+INSERT INTO marque VALUES (3, 'BC Rich');
+INSERT INTO modele VALUES (5, 'Mockingbird', 3);
+INSERT INTO guitare VALUES (9, 5, 1992, '92R', 5000);
+```
+
+**Question 10.**
+
+```text
+SELECT SUM(guitare.prix)
+FROM guitare
+JOIN modele ON guitare.id_modele = modele.id
+WHERE modele.nom = 'Stratocaster';
+```
+
+Sur l’extrait, on obtient $200\,000 + 15\,000 = 215\,000$ euros.
+
+<span id="sb-2025-Metropole-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.**
+
+```text
+tache1 = Tache(1, 'Répondre aux e-mails', 45)
+tache2 = Tache(2, 'Ranger ma chambre', 60)
+```
+
+**Question 2.**
+
+```text
+def avancer(self, n):
+    self.duree_restante = self.duree_restante - n
+```
+
+**Question 3.** La tâche est terminée quand la durée restante est négative ou nulle.
+
+```text
+def est_terminee(self):
+    return self.duree_restante <= 0
+```
+
+**Question 4.** La tâche 6 (priorité 2) se place après les tâches de priorité 3 et avant celles de priorité 1 ; la tâche 7 (priorité 4) se place après la tâche 3, de même priorité mais insérée avant elle :
+
+<code>&#91;début&#93; (&lt;t3&gt;, 4) (&lt;t7&gt;, 4) (&lt;t1&gt;, 3) (&lt;t2&gt;, 3) (&lt;t6&gt;, 2) (&lt;t4&gt;, 1) (&lt;t5&gt;, 1) &#91;fin&#93;</code>
+
+**Question 5.** `f.defiler()` renvoie le premier élément <code>(&lt;t3&gt;, 4)</code> et le retire de la file ; `f.defiler()[0]` vaut donc la tâche <code>&lt;t3&gt;</code>. La file devient :
+
+<code>&#91;début&#93; (&lt;t1&gt;, 3) (&lt;t2&gt;, 3) (&lt;t4&gt;, 1) (&lt;t5&gt;, 1) &#91;fin&#93;</code>
+
+**Question 6.** `f.examiner()` renvoie <code>(&lt;t3&gt;, 4)</code> sans le retirer ; `f.examiner()[1]` vaut donc `4` (la priorité). La file est inchangée :
+
+<code>&#91;début&#93; (&lt;t3&gt;, 4) (&lt;t1&gt;, 3) (&lt;t2&gt;, 3) (&lt;t4&gt;, 1) (&lt;t5&gt;, 1) &#91;fin&#93;</code>
+
+**Question 7.**
+
+```text
+def ajouter_file_prio(f, t, p):
+    f_aux = File()
+    while not f.est_vide() and f.examiner()[1] >= p:
+        f_aux.enfiler(f.defiler())
+    f_aux.enfiler((t, p))
+    while not f.est_vide():
+        f_aux.enfiler(f.defiler())
+    while not f_aux.est_vide():
+        f.enfiler(f_aux.defiler())
+```
+
+Le test `not f.est_vide()` doit être placé en premier : grâce à l’évaluation paresseuse du `and`, on n’appelle pas `examiner` sur une file vide.
+
+**Question 8.** Les $m$ éléments de `f` passent tous une fois dans `f_aux` (deux premières boucles), puis les $m + 1$ éléments de `f_aux` reviennent dans `f`. Chaque opération sur une file étant en temps constant, le coût est de l’ordre de $2m + 1$ opérations : il est **linéaire** en $m$, en $O(m)$, dans tous les cas (et donc dans le pire des cas).
+
+**Question 9.** Ordre des blocs de 25 minutes (durée restante après le bloc entre parenthèses) :
+
+|    Bloc    | Tâche | Remarque                             |
+|:----------:|:-----:|:-------------------------------------|
+|     1      |  t3   | reste 65, remise en file derrière t7 |
+|     2      |  t7   | reste $-5$ : terminée                |
+|  3, 4, 5   |  t3   | reste 40, 15, puis terminée          |
+|     6      |  t1   | reste 20, remise derrière t2         |
+|     7      |  t2   | reste 35, remise derrière t1         |
+|     8      |  t1   | terminée                             |
+|   9, 10    |  t2   | reste 10, puis terminée              |
+| 11, 12, 13 |  t6   | reste 35, 10, puis terminée          |
+|     14     |  t4   | reste 5, remise derrière t5          |
+|     15     |  t5   | reste 5, remise derrière t4          |
+|     16     |  t4   | terminée                             |
+|     17     |  t5   | terminée                             |
+
+Soit : t3, t7, t3, t3, t3, t1, t2, t1, t2, t2, t6, t6, t6, t4, t5, t4, t5.
+
+**Question 10.**
+
+```text
+def planning(f):
+    ordre = []
+    while not f.est_vide():
+        tache, prio = f.defiler()
+        tache.avancer(25)
+        ordre.append(tache)
+        if not tache.est_terminee():
+            ajouter_file_prio(f, tache, prio)
+    return ordre
+```
+
+Avec l’exemple de l’énoncé, on obtient bien <code>&#91;&lt;t3&gt;, &lt;t3&gt;, &lt;t3&gt;, &lt;t3&gt;, &lt;t1&gt;, &lt;t2&gt;, &lt;t1&gt;, &lt;t2&gt;, &lt;t2&gt;&#93;</code>.
+
+<span id="sb-2025-Metropole-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Les adresses valides sont **(a) 192.168.20.2** et **(b) 192.168.20.157** : elles sont dans le réseau 192.168.20.0/24 du café 1 et ne sont ni l’adresse du réseau, ni l’adresse de diffusion, ni une adresse déjà utilisée. L’adresse (c) est impossible (261 \> 255) et l’adresse (d) appartient au réseau 192.168.24.0, qui n’est pas celui du café 1.
+
+**Question 2.** Avec le masque 255.255.255.0, la partie machine est le dernier octet ; l’adresse de diffusion a tous ses bits machine à 1 : **192.168.20.255**.
+
+**Question 3.** Le dernier octet permet $2^8 = 256$ adresses, dont 2 réservées (adresse du réseau 192.168.20.0 et adresse de diffusion 192.168.20.255) : il reste 254 adresses pour les machines. Quatre sont déjà utilisées après l’installation : l’interface du routeur 2 (192.168.20.1), les deux bornes (192.168.20.10 et 192.168.20.11) et la nouvelle borne. On peut donc encore connecter $254 - 4 = \textbf{250}$ machines.
+
+**Question 4.** Il faut 8 adresses, soit $8 = 2^3$ : 3 bits suffisent pour la partie machine. La partie réseau peut donc occuper $32 - 3 = 29$ bits : la longueur maximale du masque est **29 bits** (masque 255.255.255.248). Avec 30 bits, il ne resterait que $2^2 = 4$ adresses.
+
+**Partie B**
+
+**Question 5.** D’après la Figure 1, le réseau 192.168.30.0 (café 2) est relié au routeur 3, joignable par l’interface 172.16.4.1 ; le réseau 172.16.1.0 relie les routeurs 1 et 4, il est joignable par le routeur 1 via l’interface 172.16.3.1.
+
+| Réseau destination | Interface de sortie | Prochain routeur | Nombre de sauts |
+|:------------------:|:-------------------:|:----------------:|:---------------:|
+|    192.168.30.0    |     172.16.4.1      |    172.16.4.2    |        1        |
+|     172.16.1.0     |     172.16.3.1      |    172.16.3.2    |        1        |
+
+**Question 6.** Le réseau **192.168.10.0** (siège social) peut aussi être atteint en 2 sauts en passant par le routeur 3 puis le routeur 4 au lieu du routeur 1 puis du routeur 4. La ligne pourrait donc être :
+
+| 192.168.10.0 | 172.16.4.1 | 172.16.4.2 |  2  |
+|:------------:|:----------:|:----------:|:---:|
+
+*Remarque :* contrairement à ce qu’annonce l’énoncé, un second réseau convient aussi : le réseau 172.16.0.0 (entre les routeurs 1 et 3) peut être atteint en 1 saut par le routeur 1, avec la ligne `172.16.0.0 | 172.16.3.1 | 172.16.3.2 | 1`. Les deux réponses sont correctes.
+
+**Question 7.** Internet est relié au routeur 1 ; on y va donc par l’interface 172.16.3.1 :
+
+| Réseau destination | Interface de sortie | Prochain routeur |
+|:------------------:|:-------------------:|:----------------:|
+|       autre        |     172.16.3.1      |    172.16.3.2    |
+
+**Partie C**
+
+**Question 8.**
+
+- Fast Ethernet : $\dfrac{10^9}{10^8} = 10$ ;
+
+- Fibre optique : $\dfrac{10^9}{10^9} = 1$.
+
+**Question 9.** Coûts des liaisons : 1-4 Ethernet (100), 1-3 Ethernet (100), 3-4 Fibre (1), 1-2 Fast Ethernet (10), 2-3 Fast Ethernet (10). Les routes possibles du routeur 1 au routeur 4 :
+
+- 1 $\to$ 4 : 100 ;
+
+- 1 $\to$ 3 $\to$ 4 : $100 + 1 = 101$ ;
+
+- 1 $\to$ 2 $\to$ 3 $\to$ 4 : $10 + 10 + 1 = 21$.
+
+La route de coût minimal est **1 $\to$ 2 $\to$ 3 $\to$ 4**, de coût **21**.
+
+**Question 10.** $192 = (11000000)_2$, $168 = (10101000)_2$, $20 = (00010100)_2$ et $12 = (00001100)_2$ :
+
+```text
+'11000000.10101000.00010100.00001100'
+```
+
+**Question 11.** La boucle ne s’arrête avant la fin que si deux caractères diffèrent. La dernière instruction `return` n’est donc exécutée que si les 35 caractères des deux chaînes sont identiques, c’est-à-dire si les deux adresses IP sont égales.
+
+**Question 12.** Une adresse ne précède pas une adresse égale, d’où `False` en ligne 7.
+
+```text
+            return True
+```
+
+```text
+            return False
+    return False
+```
+
+**Question 13.** Attributs : `adresse_ip`, `interface`, `passerelle`, `cout`, `gauche`, `droite` (un seul suffit, par exemple `adresse_ip`). Méthode : `est_vide` (ou `__init__`).
+
+**Question 14.** Par convention, l’arbre vide est celui dont l’adresse IP est la chaîne vide :
+
+```text
+        return self.adresse_ip == ''
+```
+
+**Question 15.** Le routeur doit chercher très souvent une destination dans sa table. Dans un arbre binaire de recherche, on descend d’un seul côté à chaque comparaison : le coût d’une recherche est proportionnel à la hauteur de l’arbre, de l’ordre de $\log_2 n$ si l’arbre est équilibré ($n$ étant le nombre de lignes), au lieu d’un coût de l’ordre de $n$ pour une recherche dans une liste non triée. L’ajout d’une ligne garde aussi les adresses ordonnées sans tout retrier.
+
+**Question 16.** On ne crée les sous-arbres vides que si l’arbre était vide, puis on écrit une seule fois les quatre affectations :
+
+```text
+    def modifie(self, adresse_ip,
+                interface, passerelle,
+                cout):
+        if self.est_vide():
+            self.gauche = Abr('','','',0)
+            self.droite = Abr('','','',0)
+        self.adresse_ip = adresse_ip
+        self.interface  = interface
+        self.passerelle = passerelle
+        self.cout       = cout
+```
+
+**Question 17.** On descend à gauche si l’adresse cherchée précède celle du nœud. Les adresses étant stockées en notation décimale pointée (comme dans les tables de routage), on les convertit en binaire avant d’appeler `precede` :
+
+```text
+        elif precede(ip_bin(adresse_ip), ip_bin(self.adresse_ip)):
+```
+
+Si l’on suppose au contraire que les adresses sont déjà stockées en notation binaire, on écrit simplement `elif precede(adresse_ip, self.adresse_ip):`.
+
+## Corrigé — session 2025 — Métropole, jour 2
+
+<span id="sb-2025-Metropole-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-Metropole-J2)
+
+\forestset{
+  dot/.style={circle, fill, inner sep=1.4pt},
+  lf/.style={circle, draw, inner sep=1pt, minimum size=5.5mm, font=},
+  un/.style={edge label={node[midway, fill=white, inner sep=1pt, font=]{1}}},
+  ze/.style={edge label={node[midway, fill=white, inner sep=1pt, font=]{0}}},
+}
+
+<span id="sb-2025-Metropole-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Depuis la racine on descend à droite (0), puis à gauche (1), puis à droite (0) : l’espace est codé par `010`.
+
+**Question 2.** On découpe le mot en descendant dans l’arbre à partir de la racine, et on revient à la racine à chaque feuille atteinte :
+
+$$\texttt{00}\,|\,\texttt{011}\,|\,\texttt{1010}\,|\,\texttt{1111}\,|\,\texttt{11001}\,|\,\texttt{1001}
+\quad\longrightarrow\quad
+\texttt{e}\,\texttt{s}\,\texttt{p}\,\texttt{i}\,\texttt{o}\,\texttt{n}$$
+
+Le texte codé est **espion**.
+
+**Question 3.** La longueur du code d’un symbole est la profondeur de sa feuille. Un **parcours en largeur** visite les nœuds niveau par niveau, donc les feuilles par profondeur croissante : il donne les symboles par taille d’encodage croissante.
+
+**Partie B**
+
+**Question 4.** Le nombre total d’occurrences est $7 \times 1 + 2 \times 2 + 3 + 2 \times 4 = 22$, dont la moitié vaut 11. En parcourant le tableau dans l’ordre, les neuf premiers symboles (i, u, c, o, d, «,», p, n, j) totalisent $7 \times 1 + 2 + 2 = 11$ et les trois derniers (s, \_, e) totalisent $3 + 4 + 4 = 11$. Les deux totaux sont égaux : c’est le partage le plus équilibré possible, celui de la Figure 2.
+
+**Question 5.** La hauteur de l’arbre de la Figure 3 est **5** (chemin de la racine jusqu’aux feuilles `o` ou `d`). Elle représente la longueur maximale, en bits, du code d’un symbole : les symboles les plus longs à coder (`o` et `d`) utilisent 5 bits.
+
+**Question 6.** Le texte comporte 22 symboles. En ASCII, il occupe 22 octets, soit $22 \times 8 = 176$ bits.
+
+Avec le codage de Shannon-Fano (arbre de la Figure 3), on additionne, pour chaque symbole, son nombre d’occurrences multiplié par la longueur de son code :
+
+$$\underbrace{4 \times 4}_{\texttt{i,u,c,p}} + \underbrace{2 \times 5}_{\texttt{o,d}}
++ \underbrace{1 \times 4}_{\texttt{,}} + \underbrace{2 \times 4 + 2 \times 4}_{\texttt{n,j}}
++ \underbrace{3 \times 3}_{\texttt{s}} + \underbrace{4 \times 3}_{\texttt{\_}}
++ \underbrace{4 \times 2}_{\texttt{e}} = 75 \text{ bits},$$
+
+soit $75 / 8 \approx 9{,}4$, donc 10 octets. On passe de 22 octets à environ 10 octets : environ deux fois moins.
+
+**Question 7.** Dans « chiffrer », les occurrences sont : c : 1, h : 1, i : 1, e : 1, f : 2, r : 2 (total 8). On sépare en {c, h, i, e} (4) et {f, r} (4), puis {c, h, i, e} en {c, h} (2) et {i, e} (2), et ainsi de suite :
+
+\begin{forest}
+for tree={grow=south, edge={-}, l sep=7mm, s sep=4mm, anchor=center}
+[, dot
+  [, dot, un
+    [, dot, un [c, lf, un][h, lf, ze]]
+    [, dot, ze [i, lf, un][e, lf, ze]]]
+  [, dot, ze [f, lf, un][r, lf, ze]]]
+\end{forest}
+
+Codes : c = `111`, h = `110`, i = `101`, e = `100`, f = `01`, r = `00`. (L’ordre des symboles de même nombre d’occurrences peut varier, ce qui donne d’autres arbres tout aussi valables.)
+
+**Partie C**
+
+**Question 8.**
+
+```text
+            dico[symbole] = dico[symbole] + 1
+```
+
+```text
+            dico[symbole] = 1
+```
+
+**Question 9.**
+
+```text
+def somme_occ(tab):
+    total = 0
+    for symbole, nb_occ in tab:
+        total = total + nb_occ
+    return total
+```
+
+**Question 10.** On continue la recherche dans le sous-tableau qui contient le symbole :
+
+```text
+            return "1" + shannon(symbole, t1)
+```
+
+```text
+            return "0" + shannon(symbole, t2)
+```
+
+**Question 11.** Chaque appel récursif porte sur `t1` ou `t2`, qui sont des parties de `tab` non vides, donc strictement plus courtes que `tab`. La longueur du tableau diminue strictement à chaque appel ; elle finit par valoir 1, et l’on est alors dans le cas de base, qui ne fait pas d’appel récursif.
+
+*Remarque :* ce raisonnement suppose que `separe` renvoie deux sous-tableaux non vides. C’est le cas pour le texte de l’exercice, mais pas toujours avec le code donné : pour `[(’a’, 1), (’b’, 3)]`, `separe` renvoie le tableau entier et un tableau vide, et `shannon` ne termine pas. Il suffit d’écrire `while moitie > somme and i < len(tab) - 1:` dans `separe` pour garantir que `t2` n’est jamais vide.
+
+**Question 12.**
+
+```text
+def encode_shannon(texte):
+    dico = creer_dico_occ(texte)
+    tab = creer_tab_trie(dico)
+    mot_binaire = ""
+    for symbole in texte:
+        mot_binaire = mot_binaire + shannon(symbole, tab)
+    return mot_binaire
+```
+
+Pour `’je pense, donc je suis’`, on obtient bien un mot de 75 bits.
+
+<span id="sb-2025-Metropole-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Une clé primaire doit identifier chaque adhérent de façon unique. Or plusieurs adhérents peuvent porter le même nom (des membres d’une même famille, par exemple) : l’attribut `nom` ne peut donc pas être une clé primaire.
+
+**Question 2.** La requête affiche le nom et l’éditeur de chaque jeu de la ludothèque, les lignes étant classées par ordre alphabétique du nom du jeu.
+
+**Question 3.**
+
+```text
+SELECT nomJeu
+FROM emprunt
+WHERE dateRendu IS NULL;
+```
+
+**Question 4.**
+
+```text
+SELECT DISTINCT adherent.nom, adherent.prenom
+FROM adherent
+JOIN emprunt ON adherent.idAdherent = emprunt.idAdherent
+WHERE emprunt.nomJeu = 'Catan';
+```
+
+(`DISTINCT` évite de répéter un adhérent qui a emprunté plusieurs fois le jeu.)
+
+**Question 5.**
+
+```text
+UPDATE emprunt
+SET dateRendu = '2025-06-03'
+WHERE idEmprunt = 1538;
+```
+
+**Question 6.**
+
+```text
+SELECT nomJeu, categorie
+FROM jeu
+WHERE anneeSortie >= 2010 AND ageMinimum < 10;
+```
+
+**Question 7.** Une participation relie un adhérent à un événement. La table `participation` contient donc deux clés étrangères :
+
+- `#idAdherent`, qui fait référence à l’attribut `idAdherent` de la table `adherent` ;
+
+- `#nomEvenement`, qui fait référence à l’attribut `nom` (clé primaire) de la table `evenement`.
+
+**Question 8.** On parcourt la liste `liste` construite par le programme : chaque apparition d’un jeu ajoute 1 à son compteur.
+
+```text
+dict_emprunts = {}
+for nom in liste:
+    if nom in dict_emprunts:
+        dict_emprunts[nom] = dict_emprunts[nom] + 1
+    else:
+        dict_emprunts[nom] = 1
+```
+
+**Question 9.** On cherche d’abord les trois plus grands nombres d’emprunts *distincts*, puis on range sur chaque marche les jeux qui ont ce nombre d’emprunts, de la troisième à la première place.
+
+```text
+def creer_podium(dict_emprunts):
+    # les trois plus grands nombres d'emprunts distincts
+    meilleurs = []
+    for k in range(3):
+        maxi = -1
+        for jeu in dict_emprunts:
+            n = dict_emprunts[jeu]
+            if n > maxi and not (n in meilleurs):
+                maxi = n
+        if maxi != -1:
+            meilleurs.append(maxi)
+    # marches de la troisième place à la première
+    podium = []
+    for k in range(len(meilleurs) - 1, -1, -1):
+        marche = []
+        for jeu in dict_emprunts:
+            if dict_emprunts[jeu] == meilleurs[k]:
+                marche.append(jeu)
+        podium.append(marche)
+    return podium
+
+podium = creer_podium(dict_emprunts)
+```
+
+Avec le dictionnaire de l’exemple, on obtient `[["Agricola", "Puerto Rico", "Caylus"], ["Codenames", "Dominion"], ["Terraforming Mars"]]` (l’ordre des jeux à égalité sur une même marche est sans importance). S’il y a moins de trois nombres d’emprunts différents, le podium a simplement moins de marches.
+
+<span id="sb-2025-Metropole-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A - La méthode du *masque jetable***
+
+**Question 1.**
+
+```text
+  11 (L)   8 (I)   1 (B)  17 (R)   4 (E)  message
++  4 (E)  24 (Y)  16 (Q)  12 (M)  19 (T)  masque
+= 15      32      17      29      23      somme
+= 15 (P)   6 (G)  17 (R)   3 (D)  23 (X)  somme modulo 26
+```
+
+Le message chiffré est **PGRDX**.
+
+**Question 2.**
+
+```text
+def indice(L, element):
+    for i in range(len(L)):
+        if L[i] == element:
+            return i
+```
+
+**Question 3.**
+
+```text
+def lettres_vers_indices(chaine):
+    resultat = []
+    for caractere in chaine:
+        resultat.append(indice(alphabet, caractere))
+    return resultat
+```
+
+**Question 4.**
+
+```text
+    for k in range(n):
+        ind = indices_msg[k] + indices_cle[k]
+        if ind >= 26:
+            ind = ind - 26
+        indices_msg_chiffre.append(ind)
+    msg_chiffre = indices_vers_lettres(indices_msg_chiffre)
+    return msg_chiffre
+```
+
+**Question 5.** La clé `’GFTZ’` (4 caractères) est plus courte que le message `’RESEAU’` (6 caractères). La condition de l’assertion de la ligne 2 est fausse : l’exécution s’arrête avec une erreur `AssertionError: impossible` et aucun message chiffré n’est renvoyé.
+
+**Question 6.** On soustrait le rang de la lettre du masque à celui de la lettre chiffrée, et on ajoute 26 si le résultat est négatif :
+
+```text
+   6 (G)  12 (M)   4 (E)   3 (D)   7 (H)  message chiffré
+-  5 (F)  21 (V)   4 (E)   8 (I)  19 (T)  masque
+=  1      -9       0      -5     -12      différence
+=  1 (B)  17 (R)   0 (A)  21 (V)  14 (O)  différence modulo 26
+```
+
+Le message déchiffré est **BRAVO**.
+
+**Question 7.** On fait l’opération inverse du chiffrement : pour chaque position, on soustrait le rang de la lettre de la clé au rang de la lettre du message chiffré ; si le résultat est négatif, on lui ajoute 26 (calcul modulo 26). On convertit enfin les rangs obtenus en lettres.
+
+**Question 8.**
+
+```text
+    indices_msg_dechiffre = []
+    for k in range(n):
+        ind = indices_msg[k] - indices_cle[k]
+        if ind < 0:
+            ind = ind + 26
+        indices_msg_dechiffre.append(ind)
+    msg_dechiffre = indices_vers_lettres(indices_msg_dechiffre)
+    return msg_dechiffre
+```
+
+**Partie B - Sécurisation des communications**
+
+**Question 9.** Dans un chiffrement **symétrique**, la même clé (secrète, partagée par les deux interlocuteurs) sert à chiffrer et à déchiffrer. Dans un chiffrement **asymétrique**, chaque personne possède une paire de clés : une clé publique, que tout le monde peut connaître et qui sert à chiffrer, et une clé privée, gardée secrète, qui seule permet de déchiffrer ce qui a été chiffré avec la clé publique correspondante.
+
+**Question 10.** Bob déchiffre le message avec **sa clé privée**, qu’il est le seul à posséder.
+
+**Question 11.** La clé publique de Bob est connue de tous : n’importe qui peut chiffrer un message avec elle et l’envoyer à Bob en prétendant être Alice. Rien, dans ce protocole, ne prouve à Bob l’identité de l’expéditeur (il n’y a pas d’authentification, par exemple par une signature d’Alice). Une tierce personne placée entre eux (attaque de l’homme du milieu) peut aussi intercepter les messages d’Alice et les remplacer par les siens.
+
+**Question 12.** HTTPS est le protocole HTTP sécurisé par TLS. Au début de la connexion :
+
+- le serveur envoie au client son certificat, signé par une autorité de certification, qui contient sa clé publique et permet au client de vérifier l’identité du serveur ;
+
+- le client et le serveur utilisent le chiffrement asymétrique pour se mettre d’accord sur une clé de session secrète ;
+
+- ensuite, tous les échanges HTTP sont chiffrés avec cette clé de session, par un algorithme symétrique.
+
+**Question 13.** Le chiffrement asymétrique seul ne suffit pas : il ne garantit pas l’identité de l’interlocuteur (question 11) et il est beaucoup plus lent que le chiffrement symétrique, donc mal adapté au chiffrement de grandes quantités de données. HTTPS combine les avantages des deux : certificats pour l’authentification du serveur, asymétrique seulement pour échanger la clé de session, puis symétrique, rapide, pour toutes les données.
+
+**Partie C - Réseaux**
+
+**Question 14.** Aucun des 4 paquets envoyés n’a reçu de réponse (100 % de pertes) : Marc s’est trompé d’adresse. Il a tapé 192.168.**100**.115, qui n’appartient pas au réseau 192.168.110.0/24 de l’entreprise. L’adresse du poste de Bob est 192.168.110.115 ; il faut exécuter :
+
+```text
+ping 192.168.110.115
+```
+
+**Question 15.** $11100000_2 = 128 + 64 + 32 = 224$ : le masque est **255.255.255.224**.
+
+**Question 16.** Le masque comporte 27 bits à 1 ; il reste $32 - 27 = 5$ bits pour la partie hôte, soit $2^5 = 32$ adresses, de 192.168.110.96 à 192.168.110.127. Parmi elles, l’adresse du sous-réseau (192.168.110.96) et l’adresse de diffusion (192.168.110.127) sont réservées : on peut attribuer **30 adresses** à des machines. (Si, comme le texte de l’énoncé pour le réseau /24, on compte toutes les adresses, on trouve 32.)
+
+**Question 17.** $134 = 128 + 4 + 2$, donc $134 = (10000110)_2$.
+
+**Question 18.** On calcule le sous-réseau de chaque poste (ET bit à bit du dernier octet avec 224) :
+
+- Zoé : $10000110 \text{ ET } 11100000 = 10000000 = 128$, sous-réseau 192.168.110.128 ;
+
+- Bob : sous-réseau 192.168.110.96 (vu dans l’énoncé) ;
+
+- Marc : $153 = (10011001)_2$, et $10011001 \text{ ET } 11100000 = 10000000 = 128$, sous-réseau 192.168.110.128.
+
+Zoé et Marc sont dans le même sous-réseau, Bob dans un autre. C’est donc la **commande n°2** (`ping 192.168.110.153`, vers le poste de Marc) qui a reçu les 4 réponses.
+
+*Remarque :* cette réponse suppose qu’aucune route n’est configurée entre les sous-réseaux. Si les routeurs qui les relient sont correctement configurés, le ping vers Bob pourrait lui aussi aboutir.
+
+## Corrigé — session 2025 — Pays étrangers, sujet PE2
+
+<span id="sb-2025-PaysEtrangers-PE2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-PaysEtrangers-PE2)
+
+<span id="sb-2025-PaysEtrangers-PE2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Les quatre mots comptent $2 + 9 + 4 + 2 = 17$ caractères. Pour atteindre 25 caractères, il faut ajouter $25 - 17 = 8$ espaces.
+
+**Question 2.** Il y a 3 emplacements inter-mots. $8 = 3 \times 2 + 2$ : chaque emplacement reçoit 2 espaces, et les 2 espaces restantes vont aux deux premiers emplacements (de gauche à droite). On obtient 3, 3 et 2 espaces : c’est la troisième proposition, `An---algorithm---must--be`.
+
+**Question 3.** Il faut au moins une espace entre deux mots consécutifs, soit `nb_mots - 1` espaces au minimum :
+
+```text
+    assert nb_caracteres + nb_mots - 1 <= justification
+```
+
+**Question 4.**
+
+```text
+        return liste_mots[0] + " " * nb_espace_total
+```
+
+```text
+            reponse = reponse + " " * (q + 1) \
+```
+
+```text
+            reponse = reponse + " " * q \
+```
+
+Avec les quatre mots de la question 1 et une justification de 25, la fonction renvoie bien `’An   algorithm   must  be’`.
+
+**Partie B**
+
+**Question 5.** On parcourt les mots dans l’ordre en remplissant la ligne courante.
+
+- On place le premier mot sur la ligne ; la longueur de la ligne est alors sa longueur.
+
+- Pour chaque mot suivant, on calcule la longueur qu’aurait la ligne si on lui ajoutait une espace puis ce mot. Si cette longueur est inférieure ou égale à la justification, on ajoute le mot à la ligne. Sinon, on revient à la ligne après le mot précédent : le mot courant commence une nouvelle ligne, dont la longueur est celle de ce mot.
+
+- Quand tous les mots ont été placés, la dernière ligne se termine au dernier mot.
+
+**Question 6.**
+
+```text
+    for (debut, fin) in decoupage:
+        ligne_justifiee = \
+            ajout_espace(liste_mots[debut:fin], justification)
+        print(ligne_justifiee)
+```
+
+**Partie C**
+
+**Question 7.** Le nombre d’espaces supplémentaires vaut $15 - (\text{nombre de caractères}) - (\text{nombre de mots} - 1)$, et le coût en est le carré :
+
+| début | fin + 1 | mots | caractères | espaces supplémentaires | coût |
+|:-----:|:-------:|:----:|:----------:|:-----------------------:|:----:|
+|   0   |    2    |  2   |     11     |            3            |  9   |
+|   2   |    4    |  2   |     6      |            8            |  64  |
+|   4   |    7    |  3   |     8      |            5            |  25  |
+|   7   |    8    |  1   |     8      |            7            |  49  |
+
+On retrouve bien le coût total $9 + 64 + 25 + 49 = 147$.
+
+**Question 8.**
+
+```text
+def cout(i, j, liste_mots, justification):
+    nb_caracteres = 0
+    for k in range(i, j):
+        nb_caracteres = nb_caracteres + len(liste_mots[k])
+    nb_caracteres = nb_caracteres + (j - i - 1)  # espaces inter-mots
+    if nb_caracteres > justification:
+        return 1000000
+    return (justification - nb_caracteres) ** 2
+```
+
+Les trois exemples de l’énoncé donnent bien 9, 1000000 et 1.
+
+**Question 9.** Entre deux mots consécutifs, on choisit de revenir à la ligne ou non : avec $n$ mots, il y a $n - 1$ choix binaires, donc $2^{n-1}$ découpages possibles. Pour $n \geq 50$, cela fait au moins $2^{49} \approx 5{,}6 \times 10^{14}$ découpages : les tester tous prendrait beaucoup trop de temps. Ce n’est pas raisonnable.
+
+**Question 10.** Pour chaque indice `i`, il y a un appel à `cout` avant la boucle interne, puis un appel par valeur de `j` entre `i+1` et `n-1`, soit $n - i$ appels. Au total : $n + (n-1) + \dots + 1 = \dfrac{n(n+1)}{2}$ appels, c’est-à-dire de l’ordre de $n^2$ (complexité quadratique).
+
+**Question 11.** En notant $c(i, j)$ le coût de la ligne formée des mots d’indices $i$ à $j-1$, pour tout $i$ entre 0 et $n-1$ :
+
+$$\texttt{cout\_mini}[i] = \min\Bigl( c(i, n)\ ;\ \min_{i \lt  j \lt  n} \bigl(c(i, j) + \texttt{cout\_mini}[j]\bigr) \Bigr)$$
+
+`cout_mini[i]` est le coût minimal pour justifier les mots de l’indice $i$ jusqu’à la fin : soit tous ces mots tiennent sur une seule ligne, soit la première ligne s’arrête avant le mot $j$ et on justifie au mieux la suite à partir de $j$. Le calcul se fait de $i = n-1$ jusqu’à $i = 0$, car `cout_mini[i]` utilise les valeurs d’indice plus grand.
+
+**Question 12.** Le coût du découpage optimal de tout le texte est `cout_mini[0]`. Il suffit de modifier la dernière ligne :
+
+```text
+    return decoupage, cout_mini[0]
+```
+
+(et d’indiquer `-> tuple` dans la signature). Sur les huit mots de la citation avec une justification de 15, on obtient le découpage `[(0, 2), (2, 5), (5, 8)]` de coût 19.
+
+<span id="sb-2025-PaysEtrangers-PE2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Une feuille : par exemple le nœud `(j,1)` (ou `(e,2)`, `(u,3)`…). La racine est le nœud `( -j-f-e-l-i-p-t-a-u,19)`.
+
+**Question 2.** Pour atteindre `p` depuis la racine, on va à droite, à droite, à gauche puis à gauche : la profondeur du nœud `p` est **4** et son code est **1100**.
+
+**Question 3.** La longueur du code d’un caractère est égale à la profondeur de sa feuille. Les caractères les plus fréquents ont donc les codes les plus courts : comme ils reviennent souvent dans la phrase, la suite binaire obtenue est plus courte, et la compression meilleure.
+
+**Question 4.**
+
+```text
+        self.nom = nom
+        self.nb_occu = nb_occu
+        self.fils_g = fils_g
+        self.fils_d = fils_d
+```
+
+```text
+        return '(' + self.nom + ',' + str(self.nb_occu) + ')'
+```
+
+**Question 5.**
+
+```text
+def liste_occurrences(chaine):
+    dico = {}
+    for c in chaine:
+        if c in dico:
+            dico[c] = dico[c] + 1
+        else:
+            dico[c] = 1
+    liste_res = []
+    for cle in dico:
+        liste_res.append((cle, dico[cle]))
+    return liste_res
+```
+
+On retrouve la liste de l’exemple, dans le même ordre (ordre de première apparition).
+
+**Question 6.** On cherche la position `j` du premier élément de la liste triée qui a strictement plus d’occurrences, et on insère l’élément à cette position :
+
+```text
+def tri_liste(liste_a_trier):
+    liste_triee = []
+    for i in range(0, len(liste_a_trier)):
+        element = liste_a_trier[i]
+        j = 0
+        while (j < len(liste_triee) and
+                element[1] >= liste_triee[j][1]):
+            j = j + 1
+        liste_triee.insert(j, element)
+    return liste_triee
+```
+
+**Question 7.** Chaque caractère devient une feuille (sans fils) :
+
+```text
+def conversion_en_noeuds(liste_tuples):
+    liste_noeuds = []
+    for (c, nb) in liste_tuples:
+        liste_noeuds.append(Noeud(c, nb, None, None))
+    return liste_noeuds
+```
+
+**Question 8.**
+
+```text
+def insere_noeud(noeud, liste_noeud):
+    j = 0
+    while j < len(liste_noeud) and noeud.nb_occu > liste_noeud[j].nb_occu:
+        j = j + 1
+    liste_noeud.insert(j, noeud)
+```
+
+**Question 9.**
+
+```text
+def construit_arbre(liste):
+    while len(liste) > 1:
+        noeud1 = liste.pop(0)
+        noeud2 = liste.pop(0)
+        nom_noeud_pere = noeud1.nom + "-" + noeud2.nom
+        nb_occu_noeud_pere = noeud1.nb_occu + noeud2.nb_occu
+        noeud_pere = Noeud(nom_noeud_pere, nb_occu_noeud_pere, noeud1, noeud2)
+        insere_noeud(noeud_pere, liste)
+    return liste[0]
+```
+
+En enchaînant `liste_occurrences`, `tri_liste`, `conversion_en_noeuds` et `construit_arbre` sur `’julie fuit la pluie’`, on obtient exactement l’arbre de la figure 1 et les codes de l’exemple de `codage_arbre`.
+
+**Question 10.** C’est un **dictionnaire** : ses clés sont les caractères et ses valeurs les codes binaires (chaînes de caractères).
+
+**Question 11.**
+
+```text
+def compresse(texte, codes):
+    resultat = ''
+    for c in texte:
+        resultat = resultat + codes[c]
+    return resultat
+```
+
+<span id="sb-2025-PaysEtrangers-PE2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** La grande roue est l’objet `a4` : `a4.duree = 12`
+
+**Question 2.** `a2.voisines[2]` est le tuple `(a4, 4)` (troisième voisine des Petits chevaux) et son élément d’indice 1 est **4** : il faut 4 minutes pour aller des Petits chevaux à la Grande roue.
+
+**Question 3.** La ligne 7 indique les voisines du Train fantôme (`a3`) avec la durée du trajet : le Grand huit à 5 minutes, les Petits chevaux à 3 minutes et la Grande roue à 6 minutes.
+
+**Question 4.**
+
+```text
+a4.voisines = [(a2,4), (a3,6)]
+```
+
+**Question 5.** Une allée entre deux attractions peut être parcourue dans les deux sens, avec la même durée : si A est voisine de B, B est voisine de A. Un graphe non orienté suffit.
+
+**Question 6.** On additionne les durées des trois attractions et des deux trajets : $11 + 7 + 6 + 3 + 9 = 36$ minutes (Grand huit, trajet de 7 min, Petits chevaux, trajet de 3 min, Train fantôme).
+
+**Question 7.** Il n’y a pas d’arête entre le Grand huit (`a1`) et la Grande roue (`a4`) : on ne peut pas aller directement de l’une à l’autre, donc ce tableau n’est pas un chemin du graphe.
+
+**Question 8.**
+
+```text
+def sont_voisines(attr1, attr2):
+    for (voisine, duree) in attr1.voisines:
+        if voisine == attr2:
+            return True
+    return False
+```
+
+**Question 9.** Deux attractions consécutives du tableau doivent toujours être voisines :
+
+```text
+def est_balade(tab):
+    for i in range(len(tab) - 1):
+        if not sont_voisines(tab[i], tab[i + 1]):
+            return False
+    return True
+```
+
+**Question 10.** C’est un **parcours en profondeur** (récursif) : on explore entièrement les voisines de la première voisine avant de passer à la suivante.
+
+**Question 11.** Avec la ligne 8 écrite à la question 4 (`a4.voisines = [(a2,4), (a3,6)]`) :
+
+- `a4` est placée en premier ;
+
+- on visite `a2`, voisine de `a4` : elle est ajoutée ;
+
+- depuis `a2`, on visite `a1`, voisine de `a2` : elle est ajoutée ;
+
+- depuis `a1`, `a2` est déjà vue ; on visite `a3`, voisine de `a1` : elle est ajoutée.
+
+Le tableau `balade` vaut `[a4, a2, a1, a3]`.
+
+*Remarque : la réponse dépend de l’ordre des voisines choisi à la question 4. Avec `a4.voisines = [(a3,6), (a2,4)]`, on obtient `[a4, a3, a1, a2]`.*
+
+**Question 12.** On part de `a3`, placée en premier. Sa première voisine `a1` est ajoutée ; depuis `a1`, `a2` est voisine de `a1` et est ajoutée ; les voisines de `a2` sont déjà vues. On revient à `a3` : `a2` est déjà vue, puis on visite `a4`, mais `a4` n’est pas voisine de la dernière attraction placée (`a2`) avec les nouvelles listes : elle n’est pas ajoutée. Le tableau vaut `[a3, a1, a2, None]`.
+
+**Question 13.** `deja_vues` est un **dictionnaire** (on l’initialise avec `{}` et on écrit `deja_vues[attr.nom] = True`). Il mémorise les attractions déjà visitées, ce qui évite de passer deux fois par la même attraction et de boucler indéfiniment sur les cycles du graphe.
+
+**Partie B**
+
+**Question 14.** Une clé primaire est un attribut (ou un groupe d’attributs) dont la valeur identifie chaque enregistrement d’une relation de façon unique. Une clé étrangère est un attribut d’une relation dont les valeurs doivent être des valeurs de la clé primaire d’une autre relation : elle fait le lien entre les deux relations (ici, `photo.id_visiteur` référence `visiteur.id`).
+
+**Question 15.**
+
+```text
+SELECT DISTINCT nom, prenom
+FROM visiteur
+WHERE date = '2025-01-11';
+```
+
+**Question 16.** Les dates de 2024 sont comprises entre `’2024-01-01’` et `’2024-12-31’` :
+
+```text
+SELECT SUM(prix)
+FROM photo
+JOIN visiteur ON visiteur.id = photo.id_visiteur
+WHERE visiteur.nom = 'TURING' AND visiteur.prenom = 'Alan'
+  AND visiteur.date >= '2024-01-01' AND visiteur.date <= '2024-12-31';
+```
+
+**Question 17.** Ils voulaient connaître les noms et prénoms des visiteurs pris en photo sur la Grande roue à 12 h 34 le 26 juillet 2024 (par exemple pour retrouver les personnes concernées par un incident survenu à ce moment-là).
+
+**Question 18.** Le prix ne dépend plus seulement de la photo mais du support choisi. On peut :
+
+- créer une relation `support` (`id` : int, `nom` : text, `prix` : float) qui décrit chaque format ou support (A5, A6, poster, porte-clé…) ;
+
+- retirer l’attribut `prix` de la relation `photo` ;
+
+- créer une relation `achat` (`id` : int, `#id_photo` : int, `#id_support` : int, `quantite` : int) qui associe une photo à un support commandé, avec deux clés étrangères vers `photo` et `support`.
+
+Une même photo peut ainsi être vendue sur plusieurs supports.
+
 ## Corrigé — session 2025 — Pays étrangers (sujet 4)
 
 <span id="sb-2025-PaysEtrangers-PE4-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-PaysEtrangers-PE4)
@@ -5246,6 +12749,1440 @@ def tri_dictatorial_pile(p):
 ```
 
 Testé avec une classe `Pile` écrite à partir d’une liste Python : une pile contenant, du sommet vers le fond, 5, 2, 6, 8, 3, 7 contient ensuite 5, 6, 8 (5 au sommet) ; résultats conformes à l’algorithme sur des milliers de piles aléatoires, pile vide comprise.
+
+## Corrigé — session 2025 — Métropole (remplacement), jour 1
+
+<span id="sb-2025-MetropoleRemplacement-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-MetropoleRemplacement-J1)
+
+<span id="sb-2025-MetropoleRemplacement-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** La passerelle des machines du réseau `192.168.2.0/24` est le routeur **R2**, par son interface **G0** (la seule interface de R2 reliée à ce réseau).
+
+**Question 2.** Avec le masque /16, la partie machine occupe les deux derniers octets. L’adresse de diffusion est `172.16.255.255` ; la dernière adresse disponible, attribuée à la passerelle, est donc `172.16.255.254`.
+
+**Question 3.** Avec /30, il reste 2 bits pour la partie machine, soit $2^2 = 4$ adresses :
+
+- `50.50.50.4` : adresse du réseau ;
+
+- `50.50.50.5` : interface G2 de R1 (déjà attribuée) ;
+
+- `50.50.50.6` : seule adresse libre, attribuée à l’interface **G0 de R4** ;
+
+- `50.50.50.7` : adresse de diffusion.
+
+**Question 4.** Lignes manquantes (métrique RIP = nombre de routeurs à traverser après R1) :
+
+<table>
+<thead>
+<tr>
+<th colspan="3" style="text-align: left;">Lignes complétées (protocole RIP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Réseau de destination</td>
+<td style="text-align: left;">Interface de sortie</td>
+<td style="text-align: left;">Métrique</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>192.168.2.0/24</code></td>
+<td style="text-align: left;">G3</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>192.168.3.0/24</code></td>
+<td style="text-align: left;">G3</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>50.50.50.20/30</code></td>
+<td style="text-align: left;">G1</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>50.50.50.24/30</code></td>
+<td style="text-align: left;">G2</td>
+<td style="text-align: left;">1</td>
+</tr>
+</tbody>
+</table>
+
+192.168.2.0 est derrière R2 (G3) ; 192.168.3.0 derrière R2 puis R3. Le réseau `50.50.50.20/30` relie R4 et R5 : il est atteint avec la métrique 1 par G1 (R5) comme par G2 (R4), on garde G1, de numéro le plus faible. Le réseau `50.50.50.24/30` est atteint par R4 (G2).
+
+**Question 5.**
+
+```text
+              ((192, 168,  2,  0, 24), 'G3', 1),
+              ((192, 168,  3,  0, 24), 'G3', 2),
+```
+
+```text
+              ((50,   50, 50, 20, 30), 'G1', 1),
+              ((50,   50, 50, 24, 30), 'G2', 1)
+```
+
+**Question 6.** Un masque /30 commence par 30 bits à 1 : les trois premiers octets valent 255 et le dernier vaut $(1111\,1100)_2 = 252$.
+
+```text
+>>> mask_for_size(30)
+(255, 255, 255, 252)
+```
+
+**Question 7.** $50 = (0011\,0010)_2$ et $6 = (0000\,0110)_2$.
+
+```text
+adresse IP :  00110010.00110010.00110010.00000110
+masque     :  11111111.11111111.11111111.11111100
+           &  -----------------------------------
+              00110010.00110010.00110010.00000100
+```
+
+Le résultat est `50.50.50.4` : l’adresse `50.50.50.6/30` appartient au réseau `50.50.50.4/30`.
+
+**Question 8.**
+
+```text
+def is_in_network(address, network):
+    network_mask = mask_for_size(network[4])
+    for i in range(4):
+        if et_bit_a_bit(network_mask[i], address[i]) != network[i]:
+            return False
+    return True
+```
+
+**Question 9.** On parcourt la table de routage et on renvoie l’interface de la première ligne dont le réseau contient l’adresse de destination.
+
+```text
+def choose_interface(t_routage, destination_ip):
+    for ligne in t_routage:
+        reseau = ligne[0]
+        if is_in_network(destination_ip, reseau):
+            return ligne[1]
+    return None
+```
+
+**Question 10.** Avec $\text{coût} = \dfrac{10^{10}}{\text{débit}}$ :
+
+- Fast Ethernet (100 Mb/s $= 10^{8}$ bit/s) : coût $= 10^{10}/10^{8} = 100$ ;
+
+- Gigabit Ethernet (1 Gb/s $= 10^{9}$ bit/s) : coût $= 10^{10}/10^{9} = 10$ ;
+
+- Fibre (10 Gb/s $= 10^{10}$ bit/s) : coût $= 10^{10}/10^{10} = 1$.
+
+**Question 11.** Coûts des liaisons : R1-R2 = 10, R1-R4 = 100, R1-R5 = 10, R2-R3 = 10, R2-R4 = 1, R4-R5 = 10, R4-R6 = 1.
+
+<table>
+<thead>
+<tr>
+<th colspan="3" style="text-align: left;">Lignes complétées (protocole OSPF)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Réseau de destination</td>
+<td style="text-align: left;">Interface de sortie</td>
+<td style="text-align: left;">Métrique</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>192.168.2.0/24</code></td>
+<td style="text-align: left;">G3</td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>172.16.0.0/16</code></td>
+<td style="text-align: left;">G3</td>
+<td style="text-align: left;">12</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>10.0.0.0/8</code></td>
+<td style="text-align: left;">G1</td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>50.50.50.20/30</code></td>
+<td style="text-align: left;">G1</td>
+<td style="text-align: left;">10</td>
+</tr>
+</tbody>
+</table>
+
+Justification des chemins :
+
+- `192.168.2.0/24` : R1 $\to$ R2, coût 10 ;
+
+- `172.16.0.0/16` : R1 $\to$ R2 $\to$ R4 $\to$ R6, coût $10 + 1 + 1 = 12$ (au lieu de 100 + 1 par G2 ou $10 + 10 + 1 = 21$ par G1) ;
+
+- `10.0.0.0/8` : R1 $\to$ R5, coût 10 ;
+
+- `50.50.50.20/30` : ce réseau est directement relié à R5, d’où le coût 10 par G1 (par G3 : R1 $\to$ R2 $\to$ R4, coût 11).
+
+<span id="sb-2025-MetropoleRemplacement-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** La plus grande base de `carte_B` a une taille de **3** ; elle est issue de la cellule `carte_B[0][1]`, de coordonnées `(0,1)` (lignes 0 à 2, colonnes 1 à 3). Il n’y a pas de carré de taille 4 puisque la carte contient des 0.
+
+**Question 2.** Un carré constructible de `taille` cases de côté contient $\texttt{taille}\times\texttt{taille}$ cellules qui valent toutes 1 : la somme vaut $\texttt{taille}^2$.
+
+**Question 3.** On fait la somme des cellules du carré et on la compare à $\texttt{taille}^2$.
+
+```text
+def est_constructible(carte, i_coin, j_coin, taille):
+    s = 0
+    for i in range(i_coin, i_coin + taille):
+        for j in range(j_coin, j_coin + taille):
+            s = s + carte[i][j]
+    return s == taille * taille
+```
+
+**Question 4.**
+
+```text
+def plus_grande_base_exhaustive(carte):
+    n = len(carte)
+    # les tailles vont de n à 1, de -1 en -1
+    for taille in range(n, 0, -1):
+        i = 0
+        while i + taille <= n:
+            j = 0
+            while j + taille <= n:
+                if est_constructible(carte, i, j, taille):
+                    return (taille, i, j)
+                j = j + 1
+            i = i + 1
+```
+
+**Question 5.** D’après la figure 1, le nombre de carrés à étudier croît très vite avec la largeur de la carte : environ 9 millions de carrés pour une carte de largeur 300 (il augmente comme $n^3$). De plus, tester un carré de taille $t$ demande $t^2$ additions. Pour une grande carte, le nombre d’opérations devient énorme et le temps de calcul beaucoup trop long : la méthode exhaustive est inutilisable en pratique.
+
+**Partie B**
+
+**Question 6.**
+
+```text
+aux_B = [
+    [1, 3, 2, 1],
+    [0, 2, 2, 1],
+    [0, 1, 2, 1],
+    [1, 0, 1, 1],
+]
+```
+
+On retrouve bien la base de taille 3 issue de la cellule `(0,1)`.
+
+**Question 7.**
+
+- `carte_C[0][3]` vaut 0, donc $a = 0$.
+
+- `carte_C[1][0]` vaut 1, donc $b = 1 + \min(3, 0, 2) = 1$ (valeurs de `aux_C[2][0]`, `aux_C[1][1]`, `aux_C[2][1]`).
+
+- `carte_C[3][3]` vaut 1, donc $c = 1 + \min(2, 2, 2) = 3$ (valeurs de `aux_C[4][3]`, `aux_C[3][4]`, `aux_C[4][4]`).
+
+- `carte_C[4][0]` vaut 1, donc $d = 1 + \min(1, 2, 1) = 2$ (valeurs de `aux_C[5][0]`, `aux_C[4][1]`, `aux_C[5][1]`).
+
+**Question 8.**
+
+```text
+        aux[n - 1][k] = carte[n - 1][k]
+        aux[k][n - 1] = carte[k][n - 1]
+```
+
+```text
+        for j in range(n - 2, -1, -1):
+            if carte[i][j] == 1:
+```
+
+**Question 9.** On cherche la valeur maximale de `aux` et sa position.
+
+```text
+    for i in range(n):
+        for j in range(n):
+            if aux[i][j] > taille_max:
+                taille_max = aux[i][j]
+                i_max = i
+                j_max = j
+    return (taille_max, i_max, j_max)
+```
+
+**Question 10.** La réponse est **3,6 secondes**. Le calcul de `aux` puis la recherche du maximum parcourent chacun une fois les $n \times n$ cellules, avec un nombre constant d’opérations par cellule : le coût est quadratique en $n$. En passant de $n = 1\,000$ à $n = 3\,000$, la largeur est multipliée par 3, donc le temps est multiplié par $3^2 = 9$ : $0{,}4 \times 9 = 3{,}6$ secondes.
+
+<span id="sb-2025-MetropoleRemplacement-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A. Corrélation avec la présence des plantes**
+
+**Question 1.** Une clé primaire est un attribut (ou un ensemble d’attributs) dont la valeur identifie de façon unique chaque enregistrement d’une table : deux lignes de la table ne peuvent pas avoir la même valeur de clé primaire.
+
+**Question 2.** Plusieurs papillons ont le même habitat (par exemple Monarque, Citron de Provence et Petite Tortue vivent tous dans les « Prairies ») : l’attribut `habitat` ne permet pas d’identifier un papillon de façon unique, il ne peut donc pas être une clé primaire.
+
+**Question 3.** La requête renvoie la taille du Machaon : `85`.
+
+**Question 4.**
+
+```text
+UPDATE papillon
+SET taille = 50
+WHERE nomCo = 'Petite Tortue';
+```
+
+(On peut aussi utiliser la condition `WHERE num = 462`.)
+
+**Question 5.**
+
+```text
+SELECT nomCo
+FROM papillon
+WHERE habitat = 'Prairies' AND taille < 55;
+```
+
+**Question 6.** La seule plante de la zone « Asie » (zone 4) est le coquelicot ; la requête renvoie `Papaver rhoeas`.
+
+**Question 7.** On joint les deux tables sur l’attribut `habitat`.
+
+```text
+SELECT papillon.nomCo, plante.nomCo
+FROM papillon
+JOIN plante ON papillon.habitat = plante.habitat
+WHERE papillon.taille < 55;
+```
+
+**Question 8.** Le seul papillon et la seule plante de la zone « Europe » (zone 6) sont le Paon-du-jour et le Lilas. La requête renvoie une ligne : `Paon-du-jour | Lilas`.
+
+**Question 9.** On joint les tables sur la zone géographique et on garde la ligne du coquelicot.
+
+```text
+SELECT papillon.nomCo
+FROM papillon
+JOIN plante ON papillon.zone = plante.zone
+WHERE plante.nomCo = 'Coquelicot';
+```
+
+Sur les extraits donnés, on obtient `Robert-le-Diable` (zone 4, Asie).
+
+**Partie B. Classification d’une nouvelle espèce**
+
+**Question 10.**
+
+```text
+        j = i
+        while j > 0 and collec[j - 1]['taille'] > pap['taille']:
+```
+
+```text
+            j = j - 1
+```
+
+```text
+    return collec
+```
+
+**Question 11.** C’est le **tri par insertion** : on insère chaque élément à sa place dans la partie déjà triée située à sa gauche, en décalant vers la droite les éléments plus grands.
+
+**Question 12.** Le coût est **quadratique**. Dans le pire cas (liste triée dans l’ordre décroissant), l’insertion de l’élément d’indice $i$ demande $i$ décalages ; au total $1 + 2 + \dots + (n-1) = \dfrac{n(n-1)}{2}$ décalages, ce qui est de l’ordre de $n^2$.
+
+**Question 13.** Pour classer un nouvel élément, on calcule sa distance (selon les caractéristiques connues : taille, couleurs…) à tous les éléments déjà classés, on retient les $k$ éléments les plus proches, et on attribue au nouvel élément la classe (ici l’espèce) la plus représentée parmi ces $k$ voisins.
+
+**Question 14.**
+
+```text
+        while j < len(seq) and chaine[i + j] == seq[j]:
+```
+
+```text
+        if j == len(seq):
+```
+
+On compare les caractères de `seq` un par un avec ceux de `chaine` à partir de l’indice `i` ; si on est arrivé au bout de `seq`, tous les caractères coïncident et la séquence est trouvée à l’indice `i`.
+
+**Question 15.** Dans l’algorithme de Boyer-Moore-Horspool, on place la séquence sous la chaîne et on compare les caractères **de droite à gauche**, en partant du dernier caractère de la séquence. En cas de différence, on regarde le caractère de la chaîne aligné avec la dernière position de la séquence : la table `decalage` (calculée une seule fois au départ) indique de combien on peut faire avancer la séquence pour aligner ce caractère avec sa dernière occurrence dans la séquence ; s’il n’apparaît pas dans la séquence, on avance de toute la longueur `n`.
+
+Avantage : la recherche naïve avance toujours d’un seul cran, alors que Boyer-Moore-Horspool saute souvent plusieurs positions d’un coup. Il fait en général beaucoup moins de comparaisons, ce qui compte pour des chaînes d’ADN très longues.
+
+## Corrigé — session 2025 — Métropole (remplacement), jour 2
+
+<span id="sb-2025-MetropoleRemplacement-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-MetropoleRemplacement-J2)
+
+<span id="sb-2025-MetropoleRemplacement-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A : la clef de chiffrement**
+
+**Question 1.** Les lettres de la clef sans doublon sont E, P, R, U, V, D, N, S, I ; on complète ensuite avec les lettres restantes de l’alphabet (sans W) dans l’ordre alphabétique :
+
+|  E  |  P  |  R  |  U  |  V  |
+|:---:|:---:|:---:|:---:|:---:|
+|  D  |  N  |  S  |  I  |  A  |
+|  B  |  C  |  F  |  G  |  H  |
+|  J  |  K  |  L  |  M  |  O  |
+|  Q  |  T  |  X  |  Y  |  Z  |
+
+**Question 2.**
+
+```text
+    assert not ('W' in clef), "la clef ne doit pas contenir la lettre W"
+```
+
+**Question 3.** La lettre d’indice `i` de la liste va à la ligne `i // 5` et à la colonne `i % 5` :
+
+```text
+        carre[i // 5][i % 5] = liste_clef[i]
+```
+
+**Partie B : chiffrer un message**
+
+**Question 4.** Les deux lettres sont différentes : on forme le digramme avec ces deux lettres.
+
+```text
+            digrammes.append(message[i] + message[i+1])
+```
+
+**Question 5.** `[’BO’, ’NJ’, ’OU’, ’RX’]` (le R reste seul et est complété par un X).
+
+**Question 6.** Avec le carré PLAYFAIR :
+
+- `BO` : même colonne, on prend les lettres du dessous : `HV` ;
+
+- `NJ` : rectangle, on prend les coins opposés sur la même ligne : `QG` ;
+
+- `OU` : rectangle : `NV` ;
+
+- `RX` : rectangle : `CU`.
+
+Le message chiffré est `HVQGNVCU`.
+
+**Question 7.** On parcourt le carré jusqu’à trouver la lettre.
+
+```text
+def ligne_colonne(lettre, carre):
+    for i in range(5):
+        for j in range(5):
+            if carre[i][j] == lettre:
+                return (i, j)
+```
+
+**Question 8.**
+
+```text
+def sur_la_meme_ligne(digramme, carre):
+    i1, j1 = ligne_colonne(digramme[0], carre)
+    i2, j2 = ligne_colonne(digramme[1], carre)
+    return i1 == i2
+```
+
+**Question 9.** Même colonne : on descend d’une ligne (modulo 5). Sinon : chaque lettre garde sa ligne et prend la colonne de l’autre lettre.
+
+```text
+        digramme_chiffre = carre[(i1 + 1) % 5][j1] + carre[(i2 + 1) % 5][j2]
+```
+
+```text
+        digramme_chiffre = carre[i1][j2] + carre[i2][j1]
+```
+
+**Question 10.**
+
+```text
+def chiffrer_playfair(message, clef):
+    carre = creer_carre(creer_liste_clef(clef))
+    message_chiffre = ''
+    for digramme in couper_en_digrammes(message):
+        message_chiffre = message_chiffre + chiffrer_digramme(digramme, carre)
+    return message_chiffre
+```
+
+L’appel `chiffrer_playfair(’VIVELANSI’, ’PLAYFAIR’)` renvoie bien `’TBTHAYOMCT’`.
+
+<span id="sb-2025-MetropoleRemplacement-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** La commande est `ls -l` : elle liste le contenu du répertoire courant au format long (permissions, nombre de liens, propriétaire, groupe, taille, date, nom).
+
+**Question 2.** Les permissions de `verify.sh` sont `-rwxrw-r--` :
+
+- le propriétaire (user, `alovelace`) peut lire, écrire et exécuter le fichier ;
+
+- les membres du groupe (group, `www-data`) peuvent le lire et le modifier, mais pas l’exécuter ;
+
+- les autres utilisateurs (other) peuvent seulement le lire.
+
+**Question 3.** Le propriétaire de `concat.pls` est `root`. Il supprime le fichier avec la commande :
+
+```text
+rm concat.pls
+```
+
+**Question 4.** `g-wx` retire (`-`) aux membres du groupe (`g`) du fichier les droits d’écriture (`w`) et d’exécution (`x`). Les permissions de `todo.txt` passent de `-rwxrwxr--` à `-rwxr--r--` : les membres du groupe `adminsys` ne peuvent plus que lire le fichier ; les droits du propriétaire et des autres utilisateurs ne changent pas.
+
+*Remarque :* seul le propriétaire du fichier (ici `root`) ou l’administrateur peut modifier ses permissions. Si la commande est lancée par `alovelace`, l’utilisatrice de la Figure 1, elle échoue (« Opération non permise ») et rien ne change ; la réponse ci-dessus suppose qu’elle est lancée par `root`.
+
+**Partie B**
+
+**Question 5.** `’rw-’` donne le motif binaire `110`, soit $1 \times 4 + 1 \times 2 + 0 \times 1 = 6$.
+
+**Question 6.** On lit les bits de gauche à droite en multipliant à chaque fois par 2 (méthode de Horner).
+
+```text
+def bin_to_oct(motif):
+    valeur = 0
+    for bit in motif:
+        valeur = 2 * valeur + int(bit)
+    return valeur
+```
+
+On peut aussi écrire directement `return 4 * int(motif[0]) + 2 * int(motif[1]) + int(motif[2])`.
+
+**Question 7.** Chaque `’-’` donne `’0’` et chaque lettre donne `’1’` : `mystere(’rw-r-xr--’)` renvoie `’110101100’`.
+
+**Question 8.**
+
+```text
+  return str(bin_to_oct(user)) + str(bin_to_oct(group)) + str(bin_to_oct(other))
+```
+
+**Partie C**
+
+**Question 9.**
+
+```text
+mon_fichier = Fichier('concat.pls', 1257, 'root', 'www-data', 'rw-r--r--')
+```
+
+**Question 10.**
+
+```text
+  def chown(self, nouveau_proprio):
+    self.proprietaire = nouveau_proprio
+```
+
+**Question 11.** Le fichier est exécutable par son propriétaire si le troisième caractère de la représentation symbolique (indice 2) est `’x’`.
+
+```text
+def get_executable(fichiers, proprio):
+    resultat = []
+    for f in fichiers:
+        if f.proprietaire == proprio and f.permission[2] == 'x':
+            resultat.append(f)
+    return resultat
+```
+
+<span id="sb-2025-MetropoleRemplacement-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+Les requêtes utilisent les noms d’attributs des tables (`id_commande`, `date_commande`, `total_commande`, `ville`), le schéma de la Figure 1 n’étant pas cohérent avec elles sur ces noms.
+
+**Question 1.** Boulangerie du Coin a le numéro de fournisseur 4. La catégorie et la quantité en stock ne sont pas données par l’énoncé : on choisit la catégorie `’Alimentaire’` et un stock de 0 (produit pas encore livré).
+
+```text
+INSERT INTO Produits
+  (id_produit, nom, categorie, prix, quantite_stock, id_fournisseur)
+VALUES (10, 'Croissant', 'Alimentaire', 0.90, 0, 4);
+```
+
+On peut aussi accepter une requête qui ne renseigne que les attributs connus (les autres prennent alors la valeur `NULL`).
+
+**Question 2.**
+
+```text
+UPDATE Fournisseurs
+SET adresse = '78 Rue des Jeux', ville = 'Elbeuf'
+WHERE nom = 'Livres en Folie';
+```
+
+(Le pays reste la France ; on peut aussi écrire `WHERE id_fournisseur = 3`.)
+
+**Question 3.** La requête affiche le nom de tous les produits de la catégorie « Alimentaire » : sur l’extrait, Yaourts blanc x 4, Lait et Pain (et Croissant s’il a été ajouté à la question 1).
+
+**Question 4.** On affiche les lignes de `Details` des commandes dont le total est au moins 1000 € :
+
+```text
+SELECT Details.*
+FROM Details
+JOIN Commandes ON Details.id_commande = Commandes.id_commande
+WHERE Commandes.total_commande >= 1000;
+```
+
+Sur l’extrait, on obtient les lignes 3 et 4 de `Details` (commande 2).
+
+On peut aussi accepter : `SELECT * FROM Commandes WHERE total_commande >= 1000;` si l’on comprend « détails » au sens des informations de la commande.
+
+**Question 5.**
+
+```text
+SELECT nom
+FROM Fournisseurs
+WHERE pays = 'Espagne' OR pays = 'Italie';
+```
+
+**Question 6.**
+
+```text
+SELECT DISTINCT Fournisseurs.nom
+FROM Fournisseurs
+JOIN Produits ON Fournisseurs.id_fournisseur = Produits.id_fournisseur
+WHERE Produits.categorie = 'Alimentaire';
+```
+
+Résultat sur l’extrait : Laiteries Unies et Boulangerie du Coin. `DISTINCT` évite d’afficher deux fois Laiteries Unies, qui fournit deux produits alimentaires.
+
+**Question 7.** Il faut joindre les quatre tables.
+
+```text
+SELECT Commandes.id_commande, Commandes.date_commande, Fournisseurs.nom
+FROM Commandes
+JOIN Details ON Commandes.id_commande = Details.id_commande
+JOIN Produits ON Details.id_produit = Produits.id_produit
+JOIN Fournisseurs ON Produits.id_fournisseur = Fournisseurs.id_fournisseur
+WHERE Produits.categorie = 'Vêtement';
+```
+
+Résultat sur l’extrait : commande 2 du 08/12/2024, avec Moda e stile et Estilo Español.
+
+**Question 8.** En appliquant l’algorithme de Dijkstra depuis T, on obtient les distances minimales : B 250, M 400, L 405, N $250 + 340 = 590$, P $405 + 465 = 870$, S $405 + 470 = 875$, puis C $\min(590 + 550,\ 870 + 300,\ 875 + 600) = 1140$.
+
+Le plus court chemin est **Toulouse – Bordeaux – Nantes – Calais**, de longueur 1140 km (le chemin T – L – P – C mesure 1170 km).
+
+**Question 9.** Parcours en profondeur depuis C : **C, N, B, T, L, M, P, S**.
+
+(C $\to$ N $\to$ B $\to$ T $\to$ L $\to$ M ; M n’a plus de voisin non visité, on remonte à L $\to$ P $\to$ S.)
+
+**Question 10.** Parcours en largeur depuis C : **C, N, P, S, B, L, T, M**.
+
+(Voisins de C : N, P, S ; puis ceux de N : B, L ; ceux de P et de S sont déjà vus ; voisin de B : T ; voisin de L : M.)
+
+**Question 11.** Le graphe est non orienté : on ajoute la route dans les deux sens.
+
+```text
+graphe['Lyon']['Marseille'] = 315
+graphe['Marseille']['Lyon'] = 315
+```
+
+**Question 12.**
+
+```text
+def distance(graphe, ville1, ville2):
+    if ville2 in graphe[ville1]:
+        return graphe[ville1][ville2]
+    return None
+```
+
+**Question 13.** On additionne les distances des routes successives du chemin renvoyé par `trouver_chemin` (on suppose qu’elle renvoie `None` s’il n’y a pas de chemin).
+
+```text
+def distance_totale(graphe, ville1, ville2):
+    chemin = trouver_chemin(graphe, ville1, ville2)
+    if chemin is None:
+        return None
+    total = 0
+    for i in range(len(chemin) - 1):
+        total = total + distance(graphe, chemin[i], chemin[i + 1])
+    return total
+```
+
+**Question 14.** `graphe[’Paris’][’Nantes’]` vaut `[385, 3.47]` ; l’élément d’indice 1 est la durée : `3.47`.
+
+**Question 15.**
+
+```text
+def ratio_duree_distance(graphe):
+    for ville, connexions in graphe.items():
+        for destination, valeurs in connexions.items():
+            distance, duree = valeurs
+            ratio = round(duree / distance, 3)
+            graphe[ville][destination].append(ratio)
+    return graphe
+```
+
+**Question 16.** C’est un algorithme **glouton** : à chaque étape, il fait le choix qui paraît le meilleur sur le moment (l’arête de plus petit ratio), sans revenir en arrière.
+
+**Question 17.** On part de Toulouse et on prend à chaque étape l’arête de plus petit ratio vers une ville non encore visitée :
+
+- Toulouse : Bordeaux (0,010), Lyon (0,012), Marseille (0,015) $\to$ Bordeaux ;
+
+- Bordeaux : Nantes (0,012) $\to$ Nantes ;
+
+- Nantes : Paris (0,009), Lyon (0,012), Calais (0,015) $\to$ Paris ;
+
+- Paris : Strasbourg (0,013), Lyon (0,012), Calais (0,011) $\to$ Calais.
+
+Chemin obtenu : **Toulouse – Bordeaux – Nantes – Paris – Calais**.
+
+## Corrigé — session 2025 — Nouvelle-Calédonie, jour 1
+
+<span id="sb-2025-NouvelleCaledonie-J1-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-NouvelleCaledonie-J1)
+
+<span id="sb-2025-NouvelleCaledonie-J1-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** Le parcours en largeur depuis A visite d’abord A, puis tous les sommets à distance 1 de A (B, C, E, dans un ordre quelconque), puis ceux à distance 2 (D), puis ceux à distance 3 (F).
+
+- ABCDEF : D (distance 2) est visité avant E (distance 1) : ce n’est pas un parcours en largeur ;
+
+- **ABCEDF** : on visite A, puis ses voisins B, C, E, puis D, puis F : c’est un parcours en largeur ;
+
+- ABCDFE : D et F sont visités avant E : ce n’est pas un parcours en largeur.
+
+**Question 2.** F n’a qu’un voisin direct, D :
+
+<table>
+<thead>
+<tr>
+<th colspan="3" style="text-align: left;">Table de routage de F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">routeur</td>
+<td style="text-align: left;">nombre de sauts</td>
+<td style="text-align: left;">prochain routeur</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">–</td>
+</tr>
+</tbody>
+</table>
+
+**Question 3.** A reçoit les tables initiales de ses voisins B, C et E. B ne lui apprend rien ; C et E lui font découvrir D, à 1 saut d’eux, donc à 2 sauts de A. Selon que A traite d’abord la table de C ou celle de E, le prochain routeur vers D est C ou E :
+
+<table>
+<thead>
+<tr>
+<th colspan="3" style="text-align: left;">Table de routage de A après une itération</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">routeur</td>
+<td style="text-align: left;">nombre de sauts</td>
+<td style="text-align: left;">prochain routeur</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">E</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">C (ou E)</td>
+</tr>
+</tbody>
+</table>
+
+**Question 4.** Après la $k$-ième itération, chaque routeur connaît toutes les routes d’au plus $k+1$ sauts. Le plus long des plus courts chemins du réseau compte 4 sauts (de B à F : B-A-C-D-F). Les tables changent donc encore lors des itérations 1, 2 et 3, et sont complètes à l’issue de la **3<sup>e</sup> itération** : à partir de là, elles ne varient plus (la 4<sup>e</sup> itération ne modifie plus rien). Une simulation en Python des itérations confirme ce résultat.
+
+*Remarque : l’énoncé est ambigu ; si l’on comprend « la première itération qui ne modifie plus aucune table », la réponse est 4.*
+
+**Question 5.** Avec la liaison E-F, F devient accessible depuis A en 2 sauts par E ; D reste à 2 sauts, par C ou par E :
+
+<table>
+<thead>
+<tr>
+<th colspan="3" style="text-align: left;">Table de routage de A après stabilisation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">routeur</td>
+<td style="text-align: left;">nombre de sauts</td>
+<td style="text-align: left;">prochain routeur</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">E</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">C (ou E)</td>
+</tr>
+<tr>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">E</td>
+</tr>
+</tbody>
+</table>
+
+**Partie B**
+
+**Question 6.**
+
+```text
+    def relie(self, autre):
+        if autre not in self.voisins:
+            self.voisins.append(autre)
+            self.nb_sauts[autre] = 1
+            self.prochain[autre] = None
+            if self not in autre.voisins:
+                autre.relie(self)
+```
+
+**Question 7.**
+
+```text
+    def relie_liste(self, lst):
+        for r in lst:
+            self.relie(r)
+```
+
+**Question 8.** Les liaisons de A sont déjà faites ; il reste C-E, C-D, D-E et D-F :
+
+```text
+A.relie_liste([B, C, E])
+C.relie_liste([E, D])
+D.relie_liste([E, F])
+```
+
+**Question 9.** Passer par `autre` coûte un saut de plus que la route connue par `autre` :
+
+```text
+    def met_a_jour_table(self, autre):
+        for r in autre.nb_sauts:
+            if r != self:
+                if (r not in self.nb_sauts or
+                    self.nb_sauts[r] > autre.nb_sauts[r] + 1):
+                    self.nb_sauts[r] = autre.nb_sauts[r] + 1
+                    self.prochain[r] = autre
+```
+
+**Question 10.**
+
+```text
+    def itere_rip(self):
+        for voisin in self.voisins:
+            self.met_a_jour_table(voisin)
+```
+
+**Question 11.**
+
+```text
+def iteration_rip(l_routeurs):
+    for r in l_routeurs:
+        r.itere_rip()
+```
+
+**Question 12.** On appelle `met_a_jour_table` pour chaque voisin (sans s’arrêter au premier `True`) et on retient s’il y a eu au moins une modification :
+
+```text
+    def itere_rip(self):
+        modifie = False
+        for voisin in self.voisins:
+            if self.met_a_jour_table(voisin):
+                modifie = True
+        return modifie
+```
+
+**Question 13.** On recommence une itération complète tant que la précédente a modifié au moins une table :
+
+```text
+modification = True
+while modification:
+    modification = False
+    for r in liste_routeurs:
+        if r.itere_rip():
+            modification = True
+```
+
+Exécuté sur le graphe de la figure 1, ce programme s’arrête et donne par exemple pour A : B, C, E à 1 saut, D à 2 sauts et F à 3 sauts (prochain routeur C), conformément à la partie A.
+
+<span id="sb-2025-NouvelleCaledonie-J1-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Seul le lac Vert (1 266 m) est à une altitude inférieure ou égale à 2 000 m : la requête renvoie une seule ligne, `Lac Vert`.
+
+**Question 2.** Le parking de Chamonix a l’identifiant 1 ; les randonnées 1 et 3 en partent et arrivent aux lacs 1 et 2 : on peut atteindre le **Lac Blanc** et les **Lacs Noirs**.
+
+**Question 3.**
+
+```text
+SELECT coord_GPS
+FROM parking
+WHERE commune = 'Passy' AND altitude > 800 AND altitude < 1000;
+```
+
+**Question 4.** On relie les trois tables par deux jointures :
+
+```text
+SELECT lac.nom
+FROM lac
+JOIN rando ON rando.arrivee = lac.idL
+JOIN parking ON parking.idP = rando.depart
+WHERE parking.commune = 'Cordon' AND parking.altitude = 1300;
+```
+
+**Question 5.** Le lac doit être inséré **avant** la randonnée, car la clé étrangère `arrivee` de la randonnée doit référencer un lac existant :
+
+```text
+INSERT INTO lac VALUES (42, 'Lac d''Anterne', 2059);
+INSERT INTO rando VALUES (100, 3, 42);
+```
+
+(Dans une chaîne SQL, l’apostrophe s’écrit en la doublant.)
+
+**Question 6.**
+
+```text
+UPDATE lac
+SET nom = 'Lac d''Anterne'
+WHERE idL = 42;
+```
+
+**Question 7.** Il faut d’abord supprimer les randonnées qui partent de ce parking (elles le référencent par la clé étrangère `depart`), puis le parking lui-même :
+
+```text
+DELETE FROM rando WHERE depart = 28;
+DELETE FROM parking WHERE idP = 28;
+```
+
+**Question 8.**
+
+```text
+def get_parking(randos):
+    parkings = []
+    for rando in randos:
+        if rando.depart not in parkings:
+            parkings.append(rando.depart)
+    return parkings
+```
+
+**Question 9.**
+
+```text
+def get_nb_rando(parking, randos):
+    nb = 0
+    for rando in randos:
+        if rando.depart == parking:
+            nb = nb + 1
+    return nb
+```
+
+**Question 10.** On utilise les deux fonctions précédentes :
+
+```text
+def nb_rando_par_parking(randos):
+    resultat = {}
+    for parking in get_parking(randos):
+        resultat[parking] = get_nb_rando(parking, randos)
+    return resultat
+```
+
+On peut aussi accepter une version en un seul parcours de la liste, qui ajoute 1 au compteur du parking de départ de chaque randonnée (en créant la clé avec la valeur 1 si elle n’existe pas encore). Sur l’exemple de l’énoncé, les deux versions renvoient `{1: 2, 2: 1}`.
+
+<span id="sb-2025-NouvelleCaledonie-J1-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A : Modélisation du problème**
+
+**Question 1.** Chaque case contient un chiffre entre 1 et 9 et une ligne compte 5 cases : la somme des cases restantes vaut au plus $5 \times 9 = 45$. Comme on garde au moins un chiffre par ligne et que les chiffres sont non nuls, cette somme vaut au moins 1. Une cible en dehors de $[1 ; 45]$ ne pourrait jamais être atteinte.
+
+**Question 2.** La plus petite cible est **2** (on ne garde que le 2, le plus petit chiffre de la ligne). La plus grande est **25** (on garde tout : $6+4+5+8+2 = 25$).
+
+**Question 3.**
+
+```text
+def extraireLigne(plateau, i):
+    ligne = []
+    for j in range(5):
+        ligne.append(plateau[i][j])
+    return ligne
+```
+
+(Renvoyer directement `plateau[i]` convient aussi, mais la liste renvoyée est alors la ligne du plateau elle-même et non une copie.)
+
+**Question 4.**
+
+```text
+def extraireColonne(plateau, i):
+    colonne = []
+    for k in range(5):
+        colonne.append(plateau[k][i])
+    return colonne
+```
+
+**Partie B : Simplification du problème**
+
+**Question 5.**
+
+```text
+solution = [[0, 9, 2, 0, 2],
+            [8, 0, 0, 0, 1],
+            [7, 0, 3, 2, 0],
+            [0, 4, 0, 0, 2],
+            [0, 0, 0, 0, 4]]
+```
+
+**Question 6.** Les cibles des lignes sont 13, 9, 12, 6 et 4. Aucun chiffre ne dépasse la cible sur L0, L1 et L2 ; sur L3 (cible 6) on élimine le 8 ; sur L4 (cible 4) on élimine les 8 et le 6 :
+
+```text
+[[7, 9, 2, 3, 2],
+ [8, 6, 3, 5, 1],
+ [7, 7, 3, 2, 7],
+ [6, 4, 5, 0, 2],
+ [0, 0, 0, 0, 4]]
+```
+
+On peut aussi accepter le plateau obtenu en appliquant ensuite la règle aux colonnes : la cible 2 de C3 élimine en plus le 3 de L0 et le 5 de L1.
+
+**Question 7.** Ligne 4 : `cible = ciblesLignes[i]` ; ligne 10 : `cible = ciblesColonnes[j]`.
+
+**Question 8.**
+
+```text
+def unImpair(tab):
+    nb_impairs = 0
+    for x in tab:
+        if x % 2 == 1:
+            nb_impairs = nb_impairs + 1
+    return nb_impairs == 1
+```
+
+**Question 9.**
+
+```text
+def regle2(plateau, ciblesLignes, ciblesColonnes):
+    for i in range(5):
+        ligne = extraireLigne(plateau, i)
+        cible = ciblesLignes[i]
+        if cible % 2 == 0 and unImpair(ligne):
+            for j in range(5):
+                if plateau[i][j] % 2 == 1:
+                    plateau[i][j] = 0
+    for j in range(5):
+        colonne = extraireColonne(plateau, j)
+        cible = ciblesColonnes[j]
+        if cible % 2 == 0 and unImpair(colonne):
+            for i in range(5):
+                if plateau[i][j] % 2 == 1:
+                    plateau[i][j] = 0
+```
+
+Appliquée au plateau de la figure 1 après la règle 1, cette fonction élimine bien le 5 de la ligne L3.
+
+**Partie C : Problème sur une ligne et représentation binaire**
+
+**Question 10.** Le masque `[1, 1, 0, 0, 1]` garde le 1<sup>er</sup>, le 2<sup>e</sup> et le 5<sup>e</sup> élément : $1 + 2 + 2 = 5$, c’est bien la cible. Les autres masques solutions sont :
+
+- `[0, 0, 0, 1, 0]` (on garde le 5) ;
+
+- `[0, 1, 1, 0, 0]` ($2 + 3$) ;
+
+- `[0, 0, 1, 0, 1]` ($3 + 2$).
+
+**Question 11.**
+
+```text
+def somme(tab, masque):
+    s = 0
+    for i in range(5):
+        if masque[i] == 1:
+            s = s + tab[i]
+    return s
+```
+
+**Question 12.** $26 = 16 + 8 + 2$, donc $26 = (11010)_2$ : `[1, 1, 0, 1, 0]`.
+
+**Question 13.** Sur 5 bits, on a $2^5 = 32$ combinaisons possibles : le plus petit entier est $(00000)_2 = 0$ et le plus grand $(11111)_2 = 16+8+4+2+1 = 31$. Les entiers de 0 à 31 correspondent exactement aux 32 masques possibles d’une liste de 5 éléments.
+
+**Question 14.** On obtient les bits par divisions successives par 2, en remplissant la liste par la fin :
+
+```text
+def dec2bin(n):
+    bits = [0, 0, 0, 0, 0]
+    for i in range(4, -1, -1):
+        bits[i] = n % 2
+        n = n // 2
+    return bits
+```
+
+**Question 15.**
+
+```text
+def masques_solutions(tab, cible):
+    solutions = []
+    for n in range(32):
+        masque = dec2bin(n)
+        if somme(tab, masque) == cible:
+            solutions.append(masque)
+    return solutions
+```
+
+Par exemple, `masques_solutions([1, 2, 3, 5, 2], 5)` renvoie les quatre masques de la question 10.
+
+**Partie D : Retour au jeu « Objectif somme »**
+
+**Question 16.** Le masque `[1, 1, 1, 1, 1]` donne la somme de toutes les cases (les cases vides valent 0) :
+
+```text
+def teste_solution(plateau, ciblesLignes, ciblesColonnes):
+    tout = [1, 1, 1, 1, 1]
+    for i in range(5):
+        if somme(extraireLigne(plateau, i), tout) != ciblesLignes[i]:
+            return False
+    for j in range(5):
+        if somme(extraireColonne(plateau, j), tout) != ciblesColonnes[j]:
+            return False
+    return True
+```
+
+Cette fonction renvoie `True` pour la solution de la figure 1 et `False` pour le plateau de départ.
+
+## Corrigé — session 2025 — Nouvelle-Calédonie, jour 2
+
+<span id="sb-2025-NouvelleCaledonie-J2-corr" class="ancre"></span> [$\uparrow$ sujet](sujets-de-bac-2023-2026.md#sb-2025-NouvelleCaledonie-J2)
+
+<span id="sb-2025-NouvelleCaledonie-J2-c1" class="ancre"></span>
+
+### Corrigé de l’exercice 1 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A : Cryptographie symétrique**
+
+**Question 1.** `m2 = code(m1, cle)`
+
+**Partie B : Cryptographie asymétrique**
+
+**Question 2.** Bob utilise sa clé associée, qu’il est le seul à connaître : `m2 = code(m1, cle2_b)`
+
+**Question 3.** Eve connaît `m1` et la clé `cle1_b` (publiée sur Internet), mais un message chiffré avec `cle1_b` ne peut être retrouvé qu’avec l’autre clé, `cle2_b`. Or `cle2_b` n’a jamais circulé sur le réseau et on ne peut pas la déduire de `cle1_b` : Eve ne peut donc pas déchiffrer `m1`.
+
+**Question 4.** La clé publique est `cle1_b` (diffusée à tous, elle sert à chiffrer un message pour Bob) ; la clé privée est `cle2_b` (gardée secrète par Bob, elle sert à déchiffrer). De même, pour Alice, `cle1_a` est publique et `cle2_a` est privée.
+
+**Question 5.** Bob chiffre sa réponse avec la clé publique d’Alice, puis Alice la déchiffre avec sa clé privée :
+
+```text
+# chez Bob
+r = 'Bien reçu. Rendez-vous à 16h donc.'
+r1 = code(r, cle1_a)       # r1 est envoyé sur le réseau
+# chez Alice
+r2 = code(r1, cle2_a)      # r2 est égal à r
+```
+
+**Question 6.** Avec une seule clé (chiffrement symétrique), Alice et Bob doivent partager cette clé secrète, donc se la transmettre : si elle passe par le réseau, Eve l’intercepte, comme dans la partie A. Avec deux clés, la clé qui sert à chiffrer peut être rendue publique sans danger, et la clé qui sert à déchiffrer n’a jamais besoin de circuler : le problème de l’échange de la clé disparaît.
+
+**Partie C : Signature**
+
+**Question 7.** Bob calcule `code(m0_s, cle1_a)` avec la clé publique d’Alice et compare le résultat au message reçu. S’il retrouve exactement `m0`, c’est que `m0_s` a été obtenu en chiffrant `m0` avec `cle2_a`, que seule Alice possède : le message vient bien d’Alice.
+
+Mallory, lui, ne connaît pas `cle2_a` : il ne peut pas fabriquer la signature `code(m3, cle2_a)` de son message `m3`. S’il envoie `m3` accompagné de `m0_s` (ou d’une signature inventée), Bob obtient en déchiffrant la signature un texte différent de `m3` et détecte la fraude.
+
+**Partie D : Signature par empreinte**
+
+**Question 8.** $1 \times |97 - 98| + 2 \times |99 - 97| = 1 + 4 = 5$.
+
+**Question 9.**
+
+```text
+def reduction(s):
+    r = 0
+    for i in range(1, len(s)):
+        r = r + i * abs(ord(s[i]) - ord(s[i - 1]))
+    return r
+```
+
+On obtient bien 9, 62073 et 53681 pour les trois exemples de l’énoncé.
+
+**Question 10.** Bob reçoit `m0` et `m0_s`. Il calcule lui-même l’empreinte du message reçu, `str(reduction(m0))`, puis déchiffre la signature avec la clé publique d’Alice, `code(m0_s, cle1_a)`. Si les deux chaînes sont égales, le message est authentique (il vient d’Alice et n’a pas été modifié) ; sinon, il le rejette.
+
+**Question 11.** La signature serait plus rapide à calculer, mais elle ne protégerait plus que les dix premiers caractères : tout ce qui suit pourrait être modifié sans changer la signature. Ici, `m0` et `m3` commencent tous deux par `’Rendez-vou’` : leurs réductions sur dix caractères sont égales (1259), et Mallory pourrait envoyer `m3` avec la signature d’Alice sans être détecté. Cette approche n’est donc pas sûre. (Plus généralement, des messages différents peuvent avoir la même réduction ; une bonne empreinte doit dépendre de tout le message.)
+
+**Partie E : Chiffrement et signature**
+
+**Question 12.** On combine les deux mécanismes.
+
+*Alice* :
+
+1.  calcule la signature de son message avec sa clé privée : `s = code(str(reduction(m0)), cle2_a)` ;
+
+2.  chiffre le message avec la clé publique de Bob : `m1 = code(m0, cle1_b)` ;
+
+3.  envoie `m1` et `s`.
+
+*Bob* :
+
+1.  déchiffre le message avec sa clé privée : `m2 = code(m1, cle2_b)` ;
+
+2.  vérifie la signature : `code(s, cle1_a) == str(reduction(m2))`. Si c’est vrai, le message vient bien d’Alice et n’a pas été modifié.
+
+Eve ne peut pas lire `m1` (il faut `cle2_b`), et la signature ne contient que l’empreinte du message, pas son contenu. Personne d’autre qu’Alice ne peut produire une signature valide. On peut aussi accepter de chiffrer en plus la signature avec `cle1_b`.
+
+<span id="sb-2025-NouvelleCaledonie-J2-c2" class="ancre"></span>
+
+### Corrigé de l’exercice 2 (6 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Question 1.** Une clé primaire permet d’identifier chaque enregistrement d’une table de façon unique. Contrainte : deux enregistrements de la table ne peuvent pas avoir la même valeur de clé primaire (elle doit aussi toujours être renseignée).
+
+**Question 2.** Emile Pasteur a la référence 25145. Il apparaît dans la vente 25634 :
+
+- date de l’achat : 18 mars 2025 (`2025/03/18`) ;
+
+- article acheté : 5 sacs de sable (produit 89588, « Sac sable ») ;
+
+- remise 275, « Jour fou », valable du 17 au 19 mars 2025 : il a bénéficié d’une remise de 30 %.
+
+**Question 3.**
+
+```text
+INSERT INTO client
+VALUES (25345, 'Bertaut', 'Gilles', 'gbertaut@fmail.fr', '0641424344');
+```
+
+**Question 4.**
+
+```text
+UPDATE client
+SET email = 'shars@fmail.fr'
+WHERE ref_client = 25322;
+```
+
+**Question 5.**
+
+```text
+SELECT DISTINCT ref_client
+FROM vente
+WHERE date >= '2025/01/01';
+```
+
+**Question 6.**
+
+```text
+SELECT DISTINCT client.nom, client.telephone
+FROM client
+JOIN vente ON vente.ref_client = client.ref_client
+WHERE vente.ref_produit = 90222 AND vente.date >= '2024/09/15';
+```
+
+**Question 7.** Le téléphone est le 4<sup>e</sup> élément de la liste (indice 3) :
+
+```text
+def select_tel(client, ref_client):
+    return client[ref_client][3]
+```
+
+**Question 8.** La clé `1234` n’existe pas dans le dictionnaire `client` : aucun client n’a cette référence. Pour le magasin, cela correspond à une demande portant sur un client qui n’est pas enregistré dans la base (référence erronée ou client inconnu).
+
+**Question 9.**
+
+```text
+def select_tel(client, ref_client):
+    if ref_client in client:
+        return client[ref_client][3]
+    return None
+```
+
+**Question 10.** Dans les listes du dictionnaire `vente`, la référence du produit est à l’indice 1 et la quantité à l’indice 3 :
+
+```text
+def nb_produits(vente, ref_produit):
+    total = 0
+    for ref_vente in vente:
+        if vente[ref_vente][1] == ref_produit:
+            total = total + vente[ref_vente][3]
+    return total
+```
+
+Par exemple `nb_produits(vente, 85235)` renvoie 1.
+
+**Question 11.** Le produit 89363 (niveau à bulle) apparaît dans la vente 25632 : l’attribut `ref_produit` de cette vente est une clé étrangère qui le référence. Si on supprimait ce produit, la vente 25632 ferait référence à un produit qui n’existe plus et la base deviendrait incohérente. Le SGBD refuse donc la suppression pour garantir l’intégrité référentielle.
+
+**Question 12.** Avant de supprimer, on vérifie qu’aucune vente ne référence ce produit. La fonction renvoie `True` si la suppression a eu lieu, `False` si elle est refusée :
+
+```text
+def delete_prod(produit, vente, ref_produit):
+    for ref_vente in vente:
+        if vente[ref_vente][1] == ref_produit:
+            return False
+    del produit[ref_produit]
+    return True
+```
+
+On peut aussi accepter un message d’erreur affiché (ou une exception levée) au lieu du booléen renvoyé.
+
+<span id="sb-2025-NouvelleCaledonie-J2-c3" class="ancre"></span>
+
+### Corrigé de l’exercice 3 (8 points)
+
+*Corrigé proposé ; code et requêtes vérifiés par exécution.*
+
+**Partie A**
+
+**Question 1.** `e2[0]` vaut 1 : il y a une balle à lancer. Les emplacements libres sont aux indices 2, 4 et 5 : les lancers possibles sont **2, 4 et 5**.
+
+**Question 2.** `e3[0]` vaut 0 : aucune balle dans la main, seul le lancer **0** est possible.
+
+**Question 3.**
+
+```text
+def lancer_possible(etat, lancer):
+    if lancer >= len(etat) or lancer < 0:
+        return False
+    if lancer == 0 and etat[0] == 1:
+        return False
+    if lancer > 0:
+        if etat[0] == 0 or etat[lancer] == 1:
+            return False
+    return True
+```
+
+**Question 4.** Après le lancer de 5 : `[0, 1, 0, 1, 0, 1]` ; après l’effet de la gravité : `[1, 0, 1, 0, 1, 0]`.
+
+**Question 5.** Pour un lancer non nul, la balle quitte la main et va à l’indice `lancer` ; puis toutes les valeurs sont décalées d’un cran vers la gauche et la dernière case devient vide :
+
+```text
+def lancer_balle(etat, lancer):
+    # copie de l'état pour ne pas le modifier
+    nouvel_etat = [balle for balle in etat]
+    if lancer > 0:
+        nouvel_etat[0] = 0
+        nouvel_etat[lancer] = 1
+    for i in range(len(nouvel_etat) - 1):
+        nouvel_etat[i] = nouvel_etat[i + 1]
+    nouvel_etat[len(nouvel_etat) - 1] = 0
+    return nouvel_etat
+```
+
+Avec `e1` et un lancer de 2, on obtient bien `[0, 1, 1, 1, 0, 0]`.
+
+**Partie B**
+
+**Question 6.** On teste tous les lancers de 0 à la hauteur maximale :
+
+```text
+def liste_lancers_possibles(etat):
+    lancers = []
+    for lancer in range(len(etat)):
+        if lancer_possible(etat, lancer):
+            lancers.append(lancer)
+    return lancers
+```
+
+**Question 7.** La fonction `calcule_sequences` s’appelle elle-même (ligne 13, `calcule_sequences(etat2, n-1)`) : elle est récursive.
+
+**Question 8.** À chaque appel récursif, le paramètre `n` diminue de 1. Partant d’un entier positif, il finit par valoir 0 ; c’est le cas de base, où la fonction renvoie `[[]]` sans nouvel appel. Le nombre d’appels imbriqués est donc fini et la fonction se termine.
+
+**Question 9.**
+
+```text
+        l_lancers = liste_lancers_possibles(etat)
+```
+
+```text
+            etat2 = lancer_balle(etat, lancer)
+```
+
+```text
+            for s in s_etat2:
+                s_possibles.append([lancer] + s)
+```
+
+Avec `e1` et `n = 2`, on obtient bien `[[1, 1], [1, 4], [1, 5], [2, 0], [5, 0]]`.
+
+**Partie C**
+
+**Question 10.** On lit les arcs sortant de chaque état sur la figure 4 :
+
+```text
+automate = {'11000': [(3, '10100'), (2, '11000'), (4, '10010')],
+            '01010': [(0, '10100')],
+            '10100': [(1, '11000'), (3, '01100'), (4, '01010')],
+            '01100': [(0, '11000')],
+            '10010': [(1, '10100'), (2, '01100'), (4, '00110')],
+            '00110': [(0, '01100')]}
+```
+
+(L’ordre des tuples dans chaque liste n’a pas d’importance.) Ce dictionnaire coïncide avec celui que l’on obtient en appliquant `liste_lancers_possibles` et `lancer_balle` à chaque état.
+
+**Question 11.**
+
+```text
+def lancer_balle_automate(automate, etat, lancer):
+    for (n, suivant) in automate[etat]:
+        if n == lancer:
+            return suivant
+    return ''
+```
+
+**Question 12.**
+
+```text
+def parcours_sequence_depart(automate, depart, lancers):
+    etat = depart
+    for lancer in lancers:
+        etat = lancer_balle_automate(automate, etat, lancer)
+        if etat == '':
+            return None
+    return etat
+```
+
+**Question 13.** Un état convient si, en partant de lui, la séquence est réalisable et ramène à ce même état :
+
+```text
+def departs_siteswap(automate, lancers):
+    departs = []
+    for etat in automate:
+        if parcours_sequence_depart(automate, etat, lancers) == etat:
+            departs.append(etat)
+    return departs
+```
+
+Les exemples de l’énoncé donnent bien `[’10100’]` et `[]`.
 
 ## Corrigé — session 2025 — Amérique du Sud, jour 1
 
