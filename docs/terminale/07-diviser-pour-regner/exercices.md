@@ -283,7 +283,7 @@ On reprend la fonction `tri_fusion` de l’exercice précédent.
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 6</span> — Coder un texte avec « diviser pour régner » *(d’après Métropole 2025, jour 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-07-6 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2025-Metropole-J2) <span class="duree">≈ 45 min</span>
 
 Pour **compresser** un texte, on donne aux caractères **fréquents** un code binaire **court**. L’algorithme de **Shannon-Fano** est un « diviser pour régner » :
 
@@ -422,7 +422,7 @@ $$\texttt{tab = [("A", 15), ("B", 7), ("C", 6), ("D", 6), ("E", 5)]}.$$
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 7</span> — Le tri de Stooge *(d’après Amérique du Nord 2024, jour 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-07-7 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-AmeriqueNord-J2) <span class="duree">≈ 45 min</span>
 
 On se penche sur un algorithme pour trier un tableau appelé le **tri de Stooge**. Pour trier les éléments situés entre les indices $i$ et $j$, où $i \lt  j$, dans un tableau `t` par ce tri, on procède ainsi :
 
@@ -554,7 +554,7 @@ On montre que le coût en temps dans le pire des cas du tri de Stooge est de l�
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 8</span> — L’élément absolument majoritaire *(d’après Asie 2024, jour 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-07-8 }
 
-<span class="duree">≈ 60 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-Asie-J2) <span class="duree">≈ 60 min</span>
 
 On cherche à déterminer, s’il existe, l’élément **absolument majoritaire** d’une liste : un élément qui apparaît dans *strictement plus de la moitié* des emplacements de la liste.
 
@@ -734,7 +734,7 @@ On suppose que l’on a partagé `lst` en deux listes : `lst1 = lst[:n//2]` (les
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 9</span> — Les deux points les plus proches *(d’après Polynésie 2023, jour 1)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-07-9 }
 
-<span class="duree">≈ 60 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-Polynesie-J1) <span class="duree">≈ 60 min</span>
 
 L’objectif est de trouver les deux points les plus proches dans un nuage de points dont on connaît les coordonnées dans un repère orthogonal. On rappelle que la distance entre deux points $A(x_A ; y_A)$ et $B(x_B ; y_B)$ est donnée par la formule :
 

@@ -1,6 +1,6 @@
 # Exercices
 
-<p class="sous-titre">Problèmes de synthèse et exercices type bac</p>
+<p class="sous-titre">Problèmes de synthèse</p>
 
 !!! consignes "Mode d’emploi"
 

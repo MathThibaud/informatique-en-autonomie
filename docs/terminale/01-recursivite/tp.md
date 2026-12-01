@@ -260,7 +260,7 @@ On procède en quatre étapes : **(1)** fabriquer une grille **complète** ; **(
 
 |           |       |                      |       |             |       |                 |
 |:---------:|:-----:|:--------------------:|:-----:|:-----------:|:-----:|:---------------:|
-| ![](../figures/157f553656089d53.svg){ .tikz .tikz-inline loading=lazy }  | $\to$ |       ![](../figures/eee28c55f420caba.svg){ .tikz .tikz-inline loading=lazy }       | $\to$ |  ![](../figures/af6a0c3954310166.svg){ .tikz .tikz-inline loading=lazy }   | $\to$ |    ![](../figures/9606d440abc20a02.svg){ .tikz .tikz-inline loading=lazy }     |
+| ![](../figures/157f553656089d53.svg){ .tikz .tikz-inline loading=lazy } | $\to$ |      ![](../figures/eee28c55f420caba.svg){ .tikz .tikz-inline loading=lazy }       | $\to$ |  ![](../figures/af6a0c3954310166.svg){ .tikz .tikz-inline loading=lazy }  | $\to$ |    ![](../figures/9606d440abc20a02.svg){ .tikz .tikz-inline loading=lazy }    |
 |  complète |       |  facile (40 indices) |       |  moyen (32) |       |  difficile (26) |
 
 ### <span class="exo-num">Exercice 9</span> — Pourquoi pas simplement « au hasard » ? { #ex-01-recursivite-tp-1-9 }

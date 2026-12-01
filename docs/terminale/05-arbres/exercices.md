@@ -585,7 +585,7 @@ On reprend la classe `Noeud` du cours. Convention du cours : une valeur **égale
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 16</span> — ABR : mesures, insertion, recherche (d’après Métropole 2023, jour 2) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-05-16 }
 
-<span class="essentiel">• essentiel</span> <span class="duree">≈ 20 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-Metropole-J2) <span class="essentiel">• essentiel</span> <span class="duree">≈ 20 min</span>
 
 On considère l’arbre binaire de recherche suivant.
 
@@ -632,7 +632,7 @@ On considère l’arbre binaire de recherche suivant.
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 17</span> — Un arbre binaire par une classe (d’après Sujet zéro 2023, sujet B) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-05-17 }
 
-<span class="duree">≈ 20 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-SujetZero-B) <span class="duree">≈ 20 min</span>
 
 On donne la classe `ArbreBinaire` suivante : chaque objet a une `valeur` et deux sous-arbres `enfant_gauche` et `enfant_droit` (`None` au départ).
 
@@ -720,7 +720,7 @@ class ArbreBinaire:
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 18</span> — Un arbre de décision (d’après Amérique du Nord 2025, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-05-18 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2025-AmeriqueNord-J1) <span class="duree">≈ 30 min</span>
 
 *Attention : dans cet exercice, la classe `Noeud` n’est pas celle du mode d’emploi.* Un arbre de décision est représenté par deux classes : les **nœuds** portent une question, les **feuilles** portent un résultat.
 
@@ -807,7 +807,7 @@ class Feuille:
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 19</span> — Un arbre représenté par des listes (d’après Amérique du Sud 2023, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-05-19 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-AmeriqueSud-J1) <span class="duree">≈ 30 min</span>
 
 Ici, un arbre (pas forcément binaire) est représenté par une liste `[e, lst_sa]` où `e` est l’étiquette du nœud et `lst_sa` la **liste de ses sous-arbres**. L’arbre vide est `[]`, une feuille est `[e, []]`.
 
@@ -936,7 +936,7 @@ Dans un arbre binaire étiqueté par des entiers, un **chemin racine-feuille** p
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 21</span> — Puissance 4 : l’arbre de coups et l’algorithme min-max (d’après Amérique du Nord 2026, jour 1, parties B et C) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-05-21 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2026-AmeriqueNord-J1) <span class="duree">≈ 45 min</span>
 
 *Suite de l’exercice « Puissance 4 : la grille de jeu » du chapitre POO.* Une grille de puissance 4 (6 lignes, 7 colonnes) est un objet de la classe `Grille` ; les deux joueurs sont notés 1 et 2. On dispose des méthodes suivantes :
 

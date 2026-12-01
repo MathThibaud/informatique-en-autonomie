@@ -701,7 +701,7 @@ La **distance d’édition** entre deux mots est le nombre minimal d’opératio
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 16</span> — Vue sur la mer *(d’après Amérique du Nord 2026, jour 1)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-11-16 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2026-AmeriqueNord-J1) <span class="duree">≈ 30 min</span>
 
 On considère la liste des nombres d’étages des immeubles d’une rue, en partant de la mer. On cherche une **sous-séquence strictement croissante de longueur maximale** : chaque élément retenu est strictement supérieur au précédent, l’ordre étant conservé. On prend `L2 = [3, 1, 8, 2, 5]`.
 
@@ -813,7 +813,7 @@ On considère la liste des nombres d’étages des immeubles d’une rue, en par
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 17</span> — Justifier un texte *(d’après Pays étrangers 2025, sujet PE2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-11-17 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2025-PaysEtrangers-PE2) <span class="duree">≈ 45 min</span>
 
 On veut couper un texte en lignes de manière « esthétique », pour une largeur (justification) donnée. On modélise un découpage par une liste de couples : pour `[’An’,’algorithm’,’must’,’be’,’seen’,’to’,’be’,’believed’]`, le découpage `[(0,2),(2,5),(5,7),(7,8)]` signifie « ligne 1 = mots 0 à 1, ligne 2 = mots 2 à 4, etc. ».
 
@@ -918,7 +918,7 @@ Le **coût inesthétique** d’une ligne est le *carré* du nombre d’espaces s
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 18</span> — Charger un camion au meilleur prix *(d’après Métropole 2024, jour 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-11-18 }
 
-<span class="duree">≈ 60 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-Metropole-J2) <span class="duree">≈ 60 min</span>
 
 Dans cet exercice, l’en-tête d’une fonction précise le type de ses paramètres et de la valeur renvoyée : ainsi `puissance(x: float, n: int) -> float` prend un flottant `x` et un entier `n` et renvoie le flottant `x**n`.
 

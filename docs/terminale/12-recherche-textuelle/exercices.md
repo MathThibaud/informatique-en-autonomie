@@ -350,7 +350,7 @@ On modélise un brin d’ADN par une chaîne sur l’alphabet `{A, T, G, C}`, et
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 10</span> — Type bac — Parcourir une chaîne de caractères *(d’après Centres étrangers 2023, jour 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-12-10 }
 
-<span class="duree">≈ 15 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-CentresEtrangers-J2) <span class="duree">≈ 15 min</span>
 
 On rappelle quelques notions sur la manipulation des chaînes de caractères en Python. Une chaîne de caractères se comporte comme un tableau de caractères que l’on ne peut pas modifier. Par exemple :
 
@@ -421,7 +421,7 @@ def bonjour(nom):
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 11</span> — Type bac — Le principe de Boyer-Moore *(d’après Asie 2025, jour 1)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-12-11 }
 
-<span class="duree">≈ 10 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2025-Asie-J1) <span class="duree">≈ 10 min</span>
 
 Dans ce sujet, on veut repérer un mot-clé (par exemple `"while"`) dans le texte d’un programme Python. On suppose disposer d’une fonction `recherche(mot, texte)` qui renvoie `True` si la chaîne de caractères `mot` est présente dans la chaîne de caractères `texte`, et `False` sinon.
 

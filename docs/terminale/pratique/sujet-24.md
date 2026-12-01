@@ -14,9 +14,7 @@
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_24.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-24`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-24).
 
-    Question 1
-
-    *Dessiner `e4` et `e5`, donner l’expression et la valeur de chacun. Pourquoi un arbre n’a-t-il pas besoin de parenthèses ?*
+    **Question 1.** *Dessiner `e4` et `e5`, donner l’expression et la valeur de chacun. Pourquoi un arbre n’a-t-il pas besoin de parenthèses ?*
 
     `e4 = Noeud(’-’, Noeud(’-’, Noeud(8), Noeud(3)), Noeud(1))` : la racine `-` a pour fils gauche le nœud `-` (de fils `8` et `3`) et pour fils droit la feuille `1`. Elle représente $(8-3)-1 = 4$.
 
@@ -26,9 +24,7 @@
 
     $\blacktriangleright$ Appel professeur. dessiner les deux arbres, justifier les valeurs 4 et 6 et expliquer que la structure de l’arbre remplace les parenthèses.
 
-    Question 2
-
-    *Expliquer pourquoi `en_chaine(e1)` est ambigu, puis corriger la fonction.*
+    **Question 2.** *Expliquer pourquoi `en_chaine(e1)` est ambigu, puis corriger la fonction.*
 
     ```console
     >>> en_chaine(e1)
@@ -50,9 +46,7 @@
         assert en_chaine(e5) == "(8 - (3 - 1))"
     ```
 
-    Question 3
-
-    *Écrire la fonction récursive `evaluer`.*
+    **Question 3.** *Écrire la fonction récursive `evaluer`.*
 
     Une feuille vaut son nombre (cas de base). Sinon, on évalue récursivement les deux sous-arbres, puis on applique l’opérateur de la racine, **dans l’ordre** gauche puis droite (important pour la soustraction).
 
@@ -78,9 +72,7 @@
 
     $\blacktriangleright$ Appel professeur. identifier le cas de base et l’appel récursif, justifier la terminaison (chaque appel porte sur un sous-arbre strictement plus petit) et montrer que `e4` et `e5` donnent bien 4 et 6.
 
-    Question 4
-
-    *Écrire la fonction récursive `nb_operateurs`.*
+    **Question 4.** *Écrire la fonction récursive `nb_operateurs`.*
 
     Une feuille ne contient aucun opérateur ; un nœud opérateur compte pour `1`, plus les opérateurs de ses deux sous-arbres.
 
@@ -122,25 +114,17 @@ e1 = Noeud('*',
 
 Le fichier définit aussi les arbres `e2`, `e3`, `e4` et `e5`. Les fonctions de ce sujet sont **récursives** : on traite séparément le cas d’une feuille, puis celui d’un opérateur, en s’appuyant sur les deux sous-arbres.
 
-Question 1
-
-Dessiner sur papier les arbres `e4` et `e5` définis dans le fichier, puis donner, pour chacun, l’expression qu’il représente et sa valeur. Expliquer pourquoi une expression représentée par un arbre n’a pas besoin de parenthèses.
+**Question 1.** Dessiner sur papier les arbres `e4` et `e5` définis dans le fichier, puis donner, pour chacun, l’expression qu’il représente et sa valeur. Expliquer pourquoi une expression représentée par un arbre n’a pas besoin de parenthèses.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 2
+**Question 2.** La fonction `en_chaine` doit renvoyer l’écriture de l’expression où chaque opération est entourée de parenthèses : `en_chaine(e1)` doit valoir `"((3 + 5) * (7 - 2))"`. Exécuter `en_chaine(e1)` et expliquer pourquoi le résultat obtenu est ambigu, puis corriger la fonction. La fonction `test_en_chaine` permet de vérifier la correction.
 
-La fonction `en_chaine` doit renvoyer l’écriture de l’expression où chaque opération est entourée de parenthèses : `en_chaine(e1)` doit valoir `"((3 + 5) * (7 - 2))"`. Exécuter `en_chaine(e1)` et expliquer pourquoi le résultat obtenu est ambigu, puis corriger la fonction. La fonction `test_en_chaine` permet de vérifier la correction.
-
-Question 3
-
-Écrire le corps de la fonction récursive `evaluer` qui renvoie la valeur de l’expression représentée par un arbre. Par exemple `evaluer(e1)` doit renvoyer `40`. Des tests sont fournis dans la fonction `test_evaluer`, on pourra les compléter avec les arbres `e2`, `e4` et `e5`.
+**Question 3.** Écrire le corps de la fonction récursive `evaluer` qui renvoie la valeur de l’expression représentée par un arbre. Par exemple `evaluer(e1)` doit renvoyer `40`. Des tests sont fournis dans la fonction `test_evaluer`, on pourra les compléter avec les arbres `e2`, `e4` et `e5`.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 4
-
-Écrire le corps de la fonction récursive `nb_operateurs` qui renvoie le nombre d’opérateurs d’une expression (c’est-à-dire le nombre de nœuds qui ne sont pas des feuilles). Tester avec la fonction `test_nb_operateurs`.
+**Question 4.** Écrire le corps de la fonction récursive `nb_operateurs` qui renvoie le nombre d’opérateurs d’une expression (c’est-à-dire le nombre de nœuds qui ne sont pas des feuilles). Tester avec la fonction `test_nb_operateurs`.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
@@ -162,9 +146,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_24.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-24`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-24).
 
-    Question 1
-
-    *Dessiner `e4` et `e5`, donner l’expression et la valeur de chacun. Pourquoi un arbre n’a-t-il pas besoin de parenthèses ?*
+    **Question 1.** *Dessiner `e4` et `e5`, donner l’expression et la valeur de chacun. Pourquoi un arbre n’a-t-il pas besoin de parenthèses ?*
 
     `e4 = Noeud(’-’, Noeud(’-’, Noeud(8), Noeud(3)), Noeud(1))` : la racine `-` a pour fils gauche le nœud `-` (de fils `8` et `3`) et pour fils droit la feuille `1`. Elle représente $(8-3)-1 = 4$.
 
@@ -174,9 +156,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. dessiner les deux arbres, justifier les valeurs 4 et 6 et expliquer que la structure de l’arbre remplace les parenthèses.
 
-    Question 2
-
-    *Expliquer pourquoi `en_chaine(e1)` est ambigu, puis corriger la fonction.*
+    **Question 2.** *Expliquer pourquoi `en_chaine(e1)` est ambigu, puis corriger la fonction.*
 
     ```console
     >>> en_chaine(e1)
@@ -198,9 +178,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
         assert en_chaine(e5) == "(8 - (3 - 1))"
     ```
 
-    Question 3
-
-    *Écrire la fonction récursive `evaluer`.*
+    **Question 3.** *Écrire la fonction récursive `evaluer`.*
 
     Une feuille vaut son nombre (cas de base). Sinon, on évalue récursivement les deux sous-arbres, puis on applique l’opérateur de la racine, **dans l’ordre** gauche puis droite (important pour la soustraction).
 
@@ -226,9 +204,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. identifier le cas de base et l’appel récursif, justifier la terminaison (chaque appel porte sur un sous-arbre strictement plus petit) et montrer que `e4` et `e5` donnent bien 4 et 6.
 
-    Question 4
-
-    *Écrire la fonction récursive `nb_operateurs`.*
+    **Question 4.** *Écrire la fonction récursive `nb_operateurs`.*
 
     Une feuille ne contient aucun opérateur ; un nœud opérateur compte pour `1`, plus les opérateurs de ses deux sous-arbres.
 

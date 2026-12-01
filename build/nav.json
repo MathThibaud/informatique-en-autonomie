@@ -20,6 +20,10 @@
     "terminale/reussir-la-partie-ecrite.md"
    ],
    [
+    "Sujets de bac (2023-2026)",
+    "terminale/sujets-de-bac-2023-2026.md"
+   ],
+   [
     "Index des exercices type bac",
     "terminale/index-des-exercices-type-bac.md"
    ],
@@ -30,6 +34,10 @@
    [
     "Préparer le Grand Oral",
     "terminale/preparer-le-grand-oral.md"
+   ],
+   [
+    "Corrigés des sujets de bac",
+    "terminale/corriges-des-sujets-de-bac.md"
    ]
   ],
   "chapters": [
@@ -467,7 +475,7 @@
     ]
    ],
    [
-    "Problèmes de synthèse et exercices type bac",
+    "Problèmes de synthèse",
     [
      [
       "Présentation",

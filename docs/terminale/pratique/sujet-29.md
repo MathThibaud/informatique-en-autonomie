@@ -14,9 +14,7 @@
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_29.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-29`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-29).
 
-    Question 1
-
-    *Écrire `recherche_dichotomique(tab, x)` avec une boucle `while`.*
+    **Question 1.** *Écrire `recherche_dichotomique(tab, x)` avec une boucle `while`.*
 
     ```python
     def recherche_dichotomique(tab, x):
@@ -37,9 +35,7 @@
 
     $\blacktriangleright$ Appel professeur. justifier la terminaison : la longueur `fin - debut + 1` de la zone de recherche est un entier qui diminue strictement à chaque tour (grâce aux `+ 1` et `- 1`).
 
-    Question 2
-
-    *Compléter `comparaisons_dichotomique`, exécuter `comparer(1000)` et `comparer(1000000)`, expliquer.*
+    **Question 2.** *Compléter `comparaisons_dichotomique`, exécuter `comparer(1000)` et `comparer(1000000)`, expliquer.*
 
     Même boucle que la question 1, avec un compteur incrémenté à chaque élément du milieu examiné :
 
@@ -75,9 +71,7 @@
 
     $\blacktriangleright$ Appel professeur. expliquer le lien entre « diviser par deux » et le logarithme en base 2.
 
-    Question 3
-
-    *Corriger `premiere_occurrence` (plus petit indice de `x`).*
+    **Question 3.** *Corriger `premiere_occurrence` (plus petit indice de `x`).*
 
     ```console
     >>> premiere_occurrence([1, 2, 2, 2, 3], 2)
@@ -112,9 +106,7 @@
 
     $\blacktriangleright$ Appel professeur. expliquer l’erreur sur l’exemple, puis pourquoi la version corrigée renvoie bien le plus petit indice et reste une dichotomie.
 
-    Question 4
-
-    *Écrire la fonction récursive `recherche_rec(tab, x, debut, fin)`.*
+    **Question 4.** *Écrire la fonction récursive `recherche_rec(tab, x, debut, fin)`.*
 
     La condition d’arrêt est la zone vide (`debut > fin`) ; sinon, on examine le milieu et on relance la recherche sur une seule moitié.
 
@@ -188,27 +180,19 @@ Lorsque le tableau est **trié dans l’ordre croissant**, on peut faire beaucou
 
 Si la zone devient vide (`debut > fin`), `x` n’est pas dans le tableau.
 
-Question 1
-
-Écrire le corps de la fonction `recherche_dichotomique(tab, x)` qui renvoie un indice où se trouve `x` dans le tableau trié `tab`, ou `-1` si `x` n’y est pas. La fonction utilisera une boucle `while`. Des tests sont fournis dans la fonction `test_recherche`.
+**Question 1.** Écrire le corps de la fonction `recherche_dichotomique(tab, x)` qui renvoie un indice où se trouve `x` dans le tableau trié `tab`, ou `-1` si `x` n’y est pas. La fonction utilisera une boucle `while`. Des tests sont fournis dans la fonction `test_recherche`.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 2
-
-La fonction `comparaisons_sequentielle` renvoie le nombre d’éléments du tableau comparés à `x` par la recherche séquentielle. Compléter de même la fonction `comparaisons_dichotomique` (on compte un passage dans la boucle pour chaque élément du milieu examiné), puis exécuter `comparer(1000)` et `comparer(1000000)`. Comparer et expliquer les nombres obtenus.
+**Question 2.** La fonction `comparaisons_sequentielle` renvoie le nombre d’éléments du tableau comparés à `x` par la recherche séquentielle. Compléter de même la fonction `comparaisons_dichotomique` (on compte un passage dans la boucle pour chaque élément du milieu examiné), puis exécuter `comparer(1000)` et `comparer(1000000)`. Comparer et expliquer les nombres obtenus.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 3
-
-Le tableau peut contenir plusieurs fois la même valeur. La fonction `premiere_occurrence(tab, x)` doit renvoyer le **plus petit** indice où se trouve `x`, en effectuant elle aussi une recherche dichotomique, mais le test `test_premiere_occurrence` échoue. Trouver l’erreur et corriger la fonction, sans en faire une recherche séquentielle.
+**Question 3.** Le tableau peut contenir plusieurs fois la même valeur. La fonction `premiere_occurrence(tab, x)` doit renvoyer le **plus petit** indice où se trouve `x`, en effectuant elle aussi une recherche dichotomique, mais le test `test_premiere_occurrence` échoue. Trouver l’erreur et corriger la fonction, sans en faire une recherche séquentielle.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 4
-
-Écrire le corps de la fonction **récursive** `recherche_rec(tab, x, debut, fin)` qui cherche `x` entre les indices `debut` et `fin` (inclus) du tableau trié `tab` et renvoie un indice où il se trouve, ou `-1`. Pour chercher dans tout le tableau, on appelle `recherche_rec(tab, x, 0, len(tab) - 1)`. Tester avec la fonction `test_recherche_rec`.
+**Question 4.** Écrire le corps de la fonction **récursive** `recherche_rec(tab, x, debut, fin)` qui cherche `x` entre les indices `debut` et `fin` (inclus) du tableau trié `tab` et renvoie un indice où il se trouve, ou `-1`. Pour chercher dans tout le tableau, on appelle `recherche_rec(tab, x, 0, len(tab) - 1)`. Tester avec la fonction `test_recherche_rec`.
 
 ### Description du dossier
 
@@ -226,9 +210,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_29.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-29`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-29).
 
-    Question 1
-
-    *Écrire `recherche_dichotomique(tab, x)` avec une boucle `while`.*
+    **Question 1.** *Écrire `recherche_dichotomique(tab, x)` avec une boucle `while`.*
 
     ```python
     def recherche_dichotomique(tab, x):
@@ -249,9 +231,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. justifier la terminaison : la longueur `fin - debut + 1` de la zone de recherche est un entier qui diminue strictement à chaque tour (grâce aux `+ 1` et `- 1`).
 
-    Question 2
-
-    *Compléter `comparaisons_dichotomique`, exécuter `comparer(1000)` et `comparer(1000000)`, expliquer.*
+    **Question 2.** *Compléter `comparaisons_dichotomique`, exécuter `comparer(1000)` et `comparer(1000000)`, expliquer.*
 
     Même boucle que la question 1, avec un compteur incrémenté à chaque élément du milieu examiné :
 
@@ -287,9 +267,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. expliquer le lien entre « diviser par deux » et le logarithme en base 2.
 
-    Question 3
-
-    *Corriger `premiere_occurrence` (plus petit indice de `x`).*
+    **Question 3.** *Corriger `premiere_occurrence` (plus petit indice de `x`).*
 
     ```console
     >>> premiere_occurrence([1, 2, 2, 2, 3], 2)
@@ -324,9 +302,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. expliquer l’erreur sur l’exemple, puis pourquoi la version corrigée renvoie bien le plus petit indice et reste une dichotomie.
 
-    Question 4
-
-    *Écrire la fonction récursive `recherche_rec(tab, x, debut, fin)`.*
+    **Question 4.** *Écrire la fonction récursive `recherche_rec(tab, x, debut, fin)`.*
 
     La condition d’arrêt est la zone vide (`debut > fin`) ; sinon, on examine le milieu et on relance la recherche sur une seule moitié.
 

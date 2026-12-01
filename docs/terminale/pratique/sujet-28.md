@@ -14,9 +14,7 @@
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_28.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-28`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-28).
 
-    Question 1
-
-    *Tourniquet de quantum 2 sur `[("A", 3), ("B", 1), ("C", 4)]` : frise, file, instants de fin.*
+    **Question 1.** *Tourniquet de quantum 2 sur `[("A", 3), ("B", 1), ("C", 4)]` : frise, file, instants de fin.*
 
     (tête de file à gauche)
 
@@ -32,9 +30,7 @@
 
     $\blacktriangleright$ Appel professeur. dérouler la frise en montrant qu’une tâche non terminée repart en **fin** de file.
 
-    Question 2
-
-    *Écrire `tourniquet(taches, quantum)` avec une `File`.*
+    **Question 2.** *Écrire `tourniquet(taches, quantum)` avec une `File`.*
 
     ```python
     def tourniquet(taches, quantum):
@@ -63,9 +59,7 @@
         assert tourniquet([], 2) == []
     ```
 
-    Question 3
-
-    *Écrire `temps_moyen(fins)`.*
+    **Question 3.** *Écrire `temps_moyen(fins)`.*
 
     ```python
     def temps_moyen(fins):
@@ -79,9 +73,7 @@
 
     $\blacktriangleright$ Appel professeur. présenter `tourniquet` et le rôle de la file, puis vérifier les tests.
 
-    Question 4
-
-    *Exécuter `comparer("taches.csv")` et interpréter.*
+    **Question 4.** *Exécuter `comparer("taches.csv")` et interpréter.*
 
     ```console
     >>> comparer("taches.csv")
@@ -121,25 +113,17 @@ Chaque ordonnancement est résumé par la liste des couples `(nom, instant de fi
 
 Le fichier `ordonnanceur.py` fournit une classe `File` proche de celle du cours, **complétée d’une méthode `taille`** (méthodes `est_vide`, `enfiler`, `defiler`, `tete` et `taille`), la fonction `lire_taches` qui lit les tâches d’un fichier CSV et la fonction `premier_arrive`.
 
-Question 1
-
-Pour les tâches `[("A", 3), ("B", 1), ("C", 4)]` et un tourniquet de quantum `2`, représenter sur une frise l’exécution des tâches au cours du temps ainsi que le contenu de la file, puis donner la liste des couples `(nom, instant de fin)`.
+**Question 1.** Pour les tâches `[("A", 3), ("B", 1), ("C", 4)]` et un tourniquet de quantum `2`, représenter sur une frise l’exécution des tâches au cours du temps ainsi que le contenu de la file, puis donner la liste des couples `(nom, instant de fin)`.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 2
+**Question 2.** Écrire le corps de la fonction `tourniquet(taches, quantum)` qui renvoie la liste des couples `(nom, instant de fin)` obtenue avec un tourniquet de quantum `quantum`, en utilisant un objet de la classe `File`. On pourra s’inspirer de la fonction `premier_arrive`. Tester avec la fonction `test_tourniquet`.
 
-Écrire le corps de la fonction `tourniquet(taches, quantum)` qui renvoie la liste des couples `(nom, instant de fin)` obtenue avec un tourniquet de quantum `quantum`, en utilisant un objet de la classe `File`. On pourra s’inspirer de la fonction `premier_arrive`. Tester avec la fonction `test_tourniquet`.
-
-Question 3
-
-Écrire le corps de la fonction `temps_moyen(fins)` qui renvoie la moyenne des instants de fin d’une liste de couples `(nom, instant de fin)`. Tester avec la fonction `test_temps_moyen`.
+**Question 3.** Écrire le corps de la fonction `temps_moyen(fins)` qui renvoie la moyenne des instants de fin d’une liste de couples `(nom, instant de fin)`. Tester avec la fonction `test_temps_moyen`.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 4
-
-Exécuter `comparer("taches.csv")`, qui affiche le temps moyen de fin des tâches du fichier pour l’ordonnancement premier arrivé, premier servi et pour plusieurs quantums. Interpréter les résultats : quelles tâches profitent du tourniquet ? Que se passe-t-il quand le quantum devient grand ? Pourquoi, en pratique, ne choisit-on pas un quantum aussi petit que possible ?
+**Question 4.** Exécuter `comparer("taches.csv")`, qui affiche le temps moyen de fin des tâches du fichier pour l’ordonnancement premier arrivé, premier servi et pour plusieurs quantums. Interpréter les résultats : quelles tâches profitent du tourniquet ? Que se passe-t-il quand le quantum devient grand ? Pourquoi, en pratique, ne choisit-on pas un quantum aussi petit que possible ?
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
@@ -161,9 +145,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_28.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-28`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-28).
 
-    Question 1
-
-    *Tourniquet de quantum 2 sur `[("A", 3), ("B", 1), ("C", 4)]` : frise, file, instants de fin.*
+    **Question 1.** *Tourniquet de quantum 2 sur `[("A", 3), ("B", 1), ("C", 4)]` : frise, file, instants de fin.*
 
     (tête de file à gauche)
 
@@ -179,9 +161,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. dérouler la frise en montrant qu’une tâche non terminée repart en **fin** de file.
 
-    Question 2
-
-    *Écrire `tourniquet(taches, quantum)` avec une `File`.*
+    **Question 2.** *Écrire `tourniquet(taches, quantum)` avec une `File`.*
 
     ```python
     def tourniquet(taches, quantum):
@@ -210,9 +190,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
         assert tourniquet([], 2) == []
     ```
 
-    Question 3
-
-    *Écrire `temps_moyen(fins)`.*
+    **Question 3.** *Écrire `temps_moyen(fins)`.*
 
     ```python
     def temps_moyen(fins):
@@ -226,9 +204,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. présenter `tourniquet` et le rôle de la file, puis vérifier les tests.
 
-    Question 4
-
-    *Exécuter `comparer("taches.csv")` et interpréter.*
+    **Question 4.** *Exécuter `comparer("taches.csv")` et interpréter.*
 
     ```console
     >>> comparer("taches.csv")

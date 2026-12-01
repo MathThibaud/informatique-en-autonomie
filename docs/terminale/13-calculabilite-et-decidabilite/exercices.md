@@ -375,7 +375,7 @@ Un mathématicien annonce un algorithme **polynomial** qui résout le problème 
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 13</span> — Terminaison et problème de l’arrêt (d’après Métropole septembre 2024, jour 2) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-13-13 }
 
-<span class="essentiel">• essentiel</span> <span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-MetropoleRemplacement-J2) <span class="essentiel">• essentiel</span> <span class="duree">≈ 45 min</span>
 
 On dit qu’un appel `f(x)` *termine* lorsque son évaluation renvoie une valeur au bout d’un nombre fini d’étapes.
 
@@ -488,7 +488,7 @@ On dispose d’une variable `code_paradoxe` contenant le code de `paradoxe`, et 
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 14</span> — Un programme comme chaîne de caractères (d’après Asie 2025, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-13-14 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2025-Asie-J1) <span class="duree">≈ 45 min</span>
 
 En Python, `exec(chaine)` exécute le programme contenu dans la chaîne. On définit :
 

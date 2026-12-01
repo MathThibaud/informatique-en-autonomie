@@ -14,9 +14,7 @@
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_31.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-31`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-31).
 
-    Question 1
-
-    *Écrire `recherche_naive(motif, texte)`, puis compter les occurrences de `"GATTACA"` dans `adn.txt`.*
+    **Question 1.** *Écrire `recherche_naive(motif, texte)`, puis compter les occurrences de `"GATTACA"` dans `adn.txt`.*
 
     ```python
     def recherche_naive(motif, texte):
@@ -42,9 +40,7 @@
 
     $\blacktriangleright$ Appel professeur. expliquer le rôle de `n - m + 1` et l’ordre des deux conditions du `while` (on teste `j < m` avant de lire `motif[j]`).
 
-    Question 2
-
-    *Écrire `table_decalage(motif)`.*
+    **Question 2.** *Écrire `table_decalage(motif)`.*
 
     ```python
     def table_decalage(motif):
@@ -59,9 +55,7 @@
 
     $\blacktriangleright$ Appel professeur. expliquer pourquoi on garde la plus petite distance (ne jamais sauter par-dessus une occurrence possible).
 
-    Question 3
-
-    *Trouver et corriger l’erreur de `horspool`.*
+    **Question 3.** *Trouver et corriger l’erreur de `horspool`.*
 
     ```console
     >>> horspool("ABA", "ABABABA")
@@ -84,9 +78,7 @@
 
     $\blacktriangleright$ Appel professeur. montrer l’erreur sur `"AA"` dans `"AAAA"` et justifier le décalage après une occurrence.
 
-    Question 4
-
-    *Compléter `comparaisons_naive` et `comparaisons_horspool`, exécuter `comparer()` et commenter.*
+    **Question 4.** *Compléter `comparaisons_naive` et `comparaisons_horspool`, exécuter `comparer()` et commenter.*
 
     On reprend la boucle de `recherche_naive`, puis celle de `horspool` corrigée, en comptant chaque comparaison, y compris celle qui échoue :
 
@@ -158,15 +150,11 @@ On cherche toutes les positions où un **motif** (une chaîne de longueur `m`) a
 
 Le fichier `adn.txt` contient un brin d’ADN de $100\,000$ bases (lettres `A`, `C`, `G`, `T`). La fonction `lire_fichier` fournie dans `recherche.py` renvoie son contenu sous forme de chaîne.
 
-Question 1
-
-Dans la **méthode naïve**, on place le motif sous le texte à chaque position `i` possible, et on compare les caractères de gauche à droite jusqu’au premier désaccord. Écrire le corps de la fonction `recherche_naive(motif, texte)`, qui renvoie la liste de toutes les positions où commence une occurrence. Tester avec `test_recherche_naive`, puis déterminer combien de fois le motif `"GATTACA"` apparaît dans le brin d’ADN.
+**Question 1.** Dans la **méthode naïve**, on place le motif sous le texte à chaque position `i` possible, et on compare les caractères de gauche à droite jusqu’au premier désaccord. Écrire le corps de la fonction `recherche_naive(motif, texte)`, qui renvoie la liste de toutes les positions où commence une occurrence. Tester avec `test_recherche_naive`, puis déterminer combien de fois le motif `"GATTACA"` apparaît dans le brin d’ADN.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 2
-
-L’algorithme de **Boyer-Moore-Horspool** compare le motif au texte de **droite à gauche**. Après chaque tentative, **réussie ou non**, il regarde le caractère `c` du texte aligné avec la **dernière** case du motif et décale le motif d’autant de cases que l’indique une **table de décalage** :
+**Question 2.** L’algorithme de **Boyer-Moore-Horspool** compare le motif au texte de **droite à gauche**. Après chaque tentative, **réussie ou non**, il regarde le caractère `c` du texte aligné avec la **dernière** case du motif et décale le motif d’autant de cases que l’indique une **table de décalage** :
 
 - chaque lettre du motif, **sauf la dernière**, est associée à sa distance à la fin du motif : la lettre d’indice `k` reçoit `m - 1 - k` (pour une lettre répétée, on garde la valeur la plus petite) ;
 
@@ -180,15 +168,11 @@ Par exemple, la table de `"MOTIF"` est :
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 3
-
-La fonction `horspool(motif, texte)` fournie programme cet algorithme, mais le test `test_horspool` échoue : certaines occurrences ne sont pas trouvées. Trouver l’erreur et corriger la fonction.
+**Question 3.** La fonction `horspool(motif, texte)` fournie programme cet algorithme, mais le test `test_horspool` échoue : certaines occurrences ne sont pas trouvées. Trouver l’erreur et corriger la fonction.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 4
-
-Compléter les fonctions `comparaisons_naive` et `comparaisons_horspool`, qui renvoient le nombre de comparaisons de caractères effectuées par chacune des deux méthodes (on compte chaque comparaison entre un caractère du texte et un caractère du motif, y compris celle qui échoue). Tester avec `test_comparaisons`, puis exécuter `comparer()`. Commenter les résultats obtenus pour chacun des trois cas.
+**Question 4.** Compléter les fonctions `comparaisons_naive` et `comparaisons_horspool`, qui renvoient le nombre de comparaisons de caractères effectuées par chacune des deux méthodes (on compte chaque comparaison entre un caractère du texte et un caractère du motif, y compris celle qui échoue). Tester avec `test_comparaisons`, puis exécuter `comparer()`. Commenter les résultats obtenus pour chacun des trois cas.
 
 ### Description du dossier
 
@@ -208,9 +192,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_31.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-31`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-31).
 
-    Question 1
-
-    *Écrire `recherche_naive(motif, texte)`, puis compter les occurrences de `"GATTACA"` dans `adn.txt`.*
+    **Question 1.** *Écrire `recherche_naive(motif, texte)`, puis compter les occurrences de `"GATTACA"` dans `adn.txt`.*
 
     ```python
     def recherche_naive(motif, texte):
@@ -236,9 +218,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. expliquer le rôle de `n - m + 1` et l’ordre des deux conditions du `while` (on teste `j < m` avant de lire `motif[j]`).
 
-    Question 2
-
-    *Écrire `table_decalage(motif)`.*
+    **Question 2.** *Écrire `table_decalage(motif)`.*
 
     ```python
     def table_decalage(motif):
@@ -253,9 +233,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. expliquer pourquoi on garde la plus petite distance (ne jamais sauter par-dessus une occurrence possible).
 
-    Question 3
-
-    *Trouver et corriger l’erreur de `horspool`.*
+    **Question 3.** *Trouver et corriger l’erreur de `horspool`.*
 
     ```console
     >>> horspool("ABA", "ABABABA")
@@ -278,9 +256,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. montrer l’erreur sur `"AA"` dans `"AAAA"` et justifier le décalage après une occurrence.
 
-    Question 4
-
-    *Compléter `comparaisons_naive` et `comparaisons_horspool`, exécuter `comparer()` et commenter.*
+    **Question 4.** *Compléter `comparaisons_naive` et `comparaisons_horspool`, exécuter `comparer()` et commenter.*
 
     On reprend la boucle de `recherche_naive`, puis celle de `horspool` corrigée, en comptant chaque comparaison, y compris celle qui échoue :
 

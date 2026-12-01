@@ -37,6 +37,10 @@ BOXES = {
     'prop': ('propriete', 'Propriété', True),
     'thm': ('theoreme', 'Théorème', True),
     'remarque': ('remarque', 'Remarque', False),
+    # sujets de bac complets et leurs corrigés (SujetsBac, livre Tle 11-2026)
+    'boiteerreur': ('remarque', 'Erreur ou ambiguïté du sujet', False),
+    'boiteerratum': ('remarque', 'Correctif officiel appliqué', False),
+    'boitecorrige': ('remarque', 'Attention', False),
     'rem': ('remarque', 'Remarque', False),
     'exemple': ('exemple', 'Exemple', False),
     'ex': ('exemple', 'Exemple(s)', False),
@@ -254,7 +258,7 @@ class Converter:
                 'newsavebox', 'newlength', 'newif', 'def', 'gdef', 'let', 'pgfmathsetmacro',
                 'tcbset', 'newtheorem', 'pgfplotsset', 'DeclareMathOperator',
                 'newcolumntype', 'pgfdeclarepatternformonly', 'pgfdeclareshape', 'setlength',
-                'renewcommand*', 'newcommand*')
+                'renewcommand*', 'newcommand*', 'sbnewcommand')
 
     def extract_defs(self, s):
         """Retire les définitions locales ; renvoie (texte, defs_brutes, macros)."""
@@ -264,7 +268,7 @@ class Converter:
         envs = {}
         out = []
         pos = 0
-        pat = re.compile(r'\\(newcommand|renewcommand|providecommand|ProvideDocumentCommand|'
+        pat = re.compile(r'\\(newcommand|sbnewcommand|renewcommand|providecommand|ProvideDocumentCommand|'
                          r'NewDocumentCommand|RenewDocumentCommand|DeclareDocumentCommand|'
                          r'newenvironment|renewenvironment|newtcolorbox|tikzset|pgfkeys|'
                          r'pgfdeclarelindenmayersystem|definecolor|colorlet|lstdefinestyle|'
@@ -279,7 +283,7 @@ class Converter:
             cmd = m.group(1)
             i = m.end()
             try:
-                if cmd in ('newcommand', 'renewcommand', 'providecommand'):
+                if cmd in ('newcommand', 'sbnewcommand', 'renewcommand', 'providecommand'):
                     name, i = read_arg(s, i)
                     n, i = read_opt(s, i)
                     dflt, i = read_opt(s, i)
@@ -460,6 +464,10 @@ class Converter:
         self.page = page
         store = []
         s = tex
+        # sujets de bac (SB_/SBC_) : chaque exercice est enveloppé dans {\sbdebut … \par} pour le livre
+        s = re.sub(r'^\{\\sbdebut', '', s, flags=re.M)
+        s = re.sub(r'^\\par\}[ \t]*$', '', s, flags=re.M)
+        s = sub_macro(s, 'lstset', 1, 0, lambda o, a, st: '')   # avant l'expansion des macros locales (\numsaut…)
         s = self.protect_verbatim(s, store)
         s = strip_comments(s)
         s = TEXORPDF.sub(r'\1', s)       # \texorpdfstring{forme LaTeX}{forme PDF} -> forme LaTeX
@@ -650,6 +658,28 @@ class Converter:
         s = sub_macro(s, 'retouractivite', 1, 0, lambda o, a, st:
                       '\n\n' + I('<span class="retouract">↺ Retour sur l\'activité.</span>') + ' ' + a[0] + '\n\n')
         s = sub_macro(s, 'renvoipage', 2, 0, lambda o, a, st: self.link(a[0].strip(), a[1]))
+        # --- sujets de bac complets et leurs corrigés (livre Tle, 30-11-2026)
+        s = sub_macro(s, 'sujetcomplet', 1, 0, lambda o, a, st: ' ' + self.link(a[0].strip(), '▸ sujet complet'))
+        s = sub_macro(s, 'pdfbookmark', 2, 1, lambda o, a, st: '')
+        s = sub_macro(s, 'lstset', 1, 0, lambda o, a, st: '')
+        s = sub_macro(s, 'setlist', 1, 1, lambda o, a, st: '')
+        s = re.sub(r'\\textquotesingle(?:\{\}|(?![a-zA-Z@])\s?)?', "'", s)
+        for nm in ('sbdebut', 'sbrenvoi', 'sansonglet'):
+            s = sub_macro(s, nm, 0, 0, lambda o, a, st: '')
+        s = sub_macro(s, 'sujetbac', 2, 0, lambda o, a, st: '')
+        s = sub_macro(s, 'titreexercice', 2, 0, lambda o, a, st: '\n\n\\subsection*{%s (%s)}\n\n' % (a[0], a[1]))
+        s = sub_macro(s, 'theme', 1, 0, lambda o, a, st: '\n\n\\emph{Cet exercice porte sur %s.}\n\n' % a[0])
+        s = sub_macro(s, 'sourcecorrige', 1, 0, lambda o, a, st: '\n\n\\emph{%s}\n\n' % (
+            'Éléments de correction officiels (éduscol), retranscrits ; réponses vérifiées.'
+            if a[0].strip() == 'officiel' else
+            'Corrigé proposé ; code et requêtes vérifiés par exécution.'))
+        for nm in ('sbquestion', 'question'):
+            s = sub_macro(s, nm, 1, 0, lambda o, a, st: '\n\n\\textbf{Question %s.} ' % a[0].strip())
+        s = sub_macro(s, 'reponseproposee', 1, 0, lambda o, a, st: a[0] + ' \\emph{(réponse proposée, non officielle)}')
+        for nm, env in (('erreursujet', 'boiteerreur'), ('erratumofficiel', 'boiteerratum'),
+                        ('remarquecorrige', 'boitecorrige')):
+            s = sub_macro(s, nm, 1, 0, lambda o, a, st, env=env:
+                          '\\begin{%s}%s\\end{%s}' % (env, a[0], env))
         s = sub_macro(s, 'lienchapitre', 2, 0, lambda o, a, st: '\\emph{%s}' % a[1])
         s = sub_macro(s, 'lienchap', 1, 0, lambda o, a, st: '\\emph{%s}' % a[0])
         s = sub_macro(s, 'fichesprerequis', 1, 0, lambda o, a, st:
@@ -1341,4 +1371,7 @@ HANDLED = {'ancre', 'exref', 'coursretour', 'corrref', 'enoncref', 'titrecours',
            'avantexercice', 'apresdefinitionslocales', 'fichedechapitre', 'reponsessetester',
            'duree', 'essentiel', 'erreurfrequente', 'retouractivite', 'renvoipage', 'fichesprerequis',
            'jepredis', 'jeverifie', 'troisappels', 'etagederouler', 'etagetracer', 'etageexpliquer', 'etageecrire',
-           'unephrase', 'baremeunephrase'}
+           'unephrase', 'baremeunephrase', 'sujetcomplet', 'pdfbookmark', 'sbdebut', 'sbrenvoi',
+           'sansonglet', 'sujetbac', 'titreexercice', 'theme', 'sourcecorrige', 'sbquestion', 'question',
+           'reponseproposee', 'erreursujet', 'erratumofficiel', 'remarquecorrige', 'sbnewcommand',
+           'lstset', 'setlist'}

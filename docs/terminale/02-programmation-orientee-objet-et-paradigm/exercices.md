@@ -782,7 +782,7 @@ Pour chacune des situations suivantes, indiquer le paradigme *a priori* le plus 
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 16</span> — Le domaine skiable (d’après Métropole 2024, jour 2) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-02-16 }
 
-<span class="essentiel">• essentiel</span> <span class="duree">≈ 20 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-Metropole-J2) <span class="essentiel">• essentiel</span> <span class="duree">≈ 20 min</span>
 
 *On ne traite ici que la partie « programmation objet » du sujet.* Une station de ski modélise ses pistes par une classe `Piste` et son domaine par une classe `Domaine`. Le code est donné en **annexe** ci-dessous ; il se termine par la création du domaine `lievre_blanc` et de ses pistes.
 
@@ -914,7 +914,7 @@ for piste in lievre_blanc.get_pistes():
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 17</span> — Valeurs nutritionnelles (d’après La Réunion 2023, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-02-17 }
 
-<span class="duree">≈ 20 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-Reunion-J1) <span class="duree">≈ 20 min</span>
 
 Pour chaque aliment, on stocke ses caractéristiques nutritionnelles (pour 100 g) dans un objet de la classe `Aliment` : énergie (kcal), protéines, glucides et lipides (en grammes).
 
@@ -993,7 +993,7 @@ class Aliment:
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 18</span> — La classe Date (d’après Asie 2025, jour 2) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-02-18 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2025-Asie-J2) <span class="duree">≈ 30 min</span>
 
 On manipule des dates grâce à la classe `Date` ci-dessous.
 
@@ -1082,7 +1082,7 @@ class Date:
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 19</span> — Colorier une carte (d’après Métropole 2023, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-02-19 }
 
-<span class="duree">≈ 15 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-Metropole-J1) <span class="duree">≈ 15 min</span>
 
 On modélise une région d’un pays par la classe `Region` ci-dessous.
 
@@ -1146,7 +1146,7 @@ class Region:
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 20</span> — Des colis à expédier (d’après Amérique du Nord 2025, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-02-20 }
 
-<span class="duree">≈ 60 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2025-AmeriqueNord-J1) <span class="duree">≈ 60 min</span>
 
 *Sujet repris en entier : programmation objet, puis tri, récursivité (revoir le chapitre Récursivité) et algorithme glouton.*
 
@@ -1341,7 +1341,7 @@ def chargement_glouton(liste, rang, capacite):
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 21</span> — Puissance 4 : la grille de jeu (d’après Amérique du Nord 2026, jour 1, partie A) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-02-21 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2026-AmeriqueNord-J1) <span class="duree">≈ 30 min</span>
 
 Le jeu puissance 4 se joue à deux joueurs dans une grille de 6 lignes et 7 colonnes. Une couleur de pion, blanc ou noir, est attribuée à chaque joueur ; ils jouent à tour de rôle. À son tour, un joueur choisit une colonne dans laquelle il introduit un pion de sa couleur : la grille étant verticale, le pion tombe et bute soit sur le bas de la grille, soit sur un pion déjà placé. Le but est d’aligner au moins quatre pions de sa couleur dans n’importe quelle direction (horizontalement, verticalement, en diagonale). Le premier à y parvenir a gagné.
 

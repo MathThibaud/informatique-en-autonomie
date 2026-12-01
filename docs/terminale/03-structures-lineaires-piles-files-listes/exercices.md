@@ -192,7 +192,7 @@ On admet disponible une classe `Pile` d’interface `empiler`, `depiler`, `est_v
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 6</span> — La structure de pile (d’après Asie 2024, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-03-6 }
 
-<span class="duree">≈ 15 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-Asie-J1) <span class="duree">≈ 15 min</span>
 
 On dispose d’une classe `Pile` dont les objets représentent une pile, munie des méthodes :
 
@@ -520,7 +520,7 @@ f.defiler()
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 13</span> — Ordonnancer des processus avec une file (d’après Amérique du Nord 2024, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-03-13 }
 
-<span class="essentiel">• essentiel</span> <span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-AmeriqueNord-J1) <span class="essentiel">• essentiel</span> <span class="duree">≈ 30 min</span>
 
 Un système d’exploitation partage le processeur entre plusieurs **processus** à l’aide d’une `File`, selon la méthode du *tourniquet* : à chaque cycle, on défile un processus, on l’exécute pendant un cycle, et s’il n’est pas terminé on le remet en fin de file. On dispose des deux classes suivantes.
 
@@ -625,7 +625,7 @@ class Processus:
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 14</span> — Une file de priorité de tâches (d’après Métropole 2025, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-03-14 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2025-Metropole-J1) <span class="duree">≈ 30 min</span>
 
 Pour ordonnancer des tâches, on stocke des tuples `(tache, priorite)` dans une `File` d’interface : `enfiler(e)` (ajoute `e` en fin de file), `defiler()` (retire et renvoie la tête), `examiner()` (renvoie la tête sans la retirer), `est_vide()`. La file est rangée de la plus **haute** priorité (en tête) à la plus basse.
 
@@ -855,7 +855,7 @@ On applique la *même* suite d’ajouts `1, 2, 3, 4` à une pile et à une file,
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 19</span> — Piles et files pour parcourir un graphe (d’après Polynésie 2024, jour 2) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-03-19 }
 
-<span class="duree">≈ 20 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-Polynesie-J2) <span class="duree">≈ 20 min</span>
 
 Un graphe est donné par un dictionnaire d’adjacence (les clés sont les sommets, la valeur est la liste des voisins) :
 
@@ -1095,7 +1095,7 @@ On ne dispose que de **piles**. On veut fabriquer une file en utilisant **deux p
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 24</span> — Le collier de bonbons : maillons chaînés (d’après Amérique du Nord 2025, jour 2) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-03-24 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2025-AmeriqueNord-J2) <span class="duree">≈ 45 min</span>
 
 Un « collier » de bonbons est une liste chaînée **circulaire** et **doublement** chaînée : chaque bonbon est un maillon possédant trois informations — une `valeur`, un `pred` (le bonbon précédent) et un `succ` (le suivant), tous deux des objets `Bonbon`.
 

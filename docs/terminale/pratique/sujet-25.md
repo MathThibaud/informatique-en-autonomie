@@ -14,9 +14,7 @@
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_25.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-25`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-25).
 
-    Question 1
-
-    *Dessiner l’ABR obtenu par `construire_abr([8, 3, 10, 1, 6, 14, 4, 7])` et donner sa hauteur.*
+    **Question 1.** *Dessiner l’ABR obtenu par `construire_abr([8, 3, 10, 1, 6, 14, 4, 7])` et donner sa hauteur.*
 
     On insère chaque valeur en descendant depuis la racine, à gauche si elle est plus petite, à droite si elle est plus grande, jusqu’à une place vide :
 
@@ -37,9 +35,7 @@
 
     $\blacktriangleright$ Appel professeur. refaire à voix haute l’insertion de deux valeurs (par exemple `4` puis `7`) et vérifier la propriété d’ABR en un nœud.
 
-    Question 2
-
-    *Écrire la fonction récursive `recherche(a, x)`.*
+    **Question 2.** *Écrire la fonction récursive `recherche(a, x)`.*
 
     Arbre vide : `x` est absente. Sinon on compare `x` à la racine et on ne descend que du côté où `x` peut se trouver.
 
@@ -74,9 +70,7 @@
         assert not recherche(a, 20)
     ```
 
-    Question 3
-
-    *Écrire `infixe(a)` puis `tri_abr(valeurs)`.*
+    **Question 3.** *Écrire `infixe(a)` puis `tri_abr(valeurs)`.*
 
     ```python
     def infixe(a):
@@ -97,9 +91,7 @@
 
     $\blacktriangleright$ Appel professeur. expliquer pourquoi le parcours infixe d’un ABR est trié et d’où vient la suppression des doublons.
 
-    Question 4
-
-    *Exécuter `experience(200)` plusieurs fois, décrire les deux arbres et la conséquence sur le coût de `recherche`.*
+    **Question 4.** *Exécuter `experience(200)` plusieurs fois, décrire les deux arbres et la conséquence sur le coût de `recherche`.*
 
     ```console
     >>> experience(200)
@@ -168,25 +160,17 @@ Dans le fichier `abr.py`, un nœud est un objet de la classe `Noeud` (attributs 
 
 - la fonction `hauteur(a)` (la hauteur de l’arbre vide vaut `0`, celle d’un arbre réduit à un nœud vaut `1`).
 
-Question 1
-
-Dessiner sur papier l’ABR obtenu par `construire_abr([8, 3, 10, 1, 6, 14, 4, 7])`, et donner sa hauteur. Vérifier la hauteur à l’aide de la fonction `hauteur`.
+**Question 1.** Dessiner sur papier l’ABR obtenu par `construire_abr([8, 3, 10, 1, 6, 14, 4, 7])`, et donner sa hauteur. Vérifier la hauteur à l’aide de la fonction `hauteur`.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 2
+**Question 2.** Écrire le corps de la fonction récursive `recherche(a, x)` qui renvoie `True` si `x` est une valeur de l’ABR `a` et `False` sinon. La fonction doit utiliser la propriété des ABR pour ne descendre que dans **un seul** des deux sous-arbres. Des tests sont fournis dans la fonction `test_recherche`.
 
-Écrire le corps de la fonction récursive `recherche(a, x)` qui renvoie `True` si `x` est une valeur de l’ABR `a` et `False` sinon. La fonction doit utiliser la propriété des ABR pour ne descendre que dans **un seul** des deux sous-arbres. Des tests sont fournis dans la fonction `test_recherche`.
-
-Question 3
-
-Écrire le corps de la fonction récursive `infixe(a)` qui renvoie la liste des valeurs de l’arbre `a` dans l’ordre du parcours infixe (sous-arbre gauche, puis racine, puis sous-arbre droit). En déduire le corps de la fonction `tri_abr(valeurs)` qui renvoie la liste des valeurs triée dans l’ordre croissant, sans doublon. Tester avec la fonction `test_tri`.
+**Question 3.** Écrire le corps de la fonction récursive `infixe(a)` qui renvoie la liste des valeurs de l’arbre `a` dans l’ordre du parcours infixe (sous-arbre gauche, puis racine, puis sous-arbre droit). En déduire le corps de la fonction `tri_abr(valeurs)` qui renvoie la liste des valeurs triée dans l’ordre croissant, sans doublon. Tester avec la fonction `test_tri`.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 4
-
-La fonction fournie `experience(n)` construit deux ABR contenant les entiers de `1` à `n` : l’un en les insérant dans l’ordre croissant, l’autre dans un ordre aléatoire, et affiche leurs hauteurs. Exécuter `experience(200)` plusieurs fois, décrire la forme de chacun des deux arbres et expliquer la conséquence sur le coût de la fonction `recherche`.
+**Question 4.** La fonction fournie `experience(n)` construit deux ABR contenant les entiers de `1` à `n` : l’un en les insérant dans l’ordre croissant, l’autre dans un ordre aléatoire, et affiche leurs hauteurs. Exécuter `experience(200)` plusieurs fois, décrire la forme de chacun des deux arbres et expliquer la conséquence sur le coût de la fonction `recherche`.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
@@ -206,9 +190,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_25.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-25`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-25).
 
-    Question 1
-
-    *Dessiner l’ABR obtenu par `construire_abr([8, 3, 10, 1, 6, 14, 4, 7])` et donner sa hauteur.*
+    **Question 1.** *Dessiner l’ABR obtenu par `construire_abr([8, 3, 10, 1, 6, 14, 4, 7])` et donner sa hauteur.*
 
     On insère chaque valeur en descendant depuis la racine, à gauche si elle est plus petite, à droite si elle est plus grande, jusqu’à une place vide :
 
@@ -229,9 +211,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. refaire à voix haute l’insertion de deux valeurs (par exemple `4` puis `7`) et vérifier la propriété d’ABR en un nœud.
 
-    Question 2
-
-    *Écrire la fonction récursive `recherche(a, x)`.*
+    **Question 2.** *Écrire la fonction récursive `recherche(a, x)`.*
 
     Arbre vide : `x` est absente. Sinon on compare `x` à la racine et on ne descend que du côté où `x` peut se trouver.
 
@@ -266,9 +246,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
         assert not recherche(a, 20)
     ```
 
-    Question 3
-
-    *Écrire `infixe(a)` puis `tri_abr(valeurs)`.*
+    **Question 3.** *Écrire `infixe(a)` puis `tri_abr(valeurs)`.*
 
     ```python
     def infixe(a):
@@ -289,9 +267,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. expliquer pourquoi le parcours infixe d’un ABR est trié et d’où vient la suppression des doublons.
 
-    Question 4
-
-    *Exécuter `experience(200)` plusieurs fois, décrire les deux arbres et la conséquence sur le coût de `recherche`.*
+    **Question 4.** *Exécuter `experience(200)` plusieurs fois, décrire les deux arbres et la conséquence sur le coût de `recherche`.*
 
     ```console
     >>> experience(200)

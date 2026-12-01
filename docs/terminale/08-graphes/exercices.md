@@ -596,7 +596,7 @@ On considère le graphe non orienté ci-dessous. On ne précise pas dans quel or
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 15</span> — Un cercle d’amis *(d’après Amérique du Nord 2024, jour 1, ex. 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-08-15 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-AmeriqueNord-J1) <span class="duree">≈ 45 min</span>
 
 On modélise un groupe de huit personnes (Anas, Emma, Gabriel, Jade, Lou, Milo, Nina, Yanis) par un graphe : les sommets sont les personnes, les arêtes les liens d’amitié.
 
@@ -758,7 +758,7 @@ Le « cercle d’amis » d’une personne est l’ensemble des personnes atteign
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 16</span> — La recette du pain : un graphe de tâches *(d’après Asie 2024, jour 1, ex. 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-08-16 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-Asie-J1) <span class="duree">≈ 30 min</span>
 
 La fabrication d’un pain se décompose en tâches ; un **arc** `(i)`$\to$`(j)` signifie « la tâche `(i)` doit être faite avant la tâche `(j)` ». On donne une partie du graphe des dépendances :
 
@@ -931,7 +931,7 @@ Une **balade** est un chemin du graphe ; sa durée est la somme des durées de s
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 18</span> — Un réseau d’ordinateurs *(d’après Centres étrangers 2024, groupe 1, jour 1, ex. 1)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-08-18 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-CentresEtrangers-J1) <span class="duree">≈ 30 min</span>
 
 Un réseau de $5$ ordinateurs numérotés $0$ à $4$ est représenté par des **listes de voisins**.
 
@@ -1022,7 +1022,7 @@ Au début, un virus n’est présent que sur un ordinateur. À chaque étape, ch
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 19</span> — Une agence de voyages *(d’après Polynésie 2024, jour 2, ex. 1)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-08-19 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-Polynesie-J2) <span class="duree">≈ 45 min</span>
 
 Une agence de voyages relie des villes ; le graphe pondéré ci-dessous donne les distances (en km).
 

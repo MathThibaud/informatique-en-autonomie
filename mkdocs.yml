@@ -351,7 +351,7 @@ nav:
     - terminale/lexique/index.md
   - Crédits iconographiques:
     - terminale/credits-iconographiques/index.md
-  - Problèmes de synthèse et exercices type bac:
+  - Problèmes de synthèse:
     - terminale/synthese/index.md
     - Exercices: terminale/synthese/exercices.md
   - Épreuve pratique:
@@ -366,7 +366,9 @@ nav:
     - Sujet 31: terminale/pratique/sujet-31.md
     - Sujet 32: terminale/pratique/sujet-32.md
   - Réussir la partie écrite: terminale/reussir-la-partie-ecrite.md
+  - Sujets de bac (2023-2026): terminale/sujets-de-bac-2023-2026.md
   - Index des exercices type bac: terminale/index-des-exercices-type-bac.md
   - Réussir l'épreuve pratique: terminale/reussir-l-epreuve-pratique.md
   - Préparer le Grand Oral: terminale/preparer-le-grand-oral.md
+  - Corrigés des sujets de bac: terminale/corriges-des-sujets-de-bac.md
 - À propos: a-propos.md

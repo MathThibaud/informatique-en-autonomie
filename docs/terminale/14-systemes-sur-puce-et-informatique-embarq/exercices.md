@@ -212,7 +212,7 @@ Une voiture moderne embarque des dizaines de calculateurs. On s’intéresse au 
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 9</span> — Type bac — Plusieurs processeurs sur une puce *(d’après Amérique du Nord 2026, jour 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-14-9 }
 
-<span class="duree">≈ 15 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2026-AmeriqueNord-J2) <span class="duree">≈ 15 min</span>
 
 Un système d’exploitation permet d’exécuter plusieurs applications à la fois en donnant l’impression qu’elles fonctionnent simultanément. En réalité, le système répartit le temps de calcul du processeur entre les différents processus, de sorte qu’ils s’exécutent chacun à leur tour très rapidement. Même si un seul processus utilise réellement le processeur à un instant donné, cette alternance rapide donne l’impression que tout s’exécute en même temps.
 

@@ -229,7 +229,7 @@ Pour chacune des trois stratégies ci-dessous, tracer le **chronogramme** (de $t
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 9</span> — Le tourniquet en Python *(d’après Polynésie 2023, jour 1)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-04-9 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-Polynesie-J1) <span class="duree">≈ 45 min</span>
 
 On simule la file d’attente par une liste, et chaque processus par un objet de la classe :
 
@@ -405,7 +405,7 @@ Deux processus partagent une imprimante $I$ et un scanner $S$. $P_1$ a besoin de
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 12</span> — Type bac — Observer puis ordonnancer des processus *(d’après Amérique du Nord 2023, jour 1)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-04-12 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-AmeriqueNord-J1) <span class="duree">≈ 30 min</span>
 
 **Partie A — Processus.** La commande `ps` tapée dans un terminal donne la liste des processus du système. La commande `ps -eo user,pid,ppid,time,cmd` affiche, pour tous les processus, les colonnes suivantes : `USER` (l’utilisateur qui exécute le processus), `PID` (l’identifiant du processus), `PPID` (l’identifiant du processus parent), `TIME` (le temps d’utilisation du processeur par le processus) et `CMD` (la commande ou l’application à l’origine du processus). Voici un extrait de l’écran après exécution de la commande :
 
@@ -485,7 +485,7 @@ Le système utilise un ordonnancement par **tourniquet** : le processus élu dis
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 13</span> — Type bac — Tourniquet cycle par cycle et interblocage *(d’après Amérique du Nord 2024, jour 1)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-04-13 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-AmeriqueNord-J1) <span class="duree">≈ 45 min</span>
 
 On s’intéresse aux processus et à leur ordonnancement au sein d’un système d’exploitation, sur un **monoprocesseur**.
 
@@ -586,7 +586,7 @@ Dans la situation donnée en exemple (premier chronogramme), les processus utili
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 14</span> — Type bac — Une application de streaming *(d’après Amérique du Nord 2026, jour 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-04-14 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2026-AmeriqueNord-J2) <span class="duree">≈ 45 min</span>
 
 Un système d’exploitation exécute plusieurs applications « à la fois » en répartissant le temps de calcul du processeur entre les différents processus, qui s’exécutent chacun à leur tour très rapidement. Même si un seul processus utilise réellement le processeur à un instant donné, cette alternance rapide donne l’impression que tout s’exécute en même temps. Lorsque le système interrompt un processus pour en exécuter un autre, on parle de *préemption*.
 
@@ -740,7 +740,7 @@ On suppose désormais que tous les processus sont déjà arrivés (ils sont tous
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 15</span> — Type bac — Des files de priorité pour l’ordonnanceur *(d’après Asie 2025, jour 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-04-15 }
 
-<span class="duree">≈ 60 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2025-Asie-J2) <span class="duree">≈ 60 min</span>
 
 On souhaite élaborer un programme système qui gère l’ordre d’exécution des processus sur le processeur.
 

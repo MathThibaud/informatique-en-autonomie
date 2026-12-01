@@ -14,9 +14,7 @@
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_27.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-27`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-27).
 
-    Question 1
-
-    *Évaluer à la main `5 1 2 + 4 * + 3 -` en dessinant la pile.*
+    **Question 1.** *Évaluer à la main `5 1 2 + 4 * + 3 -` en dessinant la pile.*
 
     La pile est dessinée verticalement, **sommet en haut**.
 
@@ -177,9 +175,7 @@
 
     $\blacktriangleright$ Appel professeur. dérouler la pile à voix haute, en insistant sur l’ordre des opérandes pour `-`.
 
-    Question 2
-
-    *Écrire `evaluer_npi(expression)` avec une `Pile`.*
+    **Question 2.** *Écrire `evaluer_npi(expression)` avec une `Pile`.*
 
     ```python
     def evaluer_npi(expression):
@@ -208,9 +204,7 @@
 
     $\blacktriangleright$ Appel professeur. expliquer pourquoi une pile convient (l’opérateur s’applique aux deux derniers résultats obtenus) et l’ordre des deux dépilements.
 
-    Question 3
-
-    *Renvoyer `None` pour une expression mal formée.*
+    **Question 3.** *Renvoyer `None` pour une expression mal formée.*
 
     Deux situations à détecter :
 
@@ -246,9 +240,7 @@
         assert evaluer_npi("1 2 + +") is None
     ```
 
-    Question 4
-
-    *Traduire $(2+3)\times(7-4)$ en NPI et vérifier.*
+    **Question 4.** *Traduire $(2+3)\times(7-4)$ en NPI et vérifier.*
 
     On écrit l’expression de gauche, puis celle de droite, puis l’opérateur : `2 3 +` puis `7 4 -` puis `*`, soit `2 3 + 7 4 - *`.
 
@@ -281,25 +273,17 @@ Une expression en NPI s’évalue avec une **pile**, en lisant ses éléments de
 
 Dans ce sujet, les expressions sont des chaînes de caractères dont les éléments, séparés par des espaces, sont des **entiers positifs** ou l’un des opérateurs `+`, `-` et `*`. On rappelle que `"3 4 +".split()` renvoie la liste `[’3’, ’4’, ’+’]` et que `int(’3’)` renvoie l’entier `3`. Le fichier `npi.py` fournit une classe `Pile` proche de celle du cours, **complétée d’une méthode `taille`** (méthodes `est_vide`, `empiler`, `depiler`, `sommet` et `taille`) ; attention, sa méthode `depiler` provoque une erreur si la pile est vide.
 
-Question 1
-
-Évaluer à la main l’expression `5 1 2 + 4 * + 3 -` en dessinant l’état de la pile après la lecture de chaque élément.
+**Question 1.** Évaluer à la main l’expression `5 1 2 + 4 * + 3 -` en dessinant l’état de la pile après la lecture de chaque élément.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 2
-
-Écrire le corps de la fonction `evaluer_npi(expression)` qui renvoie la valeur d’une expression en NPI, en utilisant un objet de la classe `Pile`. Des tests sont fournis dans la fonction `test_evaluer`, on pourra les compléter.
+**Question 2.** Écrire le corps de la fonction `evaluer_npi(expression)` qui renvoie la valeur d’une expression en NPI, en utilisant un objet de la classe `Pile`. Des tests sont fournis dans la fonction `test_evaluer`, on pourra les compléter.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 3
+**Question 3.** Une expression peut être mal formée : dans `"3 +"` il manque un opérande, et dans `"3 4"` il manque un opérateur. Modifier la fonction `evaluer_npi` pour qu’elle renvoie `None` lorsque l’expression est mal formée (sans provoquer d’erreur). Tester avec la fonction `test_erreurs`, que l’on complétera avec d’autres cas.
 
-Une expression peut être mal formée : dans `"3 +"` il manque un opérande, et dans `"3 4"` il manque un opérateur. Modifier la fonction `evaluer_npi` pour qu’elle renvoie `None` lorsque l’expression est mal formée (sans provoquer d’erreur). Tester avec la fonction `test_erreurs`, que l’on complétera avec d’autres cas.
-
-Question 4
-
-Traduire en NPI l’expression $(2+3)\times(7-4)$, puis vérifier le résultat à l’aide de la fonction `evaluer_npi`.
+**Question 4.** Traduire en NPI l’expression $(2+3)\times(7-4)$, puis vérifier le résultat à l’aide de la fonction `evaluer_npi`.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
@@ -319,9 +303,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_27.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-27`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-27).
 
-    Question 1
-
-    *Évaluer à la main `5 1 2 + 4 * + 3 -` en dessinant la pile.*
+    **Question 1.** *Évaluer à la main `5 1 2 + 4 * + 3 -` en dessinant la pile.*
 
     La pile est dessinée verticalement, **sommet en haut**.
 
@@ -482,9 +464,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. dérouler la pile à voix haute, en insistant sur l’ordre des opérandes pour `-`.
 
-    Question 2
-
-    *Écrire `evaluer_npi(expression)` avec une `Pile`.*
+    **Question 2.** *Écrire `evaluer_npi(expression)` avec une `Pile`.*
 
     ```python
     def evaluer_npi(expression):
@@ -513,9 +493,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. expliquer pourquoi une pile convient (l’opérateur s’applique aux deux derniers résultats obtenus) et l’ordre des deux dépilements.
 
-    Question 3
-
-    *Renvoyer `None` pour une expression mal formée.*
+    **Question 3.** *Renvoyer `None` pour une expression mal formée.*
 
     Deux situations à détecter :
 
@@ -551,9 +529,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
         assert evaluer_npi("1 2 + +") is None
     ```
 
-    Question 4
-
-    *Traduire $(2+3)\times(7-4)$ en NPI et vérifier.*
+    **Question 4.** *Traduire $(2+3)\times(7-4)$ en NPI et vérifier.*
 
     On écrit l’expression de gauche, puis celle de droite, puis l’opérateur : `2 3 +` puis `7 4 -` puis `*`, soit `2 3 + 7 4 - *`.
 

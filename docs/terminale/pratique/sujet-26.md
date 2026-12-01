@@ -14,9 +14,7 @@
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_26.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-26`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-26).
 
-    Question 1
-
-    *Écrire `cases_voisines(grille, case)` (ordre : haut, bas, gauche, droite).*
+    **Question 1.** *Écrire `cases_voisines(grille, case)` (ordre : haut, bas, gauche, droite).*
 
     On écrit les quatre cases candidates dans l’ordre demandé, puis on construit **par compréhension** la liste de celles qui sont dans la grille et ne sont pas des murs.
 
@@ -48,9 +46,7 @@
 
     $\blacktriangleright$ Appel professeur. expliquer le calcul des quatre voisines (quelle coordonnée change, dans quel sens) et l’ordre imposé.
 
-    Question 2
-
-    *Compléter `plus_court_chemin` (parcours en largeur).*
+    **Question 2.** *Compléter `plus_court_chemin` (parcours en largeur).*
 
     Quand on découvre un voisin, il faut : le marquer comme découvert, l’enfiler, et noter son parent.
 
@@ -67,9 +63,7 @@
         assert plus_court_chemin(graphe, (1, 1), (3, 3)) == [(1, 1), (2, 1), (3, 1), (3, 2), (3, 3)]
     ```
 
-    Question 3
-
-    *Utiliser `sortir` sur `labyrinthe.txt`.*
+    **Question 3.** *Utiliser `sortir` sur `labyrinthe.txt`.*
 
     ```console
     >>> sortir("labyrinthe.txt")
@@ -91,9 +85,7 @@
 
     $\blacktriangleright$ Appel professeur. expliquer pourquoi le parcours en largeur donne un plus court chemin : il découvre les cases par distance croissante à l’entrée, et le parent d’une case est toujours à distance un de moins.
 
-    Question 4
-
-    *Remplacer `pop(0)` par `pop()` : obtient-on encore un chemin ? le plus court ?*
+    **Question 4.** *Remplacer `pop(0)` par `pop()` : obtient-on encore un chemin ? le plus court ?*
 
     ```console
     >>> sortir("labyrinthe.txt")
@@ -145,25 +137,17 @@ Le labyrinthe est vu comme un **graphe** : les sommets sont les cases qui ne son
 
 **Figure 2.** Le graphe associé à `petit.txt` : un sommet par case libre, une arête entre deux cases voisines. Les numéros de ligne sont à gauche, ceux de colonne en haut.
 
-Question 1
-
-Écrire le corps de la fonction `cases_voisines(grille, case)` qui renvoie la liste des cases qui ne sont pas des murs parmi les quatre cases voisines de `case`, dans l’ordre : haut, bas, gauche, droite. Par exemple, avec la grille de `petit.txt`, `cases_voisines(grille, (1, 1))` renvoie `[(2, 1), (1, 2)]`. Tester avec la fonction `test_voisines`.
+**Question 1.** Écrire le corps de la fonction `cases_voisines(grille, case)` qui renvoie la liste des cases qui ne sont pas des murs parmi les quatre cases voisines de `case`, dans l’ordre : haut, bas, gauche, droite. Par exemple, avec la grille de `petit.txt`, `cases_voisines(grille, (1, 1))` renvoie `[(2, 1), (1, 2)]`. Tester avec la fonction `test_voisines`.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 2
+**Question 2.** La fonction `plus_court_chemin` réalise un **parcours en largeur** du graphe à partir de la case de départ, en mémorisant pour chaque case découverte la case qui l’a fait découvrir (dictionnaire `parent`), puis reconstruit le chemin en remontant les parents depuis l’arrivée. Compléter les lignes manquantes de cette fonction, repérées par `A COMPLETER`. Tester avec la fonction `test_chemin`.
 
-La fonction `plus_court_chemin` réalise un **parcours en largeur** du graphe à partir de la case de départ, en mémorisant pour chaque case découverte la case qui l’a fait découvrir (dictionnaire `parent`), puis reconstruit le chemin en remontant les parents depuis l’arrivée. Compléter les lignes manquantes de cette fonction, repérées par `A COMPLETER`. Tester avec la fonction `test_chemin`.
-
-Question 3
-
-Utiliser la fonction fournie `sortir` sur le fichier `labyrinthe.txt`. Relever le nombre de déplacements nécessaires pour sortir et observer le chemin affiché.
+**Question 3.** Utiliser la fonction fournie `sortir` sur le fichier `labyrinthe.txt`. Relever le nombre de déplacements nécessaires pour sortir et observer le chemin affiché.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 4
-
-Dans la fonction `plus_court_chemin`, on remplace `en_attente.pop(0)` par `en_attente.pop()`, puis on appelle de nouveau `sortir("labyrinthe.txt")`. Obtient-on encore un chemin de l’entrée à la sortie ? Est-il le plus court ? Expliquer ce qui a changé dans le parcours.
+**Question 4.** Dans la fonction `plus_court_chemin`, on remplace `en_attente.pop(0)` par `en_attente.pop()`, puis on appelle de nouveau `sortir("labyrinthe.txt")`. Obtient-on encore un chemin de l’entrée à la sortie ? Est-il le plus court ? Expliquer ce qui a changé dans le parcours.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
@@ -185,9 +169,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_26.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-26`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-26).
 
-    Question 1
-
-    *Écrire `cases_voisines(grille, case)` (ordre : haut, bas, gauche, droite).*
+    **Question 1.** *Écrire `cases_voisines(grille, case)` (ordre : haut, bas, gauche, droite).*
 
     On écrit les quatre cases candidates dans l’ordre demandé, puis on construit **par compréhension** la liste de celles qui sont dans la grille et ne sont pas des murs.
 
@@ -219,9 +201,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. expliquer le calcul des quatre voisines (quelle coordonnée change, dans quel sens) et l’ordre imposé.
 
-    Question 2
-
-    *Compléter `plus_court_chemin` (parcours en largeur).*
+    **Question 2.** *Compléter `plus_court_chemin` (parcours en largeur).*
 
     Quand on découvre un voisin, il faut : le marquer comme découvert, l’enfiler, et noter son parent.
 
@@ -238,9 +218,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
         assert plus_court_chemin(graphe, (1, 1), (3, 3)) == [(1, 1), (2, 1), (3, 1), (3, 2), (3, 3)]
     ```
 
-    Question 3
-
-    *Utiliser `sortir` sur `labyrinthe.txt`.*
+    **Question 3.** *Utiliser `sortir` sur `labyrinthe.txt`.*
 
     ```console
     >>> sortir("labyrinthe.txt")
@@ -262,9 +240,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. expliquer pourquoi le parcours en largeur donne un plus court chemin : il découvre les cases par distance croissante à l’entrée, et le parent d’une case est toujours à distance un de moins.
 
-    Question 4
-
-    *Remplacer `pop(0)` par `pop()` : obtient-on encore un chemin ? le plus court ?*
+    **Question 4.** *Remplacer `pop(0)` par `pop()` : obtient-on encore un chemin ? le plus court ?*
 
     ```console
     >>> sortir("labyrinthe.txt")

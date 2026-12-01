@@ -14,9 +14,7 @@
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_32.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-32`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-32).
 
-    Question 1
-
-    *Justifier la relation, puis écrire `effort_rec(couts, i)`.*
+    **Question 1.** *Justifier la relation, puis écrire `effort_rec(couts, i)`.*
 
     On arrive sur la marche `i` soit depuis la marche `i - 1` (un pas d’une marche), soit depuis la marche `i - 2` (un pas de deux marches). Dans les deux cas, on paie ensuite l’effort de la marche `i`. On a intérêt à venir de celle des deux où l’on arrive avec le moins d’effort, d’où `E(i) = couts[i] + min(E(i - 1), E(i - 2))`. Les marches $0$ et $1$ s’atteignent directement depuis le sol : ce sont les deux cas de base.
 
@@ -29,9 +27,7 @@
 
     $\blacktriangleright$ Appel professeur. justifier la terminaison : `i` est un entier positif qui diminue strictement à chaque appel, jusqu’à $0$ ou $1$.
 
-    Question 2
-
-    *Exécuter `compter_appels` pour $10$, $20$ et $25$ marches, expliquer la croissance.*
+    **Question 2.** *Exécuter `compter_appels` pour $10$, $20$ et $25$ marches, expliquer la croissance.*
 
     Après l’ajout de la ligne `APPELS[0] = APPELS[0] + 1` en tête de `effort_rec` :
 
@@ -48,9 +44,7 @@
 
     $\blacktriangleright$ Appel professeur. dessiner l’arbre des appels de $E(4)$ et y repérer les calculs répétés.
 
-    Question 3
-
-    *Écrire `effort_memo(couts, i, memo)`, puis calculer l’effort pour `escalier.txt`.*
+    **Question 3.** *Écrire `effort_memo(couts, i, memo)`, puis calculer l’effort pour `escalier.txt`.*
 
     ```python
     def effort_memo(couts, i, memo):
@@ -72,9 +66,7 @@
 
     $\blacktriangleright$ Appel professeur. expliquer pourquoi le même dictionnaire `memo` doit être partagé par tous les appels.
 
-    Question 4
-
-    *Écrire `effort_tab(couts)`, puis comparer avec la stratégie gloutonne.*
+    **Question 4.** *Écrire `effort_tab(couts)`, puis comparer avec la stratégie gloutonne.*
 
     On remplit la liste du bas vers le haut : quand on calcule `e[i]`, les valeurs `e[i - 1]` et `e[i - 2]` sont déjà connues.
 
@@ -119,29 +111,21 @@ On note $E(i)$ l’effort minimal pour arriver sur la marche `i` (effort de la m
 
 L’effort minimal pour atteindre le sommet d’un escalier de $n$ marches vaut alors `min(E(n - 1), E(n - 2))`.
 
-Question 1
-
-Justifier la relation donnant $E(i)$ en considérant la marche d’où l’on arrive sur la marche `i`. Écrire ensuite le corps de la fonction récursive `effort_rec(couts, i)` du fichier `escalier.py`, qui renvoie $E(i)$. Des tests sont fournis dans la fonction `test_effort_rec`.
+**Question 1.** Justifier la relation donnant $E(i)$ en considérant la marche d’où l’on arrive sur la marche `i`. Écrire ensuite le corps de la fonction récursive `effort_rec(couts, i)` du fichier `escalier.py`, qui renvoie $E(i)$. Des tests sont fournis dans la fonction `test_effort_rec`.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 2
-
-Ajouter, en **première ligne** du corps de `effort_rec`, l’instruction `APPELS[0] = APPELS[0] + 1`, qui compte les appels de la fonction. La fonction fournie `compter_appels(n)` renvoie alors le nombre d’appels effectués par la version récursive pour un escalier de `n` marches. L’exécuter pour `n` valant $10$, $20$ et $25$. Dessiner le début de l’arbre des appels de $E(4)$ et expliquer pourquoi le nombre d’appels augmente si vite. Peut-on utiliser cette version pour l’escalier du fichier `escalier.txt`, qui compte $100$ marches ?
+**Question 2.** Ajouter, en **première ligne** du corps de `effort_rec`, l’instruction `APPELS[0] = APPELS[0] + 1`, qui compte les appels de la fonction. La fonction fournie `compter_appels(n)` renvoie alors le nombre d’appels effectués par la version récursive pour un escalier de `n` marches. L’exécuter pour `n` valant $10$, $20$ et $25$. Dessiner le début de l’arbre des appels de $E(4)$ et expliquer pourquoi le nombre d’appels augmente si vite. Peut-on utiliser cette version pour l’escalier du fichier `escalier.txt`, qui compte $100$ marches ?
 
 *Attention : ne pas appeler `effort_rec` sur un escalier de plus de $30$ marches, le calcul ne se terminerait pas en un temps raisonnable.*
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 3
-
-Écrire le corps de la fonction `effort_memo(couts, i, memo)`, qui renvoie elle aussi $E(i)$, mais mémorise dans le dictionnaire `memo` chaque valeur calculée, pour ne jamais la recalculer. Tester avec `test_effort_memo`, puis déterminer l’effort minimal pour monter l’escalier du fichier `escalier.txt` à l’aide des fonctions `lire_escalier` et `effort_total_memo`.
+**Question 3.** Écrire le corps de la fonction `effort_memo(couts, i, memo)`, qui renvoie elle aussi $E(i)$, mais mémorise dans le dictionnaire `memo` chaque valeur calculée, pour ne jamais la recalculer. Tester avec `test_effort_memo`, puis déterminer l’effort minimal pour monter l’escalier du fichier `escalier.txt` à l’aide des fonctions `lire_escalier` et `effort_total_memo`.
 
 **$\blacktriangleright$ Appel professeur.** Appeler le professeur pour lui présenter votre réponse ou en cas de difficulté.
 
-Question 4
-
-Écrire le corps de la fonction `effort_tab(couts)`, qui calcule l’effort minimal pour atteindre le sommet **sans récursivité**, en remplissant une liste `e` du bas vers le haut de l’escalier (`e[i]` contient $E(i)$). Tester avec `test_effort_tab`.
+**Question 4.** Écrire le corps de la fonction `effort_tab(couts)`, qui calcule l’effort minimal pour atteindre le sommet **sans récursivité**, en remplissant une liste `e` du bas vers le haut de l’escalier (`e[i]` contient $E(i)$). Tester avec `test_effort_tab`.
 
 La fonction `effort_glouton(couts)` fournie applique une stratégie gloutonne : poser toujours le pied sur la moins pénible des deux marches suivantes. Comparer son résultat à celui de `effort_tab` sur `[10, 15, 20]` et sur l’escalier du fichier, puis expliquer la différence.
 
@@ -163,9 +147,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
         On donne une version simple ; d’autres réponses sont possibles. Le fichier complet, `corrige_sujet_32.py`, est en ligne : [`github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-32`](https://github.com/MathThibaud/nsi-fichiers-eleves/tree/main/corriges/terminale/pratique-32).
 
-    Question 1
-
-    *Justifier la relation, puis écrire `effort_rec(couts, i)`.*
+    **Question 1.** *Justifier la relation, puis écrire `effort_rec(couts, i)`.*
 
     On arrive sur la marche `i` soit depuis la marche `i - 1` (un pas d’une marche), soit depuis la marche `i - 2` (un pas de deux marches). Dans les deux cas, on paie ensuite l’effort de la marche `i`. On a intérêt à venir de celle des deux où l’on arrive avec le moins d’effort, d’où `E(i) = couts[i] + min(E(i - 1), E(i - 2))`. Les marches $0$ et $1$ s’atteignent directement depuis le sol : ce sont les deux cas de base.
 
@@ -178,9 +160,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. justifier la terminaison : `i` est un entier positif qui diminue strictement à chaque appel, jusqu’à $0$ ou $1$.
 
-    Question 2
-
-    *Exécuter `compter_appels` pour $10$, $20$ et $25$ marches, expliquer la croissance.*
+    **Question 2.** *Exécuter `compter_appels` pour $10$, $20$ et $25$ marches, expliquer la croissance.*
 
     Après l’ajout de la ligne `APPELS[0] = APPELS[0] + 1` en tête de `effort_rec` :
 
@@ -197,9 +177,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. dessiner l’arbre des appels de $E(4)$ et y repérer les calculs répétés.
 
-    Question 3
-
-    *Écrire `effort_memo(couts, i, memo)`, puis calculer l’effort pour `escalier.txt`.*
+    **Question 3.** *Écrire `effort_memo(couts, i, memo)`, puis calculer l’effort pour `escalier.txt`.*
 
     ```python
     def effort_memo(couts, i, memo):
@@ -221,9 +199,7 @@ Le dossier fourni au candidat comporte les éléments suivants :
 
     $\blacktriangleright$ Appel professeur. expliquer pourquoi le même dictionnaire `memo` doit être partagé par tous les appels.
 
-    Question 4
-
-    *Écrire `effort_tab(couts)`, puis comparer avec la stratégie gloutonne.*
+    **Question 4.** *Écrire `effort_tab(couts)`, puis comparer avec la stratégie gloutonne.*
 
     On remplit la liste du bas vers le haut : quand on calcule `e[i]`, les valeurs `e[i - 1]` et `e[i - 2]` sont déjà connues.
 

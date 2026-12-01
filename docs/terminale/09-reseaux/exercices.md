@@ -344,7 +344,7 @@ Voici un réseau de six routeurs ; les nombres sont les **débits** des liaisons
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 11</span> — Réseau d’un établissement *(d’après La Réunion 2023, jour 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-09-11 }
 
-<span class="duree">≈ 60 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-Reunion-J2) <span class="duree">≈ 60 min</span>
 
 Un ensemble scolaire « Établissement » regroupe plusieurs sites (l’Administration, l’école primaire, le collège, le lycée général, le lycée professionnel). Les postes de chaque site sont reliés entre eux par des commutateurs (switchs), eux-mêmes reliés à des routeurs. R1, R2, R3, R4, R5 et R6 sont les routeurs de l’établissement ; la figure 1 montre leurs liaisons et le routeur qui dessert trois des secteurs.
 
@@ -663,7 +663,7 @@ Figure 1 : les routeurs de l’établissement (en pointillés : le routeur qui d
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 12</span> — Des adresses, RIP puis OSPF *(d’après Centres étrangers 2023, jour 1)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-09-12 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-CentresEtrangers-J1) <span class="duree">≈ 30 min</span>
 
 Voici un réseau dans lequel A, B, C, D, E, F, G et H sont des routeurs ; chaque liaison est étiquetée par l’adresse du réseau qui relie les deux routeurs.
 
@@ -714,7 +714,7 @@ On travaille avec le protocole OSPF. Le coût d’une liaison est donné par $\t
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 13</span> — Bob écrit à Alice *(d’après Sujet zéro 2023, sujet A)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-09-13 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-SujetZero-A) <span class="duree">≈ 30 min</span>
 
 Bob et Alice communiquent au travers du réseau ci-dessous, dont le protocole de routage est OSPF, qui minimise le coût des communications (LAN : réseau local ; WAN : réseau étendu ; R : routeur ; Sw : switch).
 
@@ -1101,7 +1101,7 @@ $$\text{coût} = \frac{\text{débit de référence}}{\text{débit du réseau con
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 14</span> — Du réseau local L1 au réseau local L2 *(d’après Centres étrangers 2024, groupe 1, jour 1)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-09-14 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-CentresEtrangers-J1) <span class="duree">≈ 45 min</span>
 
 *Rappels.* Une adresse IPv4 est composée de $4$ octets, soit $32$ bits, notée `a.b.c.d` (« notation décimale pointée »). La notation CIDR `a.b.c.d/n` signifie que les $n$ premiers bits de l’adresse représentent la partie réseau, les bits suivants la partie machine. L’adresse dont tous les bits machine sont à $0$ est l’*adresse du réseau* ; celle dont ils sont tous à $1$ est l’*adresse de diffusion*. On considère le réseau suivant :
 
@@ -1189,7 +1189,7 @@ La liaison entre H et D est rétablie. Pour tenir compte du débit des liaisons,
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 15</span> — Le réseau d’une société *(d’après Métropole septembre 2024, jour 1)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-09-15 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-MetropoleRemplacement-J1) <span class="duree">≈ 30 min</span>
 
 Le réseau informatique d’une société est constitué de routeurs interconnectés par des fibres optiques. Il comporte deux réseaux locaux : L1, relié au routeur R1, et L2, relié au routeur R9.
 

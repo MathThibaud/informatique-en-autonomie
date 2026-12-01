@@ -142,7 +142,7 @@ def parse_book(path):
                     page = dict(title=title, num=int(mm.group(1)), items=[], corr=[])
                     book['pratique'].append(page)
                     target = page['items']
-                elif 'sujets' in title.lower():
+                elif title.startswith('Présentation des sujets'):   # pas « Sujets de bac » (corpus complet, 11-2026)
                     target = book['pratique_intro']
                 else:                       # fiches méthode (écrit, épreuve pratique, Grand Oral)
                     page = dict(title=title, items=[], slug=slugify(title))

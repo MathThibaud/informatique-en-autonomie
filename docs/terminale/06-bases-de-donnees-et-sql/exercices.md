@@ -663,7 +663,7 @@ Un SGBD garantit qu’une **transaction** (un groupe d’opérations, ouvert par
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 17</span> — Location entre particuliers (d’après Polynésie 2023, jour 2) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-17 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-Polynesie-J2) <span class="duree">≈ 30 min</span>
 
 Un site de location d’objets entre particuliers utilise le schéma relationnel suivant. La table `Possede` relie un membre aux objets qu’il propose ; sa clé primaire est le **couple** (`id_membre`, `id_objet`).
 
@@ -741,7 +741,7 @@ Possede (#id_membre, #id_objet)
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 18</span> — Location de véhicules (d’après La Réunion 2023, jour 2) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-18 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-Reunion-J2) <span class="duree">≈ 30 min</span>
 
 Schéma de la base :
 
@@ -822,7 +822,7 @@ Extrait de la relation `vehicule` :
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 19</span> — Podcasts de radio (d’après Centres étrangers 2023, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-19 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-CentresEtrangers-J1) <span class="duree">≈ 30 min</span>
 
 Extraits de `podcast` (clé primaire `id_podcast`, `#id_emission` clé étrangère vers `emission`) :
 
@@ -893,7 +893,7 @@ La relation `emission` (id_emission, nom, radio, animateur) décrit les émiss
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 20</span> — Vols spatiaux (d’après Métropole 2023, jour 2) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-20 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-Metropole-J2) <span class="duree">≈ 30 min</span>
 
 La base comporte les relations suivantes ; extrait de `Fusee` ci-dessous.
 
@@ -956,7 +956,7 @@ Equipe (#id_vol, #id_astronaute)
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 21</span> — Ludothèque (d’après Métropole 2025, jour 2) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-21 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2025-Metropole-J2) <span class="duree">≈ 30 min</span>
 
 Une ludothèque (un seul exemplaire par jeu) utilise le schéma (`#` = clé étrangère). Quand un jeu est emprunté et pas encore rendu, `dateRendu` vaut `NULL`.
 

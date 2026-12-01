@@ -1053,7 +1053,7 @@ La courbe de Hilbert, aux ordres $n = 1, 2, 3$ puis $4$.
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 29</span> — Analyser et écrire des fonctions récursives (d’après Sujet zéro 2023, sujet B) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-01-29 }
 
-<span class="essentiel">• essentiel</span> <span class="duree">≈ 20 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2023-SujetZero-B) <span class="essentiel">• essentiel</span> <span class="duree">≈ 20 min</span>
 
 *Thème : l’analyse et l’écriture de programmes récursifs.*
 
@@ -1154,7 +1154,7 @@ La courbe de Hilbert, aux ordres $n = 1, 2, 3$ puis $4$.
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 30</span> — Les scores au rugby (d’après Polynésie 2024, jour 1) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-01-30 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-Polynesie-J1) <span class="duree">≈ 30 min</span>
 
 *Thème : la récursivité.* Au rugby, une équipe marque (pour simplifier) soit **3** points (pénalité), soit **5** (essai non transformé), soit **7** (essai transformé).
 
@@ -1264,7 +1264,7 @@ La courbe de Hilbert, aux ordres $n = 1, 2, 3$ puis $4$.
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 31</span> — Itinéraires dans une grille (d’après Centres étrangers 2024, groupe 1, jour 2) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-01-31 }
 
-<span class="duree">≈ 30 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-CentresEtrangers-J2) <span class="duree">≈ 30 min</span>
 
 *Thème : la programmation Python et la récursivité. La partie A du sujet (programmation objet) n’est pas reprise.*
 
@@ -1374,7 +1374,7 @@ La fonction `itineraire_aleatoire(m, n)` renvoie un itinéraire aléatoire compo
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 32</span> — Les instructions d’un robot (d’après Asie 2026, jour 2) <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-01-32 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2026-Asie-J2) <span class="duree">≈ 45 min</span>
 
 *Thème : la programmation Python et la récursivité. Seule la partie A du sujet est reprise (les parties B et C portent sur les réseaux).*
 

@@ -349,7 +349,7 @@ Alice et Bob veulent fabriquer une clé secrète commune *en public*. Ils convie
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 12</span> — Type bac — La méthode du masque jetable *(d’après Métropole 2025, jour 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-10-12 }
 
-<span class="essentiel">• essentiel</span> <span class="duree">≈ 60 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2025-Metropole-J2) <span class="essentiel">• essentiel</span> <span class="duree">≈ 60 min</span>
 
 **Partie A — Le masque jetable.** On attribue à chaque lettre son rang ($0$ à $25$). Pour chiffrer, on additionne le rang de chaque lettre du message avec celui de la lettre correspondante du masque ; si le résultat dépasse $25$, on retranche $26$ (calcul « modulo $26$ »). Exemple : `HELLO` avec le masque `WMCKL` donne `DQNVZ`.
 
@@ -498,7 +498,7 @@ def chiffrement(msg, cle):
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 13</span> — Type bac — Le chiffrement de Polybe *(d’après Centres étrangers 2026, groupe 1, jour 1)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-10-13 }
 
-<span class="duree">≈ 60 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2026-CentresEtrangers-J1) <span class="duree">≈ 60 min</span>
 
 Le chiffrement de Polybe range les $26$ lettres et les $10$ chiffres dans une grille $6\times 6$. Chaque caractère est remplacé par le couple (numéro de ligne, numéro de colonne) de sa case. Exemple de grille :
 
@@ -637,7 +637,7 @@ def generer_ordre(cle):
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 14</span> — Type bac — Transmettre une clé de session *(d’après Métropole 2024, jour 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-10-14 }
 
-<span class="duree">≈ 15 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-Metropole-J2) <span class="duree">≈ 15 min</span>
 
 Bob a mis en place une base de données pour gérer sa collection de CD. Cette base est hébergée sur un serveur auquel il accède depuis un client installé sur son ordinateur personnel. Pour sécuriser la connexion, un algorithme de chiffrement **symétrique** est utilisé.
 
@@ -669,7 +669,7 @@ On suppose à présent que Bob possède une clé publique et une clé privée, e
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 15</span> — Type bac — Les mots de passe d’un hôpital *(d’après Polynésie 2024, jour 2)* <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-10-15 }
 
-<span class="duree">≈ 45 min</span>
+[▸ sujet complet](../sujets-de-bac-2023-2026.md#sb-2024-Polynesie-J2) <span class="duree">≈ 45 min</span>
 
 Pour utiliser les ordinateurs d’un hôpital, tout le personnel doit saisir son identifiant puis son mot de passe. Pour davantage de sécurité, ce dernier doit être fort et changé régulièrement. On appelle « mot de passe fort » une chaîne de caractères composée : d’au minimum $12$ caractères ; d’au moins $2$ majuscules ; d’au moins $2$ chiffres ; d’au moins $2$ symboles parmi `#@!?%<>=€$+-*/&`. Par exemple, un médecin utilise le mot de passe fort `@20!HôPiTaL&24#`.
 
