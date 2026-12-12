@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console SQL</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cellipse cx='8' cy='3.5' rx='5.5' ry='2' fill='none' stroke='%2300696B' stroke-width='1.4'/%3E%3Cpath d='M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2' fill='none' stroke='%2300696B' stroke-width='1.4'/%3E%3C/svg%3E">
+<!--
+  Console SQL des livres NSI : sql/?base=pays ouvre une console où la base est déjà créée.
+  SQLite tourne dans le navigateur (sql.js) : chaque élève travaille sur sa propre copie,
+  rien n'est envoyé ni enregistré. Recharger la page rend la base d'origine.
+  Les fichiers des bases sont dans bases/ (copiés depuis Overleaf par build/gen_site.py).
+  Ne pas renommer ni déplacer cette page : les livres imprimés pointent dessus.
+-->
+<style>
+  :root {
+    --fond: #f6f8f8; --carte: #ffffff; --texte: #1d2b2b; --doux: #5b6b6b;
+    --accent: #00696b; --accent-doux: #e3f0f0; --bord: #d5e2e2; --code: #f1f6f6;
+    --sur-accent: #ffffff; --rouge: #b71c1c; --vert: #2e7d32;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #121818; --carte: #1a2222; --texte: #e4eeee; --doux: #9fb3b3;
+      --accent: #4fc1c1; --accent-doux: #1f3333; --bord: #2c3b3b; --code: #141c1c;
+      --sur-accent: #0b1f1f; --rouge: #ef9a9a; --vert: #81c784;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fond); color: var(--texte);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  header svg { flex: none; color: var(--accent); }
+  h1 { font-size: 1.2rem; margin: 0; font-weight: 650; }
+  header .choix { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: .95rem; }
+  select {
+    font: inherit; color: var(--texte); background: var(--carte);
+    border: 1px solid var(--bord); border-radius: 7px; padding: 6px 8px;
+  }
+  .grille { display: grid; grid-template-columns: 250px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .grille { grid-template-columns: 1fr; } }
+  .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; overflow: hidden; }
+  .entete {
+    padding: 8px 12px; border-bottom: 1px solid var(--bord); background: var(--accent-doux);
+    font-size: .9rem; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .entete span { font-weight: 400; color: var(--doux); }
+  #schema { padding: 6px 12px 10px; font-size: .9rem; }
+  #schema details { margin: 6px 0; }
+  #schema summary { cursor: pointer; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight: 600; }
+  #schema ul { margin: 4px 0 4px 4px; padding-left: 14px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .85rem; }
+  #schema li { color: var(--doux); }
+  #schema li b { color: var(--texte); font-weight: 500; }
+  #schema .voir { font-size: .8rem; padding: 2px 8px; margin: 2px 0 4px 18px; }
+  #schema .cle { color: var(--accent); font-size: .75rem; }
+  textarea {
+    display: block; width: 100%; min-height: 160px; resize: vertical; border: 0; margin: 0;
+    padding: 12px 14px; background: var(--code); color: var(--texte); tab-size: 4;
+    font: 15px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .barre { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-top: 1px solid var(--bord); }
+  .barre .aide { margin: 0 0 0 auto; color: var(--doux); font-size: .85rem; }
+  button {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    font: inherit; font-size: .95rem; font-weight: 600; color: var(--sur-accent); background: var(--accent);
+    border: 0; border-radius: 7px; padding: 7px 14px;
+  }
+  button.second { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  button:disabled { opacity: .5; cursor: wait; }
+  button:focus-visible, select:focus-visible { outline: 3px solid var(--texte); outline-offset: 2px; }
+  #resultats { margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .resultat .entete code { font-weight: 400; }
+  .defile { overflow: auto; max-height: 460px; }
+  table { border-collapse: collapse; width: max-content; min-width: 100%; font-size: .92rem; }
+  th, td { padding: 5px 12px; border-bottom: 1px solid var(--bord); text-align: left; white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--carte); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .85rem; }
+  td.nombre { text-align: right; font-variant-numeric: tabular-nums; }
+  td.null { color: var(--doux); font-style: italic; }
+  .message { padding: 10px 14px; border-left: 4px solid var(--vert); background: var(--carte); border-radius: 6px; }
+  .message.erreur { border-left-color: var(--rouge); }
+  .message.erreur b { color: var(--rouge); }
+  .vide { padding: 10px 14px; color: var(--doux); font-style: italic; }
+  .pied { color: var(--doux); font-size: .88rem; margin-top: 22px; }
+  .pied a { color: var(--accent); }
+  .etat { color: var(--doux); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg width="32" height="32" viewBox="0 0 16 16" aria-hidden="true">
+      <ellipse cx="8" cy="3.5" rx="5.5" ry="2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </svg>
+    <h1>Console SQL</h1>
+    <span class="etat" id="etat">Chargement de SQLite…</span>
+    <label class="choix">Base :
+      <select id="choixBase"></select>
+    </label>
+  </header>
+
+  <div class="grille">
+    <aside class="carte">
+      <div class="entete">Tables <span id="nomBase"></span></div>
+      <div id="schema"></div>
+    </aside>
+
+    <section>
+      <div class="carte">
+        <label class="entete" for="requete">Requête</label>
+        <textarea id="requete" spellcheck="false" autocapitalize="off" autocomplete="off"
+          placeholder="SELECT nom, capitale&#10;FROM pays&#10;WHERE continent = 'Europe';"></textarea>
+        <div class="barre">
+          <button type="button" id="executer" disabled>▶ Exécuter</button>
+          <button type="button" id="reinitialiser" class="second" disabled>↺ Réinitialiser la base</button>
+          <p class="aide">Ctrl + Entrée (⌘ + Entrée sur Mac) pour exécuter</p>
+        </div>
+      </div>
+      <div id="resultats" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <p class="pied">La base tourne dans votre navigateur : vous travaillez sur votre propre copie, vos modifications
+    ne changent rien pour les autres et rien n'est enregistré. « Réinitialiser » (ou recharger la page) rend la
+    base d'origine. Plusieurs requêtes à la suite : les séparer par un point-virgule.
+    · <a href="../">Retour aux cours</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // Bases proposées : nom dans l'adresse (?base=…) → fichier dans bases/.
+  // Un .sql est exécuté comme un script, un .db est ouvert tel quel.
+  var BASES = {
+    pays:         { titre: "pays",                      fichier: "pays.sql" },
+    musique:      { titre: "musique",                   fichier: "musique.sql" },
+    bibliotheque: { titre: "bibliotheque",              fichier: "bibliotheque.sql" },
+    ligue:        { titre: "ligue de futsal (TP)",      fichier: "tp_bdd_sql.db" },
+    vierge:       { titre: "base vide",                 fichier: null }
+  };
+  var MAX_LIGNES = 1000;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var SQL = null, db = null, nomBase = null, contenuBase = null;
+
+  function parametreBase() {
+    var b = new URLSearchParams(location.search).get("base");
+    b = b ? b.toLowerCase().replace(/\.(sql|db)$/, "") : "";
+    return BASES[b] ? b : (b ? null : "pays");
+  }
+
+  function etat(texte) { $("etat").textContent = texte; }
+
+  function el(balise, classe, texte) {
+    var e = document.createElement(balise);
+    if (classe) e.className = classe;
+    if (texte !== undefined) e.textContent = texte;
+    return e;
+  }
+
+  function message(texte, erreur, prefixe) {
+    var p = el("p", "message" + (erreur ? " erreur" : ""));
+    if (prefixe) { p.appendChild(el("b", null, prefixe)); p.appendChild(document.createTextNode(" ")); }
+    p.appendChild(document.createTextNode(texte));
+    return p;
+  }
+
+  function ouvrirBase() {
+    if (db) db.close();
+    db = (contenuBase instanceof Uint8Array) ? new SQL.Database(contenuBase) : new SQL.Database();
+    db.run("PRAGMA foreign_keys = ON;");
+    if (typeof contenuBase === "string") db.exec(contenuBase);
+    afficherSchema();
+  }
+
+  function chargerBase(nom) {
+    nomBase = nom;
+    var info = BASES[nom];
+    $("nomBase").textContent = info.titre;
+    document.title = "Console SQL — " + info.titre;
+    $("choixBase").value = nom;
+    if (!info.fichier) { contenuBase = null; return Promise.resolve(); }
+    var binaire = /\.db$/.test(info.fichier);
+    return fetch("bases/" + info.fichier, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("fichier " + info.fichier + " introuvable");
+      return binaire ? r.arrayBuffer() : r.text();
+    }).then(function (d) { contenuBase = binaire ? new Uint8Array(d) : d; });
+  }
+
+  function afficherSchema() {
+    var zone = $("schema");
+    zone.innerHTML = "";
+    var tables = db.exec("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid");
+    if (!tables.length) { $("requete").placeholder = "CREATE TABLE …"; zone.appendChild(el("p", "vide", "Aucune table pour l'instant : créez-en une avec CREATE TABLE.")); return; }
+    var t0 = tables[0].values[0][0];
+    $("requete").placeholder = "SELECT *\nFROM " + t0 + ";";
+    tables[0].values.forEach(function (ligne) {
+      var t = ligne[0];
+      var d = el("details");
+      d.open = true;
+      var nb = db.exec('SELECT COUNT(*) FROM "' + t.replace(/"/g, '""') + '"')[0].values[0][0];
+      var s = el("summary", null, t + " ");
+      s.appendChild(el("span", "cle", "(" + nb + " ligne" + (nb > 1 ? "s" : "") + ")"));
+      d.appendChild(s);
+      var ul = el("ul");
+      var cles = {};
+      db.exec('PRAGMA foreign_key_list("' + t.replace(/"/g, '""') + '")').forEach(function (r) {
+        r.values.forEach(function (v) { cles[v[3]] = v[2] + "." + v[4]; });
+      });
+      db.exec('PRAGMA table_info("' + t.replace(/"/g, '""') + '")')[0].values.forEach(function (c) {
+        var li = el("li");
+        li.appendChild(el("b", null, c[1]));
+        li.appendChild(document.createTextNode(" " + (c[2] || "")));
+        if (c[5]) li.appendChild(el("span", "cle", " clé primaire"));
+        if (cles[c[1]]) li.appendChild(el("span", "cle", " → " + cles[c[1]]));
+        ul.appendChild(li);
+      });
+      d.appendChild(ul);
+      var voir = el("button", "second voir", "Voir la table");
+      voir.type = "button";
+      voir.addEventListener("click", function () {
+        $("requete").value = "SELECT *\nFROM " + t + ";";
+        executer();
+      });
+      d.appendChild(voir);
+      zone.appendChild(d);
+    });
+  }
+
+  function tableau(res) {
+    var carte = el("div", "carte resultat");
+    var n = res.values.length;
+    var entete = el("div", "entete", "Résultat ");
+    entete.appendChild(el("span", null, n + " ligne" + (n > 1 ? "s" : "") + (n > MAX_LIGNES ? " (" + MAX_LIGNES + " premières affichées)" : "")));
+    carte.appendChild(entete);
+    if (!n) { carte.appendChild(el("p", "vide", "Aucune ligne ne correspond.")); return carte; }
+    var defile = el("div", "defile");
+    var table = el("table"), thead = el("thead"), tr = el("tr");
+    res.columns.forEach(function (c) { tr.appendChild(el("th", null, c)); });
+    thead.appendChild(tr); table.appendChild(thead);
+    var tbody = el("tbody");
+    res.values.slice(0, MAX_LIGNES).forEach(function (ligne) {
+      var tr = el("tr");
+      ligne.forEach(function (v) {
+        if (v === null) tr.appendChild(el("td", "null", "NULL"));
+        else if (typeof v === "number") tr.appendChild(el("td", "nombre", String(v).replace(".", ",")));
+        else if (v instanceof Uint8Array) tr.appendChild(el("td", "null", "(données binaires)"));
+        else tr.appendChild(el("td", null, v));
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody); defile.appendChild(table); carte.appendChild(defile);
+    return carte;
+  }
+
+  // Exécute les instructions une par une pour afficher chaque résultat, ou l'erreur
+  // de l'instruction fautive (les précédentes restent appliquées, comme dans DB Browser).
+  function executer() {
+    var zone = $("resultats");
+    zone.innerHTML = "";
+    var texte = $("requete").value;
+    if (!texte.trim()) { zone.appendChild(message("Écrivez d'abord une requête.", true)); return; }
+    var modifs = 0, nbInstr = 0, select = 0;
+    try {
+      var it = db.iterateStatements(texte);
+      for (var st = it.next(); !st.done; st = it.next()) {
+        var stmt = st.value;
+        var colonnes = stmt.getColumnNames();
+        if (colonnes.length) {
+          var lignes = [];
+          while (stmt.step()) lignes.push(stmt.get());
+          zone.appendChild(tableau({ columns: colonnes, values: lignes }));
+          select++;
+          nbInstr++;
+        } else {
+          stmt.step();
+          if (/^\s*(INSERT|UPDATE|DELETE|REPLACE)\b/i.test(stmt.getSQL())) modifs += db.getRowsModified();
+          nbInstr++;
+        }
+      }
+    } catch (e) {
+      zone.appendChild(message(traduire(e.message), true, "Erreur :"));
+    }
+    if (!nbInstr && !zone.childNodes.length) zone.appendChild(message("Aucune instruction SQL trouvée.", true));
+    if (nbInstr > select) {
+      var autres = nbInstr - select;
+      zone.insertBefore(message(autres + " instruction" + (autres > 1 ? "s exécutées" : " exécutée")
+        + " ; " + modifs + " ligne" + (modifs > 1 ? "s" : "") + " ajoutée" + (modifs > 1 ? "s" : "")
+        + ", modifiée" + (modifs > 1 ? "s" : "") + " ou supprimée" + (modifs > 1 ? "s" : "") + "."), zone.firstChild);
+    }
+    afficherSchema();
+  }
+
+  // Les messages de SQLite restent en anglais ; on ajoute une piste en français pour les plus courants.
+  function traduire(m) {
+    var pistes = [
+      [/no such table: (\S+)/, "la table « $1 » n'existe pas (voir la liste à gauche)."],
+      [/no such column: (\S+)/, "la colonne « $1 » n'existe pas (orthographe ? table jointe ?)."],
+      [/near "([^"]*)": syntax error/, "erreur de syntaxe près de « $1 »."],
+      [/unrecognized token: "?'/, "apostrophe non fermée ?"],
+      [/incomplete input/, "requête incomplète (parenthèse ou apostrophe non fermée ?)."],
+      [/ambiguous column name: (\S+)/, "la colonne « $1 » existe dans plusieurs tables : préciser table.colonne."],
+      [/FOREIGN KEY constraint failed/, "contrainte de référence : la clé étrangère ne désigne aucune ligne existante, ou une ligne est encore référencée."],
+      [/UNIQUE constraint failed: (\S+)/, "contrainte de clé primaire ou d'unicité : la valeur de « $1 » existe déjà."],
+      [/NOT NULL constraint failed: (\S+)/, "« $1 » ne peut pas être vide (NULL)."],
+      [/CHECK constraint failed/, "contrainte de domaine (CHECK) non respectée."],
+      [/misuse of aggregate/, "fonction d'agrégation mal placée (dans un WHERE ? utiliser HAVING)."]
+    ];
+    for (var i = 0; i < pistes.length; i++) {
+      var r = m.match(pistes[i][0]);
+      if (r) return m + " — " + pistes[i][1].replace("$1", r[1] || "");
+    }
+    return m;
+  }
+
+  function demarrer(nom) {
+    $("executer").disabled = $("reinitialiser").disabled = true;
+    etat("Chargement de la base…");
+    return chargerBase(nom).then(function () {
+      ouvrirBase();
+      $("resultats").innerHTML = "";
+      etat("");
+      $("executer").disabled = $("reinitialiser").disabled = false;
+      $("requete").focus();
+    });
+  }
+
+  Object.keys(BASES).forEach(function (b) {
+    var o = el("option", null, BASES[b].titre);
+    o.value = b;
+    $("choixBase").appendChild(o);
+  });
+
+  $("choixBase").addEventListener("change", function () {
+    var b = this.value;
+    history.replaceState(null, "", "?base=" + b);
+    demarrer(b).catch(panne);
+  });
+  $("executer").addEventListener("click", executer);
+  $("reinitialiser").addEventListener("click", function () {
+    ouvrirBase();
+    $("resultats").innerHTML = "";
+    $("resultats").appendChild(message("Base « " + BASES[nomBase].titre + " » remise dans son état d'origine."));
+  });
+  $("requete").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (!$("executer").disabled) executer(); }
+    if (e.key === "Tab" && !e.shiftKey) {
+      e.preventDefault();
+      var d = this.selectionStart;
+      this.setRangeText("    ", d, this.selectionEnd, "end");
+    }
+  });
+
+  function panne(e) {
+    etat("");
+    $("resultats").innerHTML = "";
+    $("resultats").appendChild(message("Impossible de préparer la base (" + (e && e.message || e)
+      + "). Vérifier la connexion internet, puis recharger la page.", true, "Erreur :"));
+  }
+
+  var depart = parametreBase();
+  if (!depart) {
+    $("resultats").appendChild(message("Base inconnue dans l'adresse : choisissez-en une dans la liste.", true));
+    depart = "pays";
+  }
+  if (typeof initSqlJs !== "function") { panne(new Error("SQLite n'a pas pu être téléchargé")); return; }
+  initSqlJs({ locateFile: function (f) { return "https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/" + f; } })
+    .then(function (s) { SQL = s; return demarrer(depart); })
+    .catch(panne);
+})();
+</script>
+</body>
+</html>

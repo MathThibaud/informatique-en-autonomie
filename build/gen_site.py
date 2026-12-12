@@ -286,6 +286,24 @@ def adresses_courtes():
                     .replace('Cette page a déménagé', 'Fichiers à télécharger'), encoding='utf-8')
 
 
+OVERLEAF = Path.home() / 'Documents' / 'Overleaf'
+BASES_SQL = [OVERLEAF / 'Terminale' / 'BD et SQL' / f for f in ('pays.sql', 'musique.sql', 'bibliotheque.sql')] \
+    + [FICHIERS / 'terminale' / '06-tp-bdd-sql' / 'tp_bdd_sql.db']
+
+
+def bases_sql():
+    """Bases de la console SQL (docs/sql/, page écrite à la main) : copiées depuis les sources.
+    Un fichier évincé par iCloud se lit vide : on garde alors l'ancienne copie."""
+    dest = DOCS / 'sql' / 'bases'
+    dest.mkdir(parents=True, exist_ok=True)
+    for src in BASES_SQL:
+        donnees = src.read_bytes() if src.is_file() else b''
+        if donnees:
+            (dest / src.name).write_bytes(donnees)
+        else:
+            print('  ! %s absent ou vide : base de la console SQL non mise à jour' % src)
+
+
 DEBUT_PDF, FIN_PDF = '<!-- pdf-chapitre -->', '<!-- /pdf-chapitre -->'
 
 
@@ -324,3 +342,4 @@ if __name__ == '__main__':
     mkdocs_yml()
     redirections()
     adresses_courtes()
+    bases_sql()

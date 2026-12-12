@@ -8,7 +8,7 @@
 
     - Écrire chaque requête SQL **sur plusieurs lignes** (`SELECT`… / `FROM`… / `WHERE`…).
 
-    - **Tester ses requêtes** dans la console SQL de **Basthon** : `console.basthon.fr/?kernel=sql`. Trois bases sont fournies (`musique.sql`, `pays.sql`, `bibliotheque.sql`), à télécharger sur [`maththibaud.github.io/informatique-en-autonomie/f/t06-exercices-bdd-sql`](https://maththibaud.github.io/informatique-en-autonomie/f/t06-exercices-bdd-sql) : copier-coller le script de la base voulue, l’exécuter, puis interroger. Chaque exercice indique la base à charger.
+    - **Tester ses requêtes** dans la **console SQL en ligne** : le lien « ouvrir la console SQL » de chaque exercice l’ouvre avec la bonne base déjà chargée, sans rien installer ni copier (adresse : [`maththibaud.github.io/informatique-en-autonomie/sql`](https://maththibaud.github.io/informatique-en-autonomie/sql/)). Chacun travaille sur sa propre copie : « Réinitialiser la base » rend la base d’origine. Les scripts des trois bases (`musique.sql`, `pays.sql`, `bibliotheque.sql`) restent téléchargeables sur [`maththibaud.github.io/informatique-en-autonomie/f/t06-exercices-bdd-sql`](https://maththibaud.github.io/informatique-en-autonomie/f/t06-exercices-bdd-sql), pour Basthon ou DB Browser.
 
 ### Modèle relationnel
 
@@ -236,7 +236,7 @@ On souhaite désormais enregistrer, pour chaque livre, sa **maison d’édition*
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 4</span> — Sélections simples <span class="ia ia-rouge" title="Sans IA : le but est l'automatisme lui-même"></span> { #ex-06-4 }
 
-<span class="essentiel">• essentiel</span>\[base `pays` — Basthon\]
+<span class="essentiel">• essentiel</span>[\[base `pays` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=pays)
 
 Écrire une requête qui affiche :
 
@@ -266,7 +266,7 @@ On souhaite désormais enregistrer, pour chaque livre, sa **maison d’édition*
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 5</span> — Conditions composées <span class="ia ia-rouge" title="Sans IA : le but est l'automatisme lui-même"></span> { #ex-06-5 }
 
-<span class="essentiel">• essentiel</span>\[base `pays` — Basthon\]
+<span class="essentiel">• essentiel</span>[\[base `pays` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=pays)
 
 Écrire une requête qui affiche :
 
@@ -300,7 +300,7 @@ On souhaite désormais enregistrer, pour chaque livre, sa **maison d’édition*
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 6</span> — Trier et dédoublonner <span class="ia ia-rouge" title="Sans IA : le but est l'automatisme lui-même"></span> { #ex-06-6 }
 
-<span class="essentiel">• essentiel</span>\[base `pays` — Basthon\]
+<span class="essentiel">• essentiel</span>[\[base `pays` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=pays)
 
 Écrire une requête qui affiche :
 
@@ -323,7 +323,7 @@ On souhaite désormais enregistrer, pour chaque livre, sa **maison d’édition*
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 7</span> — `LIMIT` et `LIKE` <span class="horsprog">au-delà du programme</span> <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-7 }
 
-\[base `pays` — Basthon\]
+[\[base `pays` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=pays)
 
 Écrire une requête qui affiche :
 
@@ -356,7 +356,7 @@ On souhaite désormais enregistrer, pour chaque livre, sa **maison d’édition*
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 8</span> — Fonctions d’agrégation <span class="ia ia-rouge" title="Sans IA : le but est l'automatisme lui-même"></span> { #ex-06-8 }
 
-<span class="essentiel">• essentiel</span>\[base `pays` — Basthon\]
+<span class="essentiel">• essentiel</span>[\[base `pays` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=pays)
 
 Écrire une requête qui affiche :
 
@@ -382,7 +382,7 @@ On souhaite désormais enregistrer, pour chaque livre, sa **maison d’édition*
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 9</span> — Agrégats et filtre <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-9 }
 
-\[base `pays` — Basthon\]
+[\[base `pays` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=pays)
 
 Écrire une requête qui affiche :
 
@@ -407,7 +407,7 @@ On souhaite désormais enregistrer, pour chaque livre, sa **maison d’édition*
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 10</span> — Agréger la base musique <span class="ia ia-rouge" title="Sans IA : le but est l'automatisme lui-même"></span> { #ex-06-10 }
 
-\[base `musique` — Basthon\]
+[\[base `musique` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=musique)
 
 Écrire une requête qui affiche :
 
@@ -435,7 +435,7 @@ On souhaite désormais enregistrer, pour chaque livre, sa **maison d’édition*
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 11</span> — Regrouper par continent <span class="horsprog">au-delà du programme</span> <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-11 }
 
-<span class="duree">≈ 15 min</span>\[base `pays` — Basthon\]
+<span class="duree">≈ 15 min</span>[\[base `pays` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=pays)
 
 Écrire une requête qui affiche :
 
@@ -475,7 +475,7 @@ On souhaite désormais enregistrer, pour chaque livre, sa **maison d’édition*
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 12</span> — Jointure de deux tables <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-12 }
 
-<span class="essentiel">• essentiel</span>\[base `bibliotheque` — Basthon\]
+<span class="essentiel">• essentiel</span>[\[base `bibliotheque` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=bibliotheque)
 
 Écrire une requête qui affiche :
 
@@ -513,7 +513,7 @@ On souhaite désormais enregistrer, pour chaque livre, sa **maison d’édition*
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 13</span> — Jointure de trois tables <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-13 }
 
-<span class="duree">≈ 15 min</span>\[base `bibliotheque` — Basthon\]
+<span class="duree">≈ 15 min</span>[\[base `bibliotheque` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=bibliotheque)
 
 Écrire une requête qui affiche :
 
@@ -547,7 +547,7 @@ On souhaite désormais enregistrer, pour chaque livre, sa **maison d’édition*
 
 ### <span class="stars" title="Niveau 3 sur 3">★★★</span> <span class="exo-num">Exercice 14</span> — Jointure et agrégat (musique) <span class="horsprog">au-delà du programme</span> <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-14 }
 
-<span class="duree">≈ 10 min</span>\[base `musique` — Basthon\]
+<span class="duree">≈ 10 min</span>[\[base `musique` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=musique)
 
 Afficher le `nom` de chaque artiste **belge** avec son **total de streams**.
 
@@ -575,7 +575,7 @@ Afficher le `nom` de chaque artiste **belge** avec son **total de streams**.
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 15</span> — Ajouter, modifier, supprimer <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-15 }
 
-<span class="essentiel">• essentiel</span>\[base `bibliotheque` — Basthon\]
+<span class="essentiel">• essentiel</span>[\[base `bibliotheque` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=bibliotheque)
 
 1.  ajouter l’auteur de nom `’Hugo’` (`id` `6`, pays `’France’`) ;
 
@@ -1018,7 +1018,7 @@ emprunt (idEmprunt, #nomJeu, #idAdherent, dateEmprunt, dateRendu)
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 22</span> — Une requête proposée par un assistant d’IA <span class="ia ia-vert" title="IA intégrée : l'exercice s'appuie sur une réponse d'IA"></span> { #ex-06-22 }
 
-\[base `bibliotheque` — Basthon\]
+[\[base `bibliotheque` — ouvrir la console SQL\]](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=bibliotheque)
 
 Sur la base `bibliotheque` (schéma de la section 1), un élève demande à un assistant d’IA : « Écris la requête SQL qui compte le nombre d’emprunts effectués par l’adhérente dont le nom est `’Durand’`. » Voici la réponse obtenue :
 
@@ -1031,7 +1031,7 @@ WHERE adherent.nom = 'Durand';
 
 « On joint la table des emprunts à celle des adhérents, on ne garde que les lignes de l’adhérente Durand, et `COUNT(*)` compte les lignes restantes. »
 
-1.  La réponse est-elle correcte ? La vérifier sur une mini-base : `adherent` contient `(1, ’Durand’, ’Léa’)`, `(2, ’Martin’, ’Noé’)`, `(3, ’Petit’, ’Zoé’)` ; `emprunt` contient cinq lignes, dont deux d’`id_adherent` `1`, deux d’`id_adherent` `2` et une d’`id_adherent` `3`. Quel résultat attend-on ? Quel résultat renvoie la requête ? (On pourra créer ces deux tables dans une console SQL **vierge**, sans charger `bibliotheque.sql`, et tester.)
+1.  La réponse est-elle correcte ? La vérifier sur une mini-base : `adherent` contient `(1, ’Durand’, ’Léa’)`, `(2, ’Martin’, ’Noé’)`, `(3, ’Petit’, ’Zoé’)` ; `emprunt` contient cinq lignes, dont deux d’`id_adherent` `1`, deux d’`id_adherent` `2` et une d’`id_adherent` `3`. Quel résultat attend-on ? Quel résultat renvoie la requête ? (On pourra créer ces deux tables dans une console SQL **vierge** (dans la console en ligne, choisir la base « base vide ») et tester.)
 
 2.  Localiser et corriger l’erreur.
 
