@@ -288,11 +288,12 @@ def adresses_courtes():
 
 OVERLEAF = Path.home() / 'Documents' / 'Overleaf'
 BASES_SQL = [OVERLEAF / 'Terminale' / 'BD et SQL' / f for f in ('pays.sql', 'musique.sql', 'bibliotheque.sql')] \
-    + [FICHIERS / 'terminale' / '06-tp-bdd-sql' / 'tp_bdd_sql.db']
+    + [FICHIERS / 'terminale' / '06-tp-bdd-sql' / 'tp_bdd_sql.db',
+       FICHIERS / 'terminale' / '06-tp-murder-mystery' / 'sql-murder-mystery.db']
 
 
 def bases_sql():
-    """Bases de la console SQL (docs/sql/, page écrite à la main) : copiées depuis les sources.
+    """Bases de la console SQL et de la page de l'enquête (docs/sql/, pages écrites à la main) : copiées depuis les sources.
     Un fichier évincé par iCloud se lit vide : on garde alors l'ancienne copie."""
     dest = DOCS / 'sql' / 'bases'
     dest.mkdir(parents=True, exist_ok=True)

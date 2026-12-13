@@ -116,6 +116,7 @@
         <div class="barre">
           <button type="button" id="executer" disabled>▶ Exécuter</button>
           <button type="button" id="reinitialiser" class="second" disabled>↺ Réinitialiser la base</button>
+          <button type="button" id="telecharger" class="second" disabled title="Enregistrer la base dans son état actuel, pour l'ouvrir ensuite avec Python ou DB Browser">⤓ Télécharger la base</button>
           <p class="aide">Ctrl + Entrée (⌘ + Entrée sur Mac) pour exécuter</p>
         </div>
       </div>
@@ -141,6 +142,7 @@
     musique:      { titre: "musique",                   fichier: "musique.sql" },
     bibliotheque: { titre: "bibliotheque",              fichier: "bibliotheque.sql" },
     ligue:        { titre: "ligue de futsal (TP)",      fichier: "tp_bdd_sql.db" },
+    "ligue-vierge": { titre: "ligue de futsal : base vide (TP, partie 2)", fichier: null, telecharge: "essai.db" },
     vierge:       { titre: "base vide",                 fichier: null }
   };
   var MAX_LIGNES = 1000;
@@ -319,13 +321,13 @@
   }
 
   function demarrer(nom) {
-    $("executer").disabled = $("reinitialiser").disabled = true;
+    $("executer").disabled = $("reinitialiser").disabled = $("telecharger").disabled = true;
     etat("Chargement de la base…");
     return chargerBase(nom).then(function () {
       ouvrirBase();
       $("resultats").innerHTML = "";
       etat("");
-      $("executer").disabled = $("reinitialiser").disabled = false;
+      $("executer").disabled = $("reinitialiser").disabled = $("telecharger").disabled = false;
       $("requete").focus();
     });
   }
@@ -346,6 +348,18 @@
     ouvrirBase();
     $("resultats").innerHTML = "";
     $("resultats").appendChild(message("Base « " + BASES[nomBase].titre + " » remise dans son état d'origine."));
+  });
+  // La base dans son état actuel (modifications comprises), en fichier SQLite .db.
+  $("telecharger").addEventListener("click", function () {
+    var info = BASES[nomBase];
+    var nom = info.telecharge || (info.fichier ? info.fichier.replace(/\.sql$/, ".db") : nomBase + ".db");
+    var lien = document.createElement("a");
+    lien.href = URL.createObjectURL(new Blob([db.export()], { type: "application/vnd.sqlite3" }));
+    lien.download = nom;
+    document.body.appendChild(lien); lien.click(); lien.remove();
+    setTimeout(function () { URL.revokeObjectURL(lien.href); }, 10000);
+    db.run("PRAGMA foreign_keys = ON;");
+    $("resultats").insertBefore(message("Base enregistrée sous « " + nom + " » dans le dossier des téléchargements."), $("resultats").firstChild);
   });
   $("requete").addEventListener("keydown", function (e) {
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (!$("executer").disabled) executer(); }

@@ -14,13 +14,13 @@
 
 !!! consignes "Consignes"
 
-    - Outils : **DB Browser for SQLite** (onglets « Structure de la base », « Parcourir les données », « Exécuter le SQL ») et **Python** (Thonny, IDLE ou VS Code).
+    - Outils : la **console SQL en ligne** pour les parties 2 à 5 (rien à installer : chaque exercice donne le lien qui l’ouvre avec la bonne base), puis **Python** avec **Spyder** pour la partie 6.
 
-    - Fichiers à télécharger (lien ci-dessus) : la base `tp_bdd_sql.db`, le script `tp_bdd_sql_creation.py` qui la fabrique (le relancer **remet la base dans son état de départ**) et le fichier `tp_bdd_sql_depart.py` de la partie 6.
+    - Fichiers à télécharger (lien ci-dessus) : la base `tp_bdd_sql.db`, le script `tp_bdd_sql_creation.py` qui la fabrique (le relancer **remet la base dans son état de départ**) et le fichier `tp_bdd_sql_depart.py` de la partie 6. Ils ne servent qu’à la partie 6 (ou pour travailler hors ligne avec DB Browser for SQLite).
 
     - Écrire chaque requête **sur plusieurs lignes** (`SELECT`… / `FROM`… / `WHERE`…), l’exécuter, puis noter sur le cahier (ou dans un fichier texte) le résultat demandé. <span class="run" title="À programmer et tester sur machine">▶</span>  signale ce qui se fait sur machine.
 
-    - Dans DB Browser, une modification n’est enregistrée dans le fichier qu’après « **Écrire les modifications** » (Ctrl+S).
+    - La console ne garde rien : chaque binôme travaille sur sa propre copie de la base, et recharger la page la remet dans son état de départ (bouton « Réinitialiser la base »). Faire la partie 5 d’une traite, puis **télécharger la base** avant de fermer la page.
 
     - Usage de l’IA, indiqué sur chaque exercice : <span class="ia ia-rouge" title="Sans IA : le but est l'automatisme lui-même"></span> aucune ; <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> en appui (déboguer, reformuler, vérifier ; la réponse finale est écrite et comprise par vous) ; <span class="ia ia-vert" title="IA intégrée : l'exercice s'appuie sur une réponse d'IA"></span> l’exercice s’appuie sur une réponse d’IA. Voir la [charte d’usage de l’IA](../charte.md).
 
@@ -70,7 +70,7 @@ Le secrétaire de la ligue décrit ses besoins : « Chaque **équipe** a un nom 
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 2</span> — Deux tables dans une base vierge <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-bases-de-donnees-et-sql-tp-1-2 }
 
-<span class="run" title="À programmer et tester sur machine">▶</span>  Dans DB Browser, créer une **nouvelle** base `essai.db` (« Nouvelle base de données »), puis, dans l’onglet « Exécuter le SQL », écrire et exécuter les deux `CREATE TABLE` des relations `equipe` et `joueur`, en traduisant **toutes** les règles suivantes :
+<span class="run" title="À programmer et tester sur machine">▶</span>  Ouvrir la console sur une [base vide](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=ligue-vierge), puis écrire et exécuter les deux `CREATE TABLE` des relations `equipe` et `joueur`, en traduisant **toutes** les règles suivantes :
 
 - chaque `id` est la clé primaire (`INTEGER PRIMARY KEY`) ;
 
@@ -84,7 +84,7 @@ Le secrétaire de la ligue décrit ses besoins : « Chaque **équipe** a un nom 
 
     Mots-clés utiles : `NOT NULL`, `UNIQUE`, `CHECK (…)`, `REFERENCES equipe(id)`. Dans un `CHECK`, on peut écrire `x BETWEEN a AND b` et `x IN (’…’, ’…’)`.
 
-Insérer ensuite deux équipes et deux joueurs de votre choix, et vérifier dans « Parcourir les données » qu’ils sont bien là.
+Insérer ensuite deux équipes et deux joueurs de votre choix, et vérifier avec `SELECT * FROM joueur;` (ou le bouton « Voir la table ») qu’ils sont bien là.
 
 ??? corrige "Corrigé"
 
@@ -112,7 +112,7 @@ Insérer ensuite deux équipes et deux joueurs de votre choix, et vérifier dans
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 3</span> — La table des rencontres <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-bases-de-donnees-et-sql-tp-1-3 }
 
-<span class="run" title="À programmer et tester sur machine">▶</span>  Toujours dans `essai.db`, écrire le `CREATE TABLE rencontre`. Les deux équipes sont obligatoires et référencent `equipe(id)` ; les deux scores sont positifs ou nuls ; et une équipe ne peut pas jouer **contre elle-même**.
+<span class="run" title="À programmer et tester sur machine">▶</span>  Dans la même console (sans recharger la page), écrire le `CREATE TABLE rencontre`. Les deux équipes sont obligatoires et référencent `equipe(id)` ; les deux scores sont positifs ou nuls ; et une équipe ne peut pas jouer **contre elle-même**.
 
 ??? pouce "Coup de pouce"
 
@@ -137,7 +137,7 @@ Insérer ensuite deux équipes et deux joueurs de votre choix, et vérifier dans
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 4</span> — Comparer avec la vraie base <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-bases-de-donnees-et-sql-tp-1-4 }
 
-<span class="run" title="À programmer et tester sur machine">▶</span>  Ouvrir `tp_bdd_sql.db`. Dans l’onglet « Structure de la base » (ou avec la requête `SELECT sql` `FROM sqlite_master;`), lire les `CREATE TABLE` de la ligue et les comparer aux vôtres. Noter sur le cahier les différences éventuelles.
+<span class="run" title="À programmer et tester sur machine">▶</span>  Ouvrir la console sur la [base de la ligue](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=ligue). Dans la liste des tables à gauche (ou avec la requête `SELECT sql` `FROM sqlite_master;`), lire les `CREATE TABLE` de la ligue et les comparer aux vôtres. Noter sur le cahier les différences éventuelles.
 
 ??? corrige "Corrigé"
 
@@ -147,7 +147,7 @@ Insérer ensuite deux équipes et deux joueurs de votre choix, et vérifier dans
 
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 5</span> — Le SGBD monte la garde <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-bases-de-donnees-et-sql-tp-1-5 }
 
-<span class="run" title="À programmer et tester sur machine">▶</span>  Sur `tp_bdd_sql.db`, exécuter les instructions suivantes **une par une**. Pour chacune, noter sur le cahier si elle est **acceptée** ou **refusée**, et quelle contrainte du cours est en jeu (domaine, entité, référence, `NOT NULL`, `UNIQUE`, contrainte métier).
+<span class="run" title="À programmer et tester sur machine">▶</span>  Dans la console, sur la [base de la ligue](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=ligue), exécuter les instructions suivantes **une par une**. Pour chacune, noter sur le cahier si elle est **acceptée** ou **refusée**, et quelle contrainte du cours est en jeu (domaine, entité, référence, `NOT NULL`, `UNIQUE`, contrainte métier).
 
 |  | **Instruction** |
 |:--:|:---|
@@ -192,7 +192,7 @@ Insérer ensuite deux équipes et deux joueurs de votre choix, et vérifier dans
 
 ## Partie 4 — Interroger la base de la saison
 
-**Pour chaque requête :** l’écrire sur plusieurs lignes, l’exécuter, puis noter le nombre de lignes obtenues et la première ligne du résultat. *Après quatre journées, la cinquième n’a pas encore été jouée.*
+**Pour chaque requête** (console, [base de la ligue](https://maththibaud.github.io/informatique-en-autonomie/sql/?base=ligue)) **:** l’écrire sur plusieurs lignes, l’exécuter, puis noter le nombre de lignes obtenues et la première ligne du résultat. *Après quatre journées, la cinquième n’a pas encore été jouée.*
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 6</span> — Sélectionner, filtrer, trier <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-bases-de-donnees-et-sql-tp-1-6 }
 
@@ -396,7 +396,7 @@ Insérer ensuite deux équipes et deux joueurs de votre choix, et vérifier dans
 
 6.  Que ferait l’instruction `DELETE FROM joueur;` ? *(Ne pas l’exécuter !)*
 
-Relancer la requête de contrôle de cohérence : elle ne doit toujours rien renvoyer. Puis **écrire les modifications** (Ctrl+S) et **fermer** la base dans DB Browser avant de passer à Python (un fichier ouvert en écriture par un logiciel peut être *verrouillé* pour les autres).
+Relancer la requête de contrôle de cohérence : elle ne doit toujours rien renvoyer. Puis cliquer sur « **Télécharger la base** » : le fichier `tp_bdd_sql.db` obtenu contient toutes vos modifications. Le placer dans le dossier du TP, **à la place** de celui de l’archive, avant de passer à Python.
 
 ??? corrige "Corrigé"
 
@@ -432,7 +432,7 @@ Relancer la requête de contrôle de cohérence : elle ne doit toujours rien ren
 
 ## Partie 6 — Piloter la base depuis Python
 
-Le module `sqlite3` (fourni avec Python) permet d’envoyer des requêtes SQL à une base et de récupérer les résultats sous forme de **liste de tuples**. Ouvrir `tp_bdd_sql_depart.py` (dans le même dossier que la base). On y trouve :
+Le module `sqlite3` (fourni avec Python) permet d’envoyer des requêtes SQL à une base et de récupérer les résultats sous forme de **liste de tuples**. Ouvrir `tp_bdd_sql_depart.py` dans **Spyder** (il doit être dans le même dossier que la base). On y trouve :
 
 ```python
 connexion = sqlite3.connect("tp_bdd_sql.db")
@@ -450,7 +450,7 @@ Le point d’interrogation `?` est un **paramètre** : `sqlite3` le remplace par
 
 ### <span class="stars" title="Niveau 1 sur 3">★</span> <span class="exo-num">Exercice 11</span> — Premières requêtes depuis Python <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-06-bases-de-donnees-et-sql-tp-1-11 }
 
-<span class="run" title="À programmer et tester sur machine">▶</span>  Dans la console, que renvoie `equipes_creees_avant(2005)` ?
+<span class="run" title="À programmer et tester sur machine">▶</span>  Dans la console de Spyder, que renvoie `equipes_creees_avant(2005)` ?
 
 <span class="run" title="À programmer et tester sur machine">▶</span>  Compléter `joueurs_de(nom_equipe)` (liste des triplets `(prenom, nom, poste)` des joueurs de l’équipe, triés par nom) et `nb_buts(nom, prenom)` (un **entier**). Lancer le fichier : les tests `test_joueurs_de` et `test_nb_buts` doivent afficher `OK`.
 
@@ -667,11 +667,11 @@ D’après « SQL Murder Mystery », de Joon Park et Cathy He (Knight Lab, North
 
     - Trois façons de jouer, au choix :
 
-      - **en ligne**, sans rien installer : sur <https://mystery.knightlab.com/>, chaque cadre de code de la page accepte n’importe quelle requête (bouton *Run*) ; rien n’est enregistré d’une visite à l’autre ;
+      - **en ligne**, sans rien installer : la [page de l’enquête](https://maththibaud.github.io/informatique-en-autonomie/sql/enquete/) (`maththibaud.github.io/informatique-en-autonomie/sql/enquete`), en français ; chaque cadre de code accepte n’importe quelle requête (bouton « Exécuter »), on ajoute autant de cadres qu’on veut, et rien n’est enregistré d’une visite à l’autre ;
 
       - avec **DB Browser for SQLite** : ouvrir la base `sql-murder-mystery.db`, puis onglet « Exécuter le SQL » ;
 
-      - avec **Python** : le fichier `tp_murder_depart.py`, placé dans le même dossier que la base, contient la connexion et une fonction `afficher(requete)` qui exécute une requête et en affiche le résultat.
+      - avec **Python** (Spyder) : le fichier `tp_murder_depart.py`, placé dans le même dossier que la base, contient la connexion et une fonction `afficher(requete)` qui exécute une requête et en affiche le résultat.
 
     - Fichiers à télécharger (lien ci-dessus) : la base `sql-murder-mystery.db`, sa licence `sql-murder-mystery_LICENCE.txt` et `tp_murder_depart.py`.
 
@@ -1014,7 +1014,7 @@ SELECT value
 FROM solution;
 ```
 
-(Sur le site, écrire les deux instructions dans le même cadre.)
+(Sur la page de l’enquête, le cadre « Ma réponse » contient déjà ces deux instructions.)
 
 1.  Traduire le message obtenu.
 
@@ -1051,7 +1051,7 @@ FROM solution;
 
 2.  Vérifier ensuite la présence au concert. Comment écrire « en décembre 2017 » avec les dates entières de la base ?
 
-3.  **Défi** (proposé par le site) : n’utiliser que **deux** requêtes en tout pour cette partie, la lecture de la déposition comprise.
+3.  **Défi** (proposé par le site d’origine) : n’utiliser que **deux** requêtes en tout pour cette partie, la lecture de la déposition comprise.
 
 4.  <span class="horsprog">au-delà du programme</span> Avec `GROUP BY` et `HAVING`, combien de personnes sont allées **exactement trois fois** au concert en décembre 2017 ? Pourquoi cet indice ne suffit-il pas à lui seul ?
 

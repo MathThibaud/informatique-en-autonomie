@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'enquête SQL — Meurtre à SQL City</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5' fill='none' stroke='%2300696B' stroke-width='1.6'/%3E%3Cpath d='M10 10l4.5 4.5' stroke='%2300696B' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<!--
+  Page de l'enquête SQL (TP « Meurtre à SQL City » de Terminale), en français.
+  D'après « SQL Murder Mystery » de Joon Park et Cathy He (Knight Lab, Northwestern University) :
+  code sous licence MIT, textes et données sous licence CC BY-SA 4.0. Cette page est diffusée
+  sous la même licence CC BY-SA 4.0. La base (anglaise, non modifiée) est dans ../bases/.
+  SQLite tourne dans le navigateur (sql.js) : chaque élève a sa propre copie, rien n'est enregistré.
+  Ne pas renommer ni déplacer cette page : le livre imprimé pointe dessus.
+-->
+<style>
+  :root {
+    --fond: #f6f8f8; --carte: #ffffff; --texte: #1d2b2b; --doux: #5b6b6b;
+    --accent: #00696b; --accent-doux: #e3f0f0; --bord: #d5e2e2; --code: #f1f6f6;
+    --sur-accent: #ffffff; --rouge: #b71c1c; --vert: #2e7d32; --bandeau: #16302f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond: #121818; --carte: #1a2222; --texte: #e4eeee; --doux: #9fb3b3;
+      --accent: #4fc1c1; --accent-doux: #1f3333; --bord: #2c3b3b; --code: #141c1c;
+      --sur-accent: #0b1f1f; --rouge: #ef9a9a; --vert: #81c784; --bandeau: #0b1414;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fond); color: var(--texte);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .bandeau {
+    background: var(--bandeau); color: #eef6f6; padding: 34px 16px 30px; text-align: center;
+    background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,.03) 0 12px, transparent 12px 24px);
+  }
+  .bandeau h1 { margin: 0; font-size: 2rem; letter-spacing: .02em; }
+  .bandeau p { margin: 6px 0 0; color: #b9d0d0; }
+  .bandeau .ruban {
+    display: inline-block; margin-bottom: 12px; padding: 3px 14px; font-size: .78rem; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase; color: #1d1d1d; background: #f2c94c; transform: rotate(-1.5deg);
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 16px 56px; }
+  h2 { font-size: 1.3rem; margin: 34px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--accent-doux); }
+  p { margin: 8px 0; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .92em; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  .rapport {
+    background: var(--carte); border: 1px solid var(--bord); border-left: 5px solid #f2c94c; border-radius: 8px;
+    padding: 12px 16px; margin: 14px 0;
+  }
+  details.pli { background: var(--carte); border: 1px solid var(--bord); border-radius: 8px; padding: 8px 14px; margin: 12px 0; }
+  details.pli summary { cursor: pointer; font-weight: 600; }
+  table.lexique { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 8px 0 4px; }
+  table.lexique td { padding: 3px 8px; border-bottom: 1px solid var(--bord); vertical-align: top; }
+  table.lexique td:nth-child(odd) { font-style: italic; color: var(--doux); white-space: nowrap; }
+  .schema { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+  .schema .t { border: 1px solid var(--bord); border-radius: 8px; overflow: hidden; font-size: .85rem; }
+  .schema .t b { display: block; background: var(--accent-doux); padding: 4px 10px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .schema .t ul { list-style: none; margin: 0; padding: 4px 10px 6px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .schema .t li { color: var(--doux); }
+  .schema .pk { color: var(--texte); text-decoration: underline; }
+  .schema .fk { color: var(--accent); }
+  .cadre { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; overflow: hidden; margin: 14px 0; }
+  .cadre .entete {
+    padding: 7px 12px; border-bottom: 1px solid var(--bord); background: var(--accent-doux);
+    font-size: .9rem; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .cadre .entete span { font-weight: 400; color: var(--doux); }
+  textarea {
+    display: block; width: 100%; min-height: 110px; resize: vertical; border: 0; margin: 0;
+    padding: 12px 14px; background: var(--code); color: var(--texte); tab-size: 4;
+    font: 15px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .barre { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-top: 1px solid var(--bord); }
+  .barre .aide { margin: 0 0 0 auto; color: var(--doux); font-size: .82rem; }
+  button {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    font: inherit; font-size: .95rem; font-weight: 600; color: var(--sur-accent); background: var(--accent);
+    border: 0; border-radius: 7px; padding: 7px 14px;
+  }
+  button.second { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  button.petit { font-size: .8rem; padding: 3px 9px; font-weight: 500; }
+  button:disabled { opacity: .5; cursor: wait; }
+  button:focus-visible { outline: 3px solid var(--texte); outline-offset: 2px; }
+  .sorties { display: flex; flex-direction: column; gap: 10px; padding: 0 10px; }
+  .sorties:not(:empty) { padding: 10px; border-top: 1px solid var(--bord); }
+  .resultat { border: 1px solid var(--bord); border-radius: 8px; overflow: hidden; }
+  .resultat .info { padding: 4px 10px; font-size: .82rem; color: var(--doux); background: var(--accent-doux); }
+  .defile { overflow: auto; max-height: 380px; }
+  table.res { border-collapse: collapse; width: max-content; min-width: 100%; font-size: .9rem; }
+  table.res th, table.res td { padding: 4px 11px; border-bottom: 1px solid var(--bord); text-align: left; white-space: nowrap; }
+  table.res td.long { white-space: normal; min-width: 320px; max-width: 640px; }
+  table.res th { position: sticky; top: 0; background: var(--carte); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .83rem; }
+  table.res td.nombre { text-align: right; font-variant-numeric: tabular-nums; }
+  table.res td.null { color: var(--doux); font-style: italic; }
+  .message { margin: 0; padding: 8px 12px; border-left: 4px solid var(--vert); background: var(--carte); border-radius: 6px; font-size: .95rem; }
+  .message.erreur { border-left-color: var(--rouge); }
+  .message.erreur b { color: var(--rouge); }
+  .vide { padding: 8px 12px; color: var(--doux); font-style: italic; margin: 0; }
+  .outils { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+  .etat { color: var(--doux); font-size: .9rem; }
+  .credit { color: var(--doux); font-size: .85rem; margin-top: 36px; border-top: 1px solid var(--bord); padding-top: 12px; }
+  .credit a, main a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="bandeau">
+  <span class="ruban">Scène de crime — ne pas franchir</span>
+  <h1>Meurtre à SQL City</h1>
+  <p>Une enquête à mener avec un seul outil : SQL</p>
+</header>
+
+<main>
+  <p class="etat" id="etat">Chargement de la base de données de la ville…</p>
+
+  <h2>L'affaire</h2>
+  <p>Un meurtre a été commis à <em>SQL City</em>, une ville imaginaire. L'inspecteur vous avait confié le rapport
+    de police… que vous avez égaré. Vous vous souvenez seulement de trois choses :</p>
+  <div class="rapport">
+    il s'agissait d'un <strong>meurtre</strong> (<em>murder</em>), commis le <strong>15 janvier 2018</strong>,
+    à <strong>SQL City</strong>.
+  </div>
+  <p>Tout le reste se trouve dans la base de données de la ville. À vous de retrouver le rapport, d'interroger
+    les témoins et de démasquer le coupable. La fiche du TP guide l'enquête pas à pas.</p>
+
+  <details class="pli">
+    <summary>Petit lexique : les données sont en anglais</summary>
+    <table class="lexique">
+      <tr><td>crime scene report</td><td>rapport de police (scène de crime)</td><td>witness</td><td>témoin</td></tr>
+      <tr><td>murder, robbery, theft</td><td>meurtre, vol avec violence, vol</td><td>interview, transcript</td><td>audition, déposition écrite</td></tr>
+      <tr><td>drivers license</td><td>permis de conduire</td><td>plate number</td><td>numéro d'immatriculation</td></tr>
+      <tr><td>car make, car model</td><td>marque, modèle de la voiture</td><td>gender : male, female</td><td>sexe : homme, femme</td></tr>
+      <tr><td>hair color, eye color</td><td>couleur des cheveux, des yeux</td><td>height</td><td>taille en pouces (1 pouce = 2,54 cm)</td></tr>
+      <tr><td>income, annual income</td><td>revenu, revenu annuel</td><td>ssn</td><td>numéro de sécurité sociale</td></tr>
+      <tr><td>gym, membership</td><td>salle de sport, abonnement</td><td>check in, check out</td><td>arrivée, départ</td></tr>
+      <tr><td>event, to attend</td><td>événement, assister à</td><td>last, somewhere</td><td>dernier, quelque part</td></tr>
+      <tr><td>street, Dr, Ave</td><td>rue, Drive, Avenue</td><td>to hire</td><td>engager (quelqu'un)</td></tr>
+    </table>
+  </details>
+
+  <h2>Explorer la base</h2>
+  <p>Un enquêteur sérieux commence par savoir <strong>où</strong> chercher. Toute base SQLite contient une table
+    spéciale, <code>sqlite_master</code>, qui la décrit : le nom de chaque table et l'instruction
+    <code>CREATE TABLE</code> qui l'a créée. Chaque cadre ci-dessous accepte n'importe quelle requête : modifiez-la,
+    puis cliquez sur <strong>Exécuter</strong>.</p>
+  <div id="cadres-exploration"></div>
+
+  <details class="pli" id="pli-schema">
+    <summary>Le schéma de la base (à ouvrir seulement pour vérifier le vôtre)</summary>
+    <p style="font-size:.88rem;color:var(--doux)">Clé primaire <span style="text-decoration:underline">soulignée</span>,
+      clé étrangère en couleur, suivie de l'attribut qu'elle référence.</p>
+    <div class="schema" id="schema"></div>
+  </details>
+
+  <h2>Enquêter</h2>
+  <p>Retrouvez le rapport, puis suivez les indices de table en table. Ajoutez autant de cadres que vous voulez :
+    tous travaillent sur la même base. Pensez à noter dans votre carnet d'enquête chaque requête utile et ce
+    qu'elle vous a appris.</p>
+  <div id="cadres-enquete"></div>
+  <div class="outils">
+    <button type="button" class="second" id="ajouter">+ Nouveau cadre</button>
+  </div>
+
+  <h2>Vérifier sa réponse</h2>
+  <p>La base vérifie elle-même la réponse. Remplacez le texte par le prénom et le nom trouvés (majuscules comprises,
+    entre apostrophes simples), puis exécutez les deux instructions ensemble.</p>
+  <div id="cadres-solution"></div>
+
+  <div class="outils">
+    <button type="button" class="second" id="reinitialiser">↺ Remettre la base dans son état d'origine</button>
+    <span class="etat">La base tourne dans votre navigateur : votre copie n'appartient qu'à vous, et rien n'est
+      enregistré. Recharger la page efface vos cadres.</span>
+  </div>
+
+  <p class="credit">D'après <a href="https://mystery.knightlab.com/">SQL Murder Mystery</a>, de Joon Park et Cathy He
+    (Knight Lab, Northwestern University), dépôt <a href="https://github.com/NUKnightLab/sql-mysteries">NUKnightLab/sql-mysteries</a> :
+    code sous licence MIT, textes et données sous licence CC BY-SA 4.0. Adaptation française (page, scénario, lexique)
+    diffusée sous la même licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>.
+    · <a href="../">Console SQL</a> · <a href="../../">Retour aux cours</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FICHIER = "../bases/sql-murder-mystery.db";
+  var MAX_LIGNES = 1000;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var SQL = null, db = null, octets = null, nbCadres = 0;
+  var boutons = [];
+
+  function el(balise, classe, texte) {
+    var e = document.createElement(balise);
+    if (classe) e.className = classe;
+    if (texte !== undefined) e.textContent = texte;
+    return e;
+  }
+
+  function message(texte, erreur, prefixe) {
+    var p = el("p", "message" + (erreur ? " erreur" : ""));
+    if (prefixe) { p.appendChild(el("b", null, prefixe)); p.appendChild(document.createTextNode(" ")); }
+    p.appendChild(document.createTextNode(texte));
+    return p;
+  }
+
+  function tableau(colonnes, lignes) {
+    var bloc = el("div", "resultat");
+    var n = lignes.length;
+    bloc.appendChild(el("div", "info", n + " ligne" + (n > 1 ? "s" : "")
+      + (n > MAX_LIGNES ? " (" + MAX_LIGNES + " premières affichées)" : "")));
+    if (!n) { bloc.appendChild(el("p", "vide", "Aucune ligne ne correspond.")); return bloc; }
+    var defile = el("div", "defile"), table = el("table", "res"), tr = el("tr");
+    colonnes.forEach(function (c) { tr.appendChild(el("th", null, c)); });
+    var thead = el("thead"); thead.appendChild(tr); table.appendChild(thead);
+    var tbody = el("tbody");
+    lignes.slice(0, MAX_LIGNES).forEach(function (ligne) {
+      var tr = el("tr");
+      ligne.forEach(function (v) {
+        if (v === null) tr.appendChild(el("td", "null", "NULL"));
+        else if (typeof v === "number") tr.appendChild(el("td", "nombre", String(v)));
+        else tr.appendChild(el("td", String(v).length > 60 ? "long" : null, v));
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody); defile.appendChild(table); bloc.appendChild(defile);
+    return bloc;
+  }
+
+  function traduire(m) {
+    var pistes = [
+      [/no such table: (\S+)/, "la table « $1 » n'existe pas."],
+      [/no such column: (\S+)/, "la colonne « $1 » n'existe pas (orthographe ? table jointe ?)."],
+      [/near "([^"]*)": syntax error/, "erreur de syntaxe près de « $1 »."],
+      [/unrecognized token: "?'/, "apostrophe non fermée ?"],
+      [/incomplete input/, "requête incomplète (parenthèse ou apostrophe non fermée ?)."],
+      [/ambiguous column name: (\S+)/, "la colonne « $1 » existe dans plusieurs tables : préciser table.colonne."],
+      [/misuse of aggregate/, "fonction d'agrégation mal placée (dans un WHERE ? utiliser HAVING)."]
+    ];
+    for (var i = 0; i < pistes.length; i++) {
+      var r = m.match(pistes[i][0]);
+      if (r) return m + " — " + pistes[i][1].replace("$1", r[1] || "");
+    }
+    return m;
+  }
+
+  // Exécute les instructions une par une ; l'erreur arrête la suite (les précédentes restent appliquées).
+  function executer(texte, sorties) {
+    sorties.innerHTML = "";
+    if (!texte.trim()) { sorties.appendChild(message("Écrivez d'abord une requête.", true)); return; }
+    var modifs = 0, autres = 0;
+    try {
+      var it = db.iterateStatements(texte);
+      for (var st = it.next(); !st.done; st = it.next()) {
+        var stmt = st.value, colonnes = stmt.getColumnNames();
+        if (colonnes.length) {
+          var lignes = [];
+          while (stmt.step()) lignes.push(stmt.get());
+          sorties.appendChild(tableau(colonnes, lignes));
+        } else {
+          stmt.step();
+          if (/^\s*(INSERT|UPDATE|DELETE|REPLACE)\b/i.test(stmt.getSQL())) modifs += db.getRowsModified();
+          autres++;
+        }
+      }
+    } catch (e) {
+      sorties.appendChild(message(traduire(e.message), true, "Erreur :"));
+    }
+    if (autres) {
+      sorties.insertBefore(message(autres + " instruction" + (autres > 1 ? "s exécutées" : " exécutée")
+        + " ; " + modifs + " ligne" + (modifs > 1 ? "s" : "") + " touchée" + (modifs > 1 ? "s" : "")
+        + " par INSERT, UPDATE ou DELETE."), sorties.firstChild);
+    }
+  }
+
+  function cadre(conteneur, titre, requete, supprimable) {
+    nbCadres++;
+    var c = el("div", "cadre");
+    var entete = el("div", "entete", titre);
+    if (supprimable) {
+      var sup = el("button", "second petit", "Retirer");
+      sup.type = "button";
+      sup.addEventListener("click", function () { c.remove(); });
+      entete.appendChild(sup);
+    }
+    var ta = el("textarea");
+    ta.spellcheck = false; ta.setAttribute("autocapitalize", "off"); ta.setAttribute("autocomplete", "off");
+    ta.setAttribute("aria-label", titre);
+    ta.value = requete || "";
+    ta.rows = Math.max(4, (requete || "").split("\n").length + 1);
+    var barre = el("div", "barre");
+    var go = el("button", null, "▶ Exécuter");
+    go.type = "button"; go.disabled = !db;
+    boutons.push(go);
+    barre.appendChild(go);
+    barre.appendChild(el("p", "aide", "Ctrl + Entrée (⌘ + Entrée sur Mac)"));
+    var sorties = el("div", "sorties");
+    sorties.setAttribute("aria-live", "polite");
+    function lancer() { if (db) executer(ta.value, sorties); }
+    go.addEventListener("click", lancer);
+    ta.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); lancer(); }
+      if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); this.setRangeText("    ", this.selectionStart, this.selectionEnd, "end"); }
+    });
+    c.appendChild(entete); c.appendChild(ta); c.appendChild(barre); c.appendChild(sorties);
+    conteneur.appendChild(c);
+    return ta;
+  }
+
+  function dessinerSchema() {
+    var zone = $("schema");
+    zone.innerHTML = "";
+    db.exec("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")[0].values.forEach(function (l) {
+      var t = l[0], boite = el("div", "t"), ul = el("ul"), cles = {};
+      db.exec('PRAGMA foreign_key_list("' + t + '")').forEach(function (r) {
+        r.values.forEach(function (v) { cles[v[3]] = v[2] + "." + v[4]; });
+      });
+      boite.appendChild(el("b", null, t));
+      db.exec('PRAGMA table_info("' + t + '")')[0].values.forEach(function (c) {
+        var li = el("li"), cle = cles[c[1]];
+        var nom = el("span", c[5] ? "pk" : (cle ? "fk" : null), (cle ? "#" : "") + c[1]);
+        li.appendChild(nom);
+        if (cle) li.appendChild(el("span", "fk", " → " + cle));
+        ul.appendChild(li);
+      });
+      boite.appendChild(ul);
+      zone.appendChild(boite);
+    });
+  }
+
+  function ouvrir() {
+    if (db) db.close();
+    db = new SQL.Database(octets);
+  }
+
+  cadre($("cadres-exploration"), "Les tables de la base",
+    "SELECT name\nFROM sqlite_master\nWHERE type = 'table';");
+  cadre($("cadres-exploration"), "La structure d'une table",
+    "SELECT sql\nFROM sqlite_master\nWHERE name = 'person';");
+  cadre($("cadres-enquete"), "Cadre 1", "SELECT *\nFROM crime_scene_report\nLIMIT 5;");
+  cadre($("cadres-solution"), "Ma réponse",
+    "INSERT INTO solution VALUES (1, 'Prénom Nom');\n\nSELECT value\nFROM solution;");
+
+  var numero = 1;
+  $("ajouter").addEventListener("click", function () {
+    numero++;
+    cadre($("cadres-enquete"), "Cadre " + numero, "", true).focus();
+  });
+  $("reinitialiser").addEventListener("click", function () {
+    if (!SQL) return;
+    ouvrir();
+    document.querySelectorAll(".sorties").forEach(function (s) { s.innerHTML = ""; });
+    $("etat").style.display = "";
+    $("etat").textContent = "Base remise dans son état d'origine (vos requêtes sont conservées).";
+  });
+
+  function panne(e) {
+    $("etat").textContent = "";
+    $("etat").appendChild(message("Impossible de charger la base (" + (e && e.message || e)
+      + "). Vérifier la connexion internet, puis recharger la page.", true, "Erreur :"));
+  }
+  if (typeof initSqlJs !== "function") { panne(new Error("SQLite n'a pas pu être téléchargé")); return; }
+  Promise.all([
+    initSqlJs({ locateFile: function (f) { return "https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/" + f; } }),
+    fetch(FICHIER).then(function (r) { if (!r.ok) throw new Error("base introuvable"); return r.arrayBuffer(); })
+  ]).then(function (res) {
+    SQL = res[0]; octets = new Uint8Array(res[1]);
+    ouvrir();
+    dessinerSchema();
+    boutons.forEach(function (b) { b.disabled = false; });
+    $("etat").textContent = "";
+    $("etat").style.display = "none";
+  }).catch(panne);
+})();
+</script>
+</body>
+</html>
