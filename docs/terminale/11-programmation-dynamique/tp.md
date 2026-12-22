@@ -124,7 +124,7 @@ Si l’on teste `pgcb(250, 250)` sur l’image de la section « Sur une vraie im
 
 ### <span class="exo-num">Exercice 5</span> — Écrire `pgcb_memo` { #ex-11-programmation-dynamique-tp-1-5 }
 
-Écrire la fonction `pgcb_memo` qui fait le même calcul que `pgcb`, mais **mémorise** ses résultats dans un dictionnaire `memo` pour ne jamais recalculer deux fois la même case. Comme pour `fibo` dans le cours, on passe le dictionnaire en paramètre, dans la version sûre vue en remarque du cours : `def pgcb_memo(x, y, memo=None)`, puis, en tête de fonction, `if memo is None:` `memo = {}`. Vérifier que l’appel devient instantané :
+Écrire la fonction `pgcb_memo` qui fait le même calcul que `pgcb`, mais **mémorise** ses résultats dans un dictionnaire `memo` pour ne jamais recalculer deux fois la même case. Comme pour `fibo` dans le cours, on passe le dictionnaire en paramètre, avec la valeur par défaut `None` : `def pgcb_memo(x, y, memo=None)`, puis, en tête de fonction, `if memo is None:` `memo = {}`. Vérifier que l’appel devient instantané :
 
 ```python
 >>> pgcb_memo(250, 250)
@@ -152,7 +152,7 @@ Si l’on teste `pgcb(250, 250)` sur l’image de la section « Sur une vraie im
         return r
     ```
 
-    C’est la construction de `fibo` dans le cours, dans sa version sûre (`memo=None` : le dictionnaire par défaut n’est pas partagé d’un appel à l’autre). L’appel `pgcb_memo(250, 250)` devient instantané et renvoie `21` (sans mémoïsation, `pgcb(250, 250)` dépasse $30$ millions d’appels en $10$ secondes sans finir). À la question suivante, on passe explicitement un même dictionnaire pour tous les pixels.
+    C’est la construction de `fibo` dans le cours (`memo=None` : chaque appel principal reçoit un carnet neuf). L’appel `pgcb_memo(250, 250)` devient instantané et renvoie `21` (sans mémoïsation, `pgcb(250, 250)` dépasse $30$ millions d’appels en $10$ secondes sans finir). À la question suivante, on passe explicitement un même dictionnaire pour tous les pixels.
 
 ## Sur une vraie image
 

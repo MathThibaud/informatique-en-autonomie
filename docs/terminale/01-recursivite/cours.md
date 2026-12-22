@@ -217,6 +217,8 @@ Le programme demande explicitement des exemples *variés*. En voici quatre, tous
 
         `5`, en **quatre** appels : sur `[4, -1, 2]`, `[-1, 2]`, `[2]`, puis `[]` (le cas de base).
 
+    Cette version est correcte, mais la tranche `tab[1:]` a un coût caché : on l’améliorera plus bas, dans la partie sur le coût.
+
 !!! exemple "Exemple — Puissance $x^n$"
 
     ```python
@@ -371,6 +373,37 @@ On voit que `fib(2)` est recalculé **trois** fois, `fib(3)` deux fois… Le no
     Concrètement : `fib(40)` demande plus de $330$ millions d’appels ($331\,160\,281$ exactement) et met plusieurs *dizaines de secondes*, là où une version itérative (avec une boucle) répond en quelques *microsecondes*. Retenez cet ordre de grandeur : une fonction récursive peut être élégante **et** inutilisable.
 
 Une manière efficace de calculer $u_n$ malgré tout sera étudiée dans le chapitre de **programmation dynamique** (chapitre 11).
+
+### Un coût caché : recopier la liste à chaque appel
+
+La fonction `somme_liste` écrite plus haut est **correcte** et facile à lire. Mais la tranche `tab[1:]` fabrique une **nouvelle liste** : à chaque appel, Python recopie tous les éléments sauf le premier. Pour une liste de $n$ éléments, cela fait en tout
+
+$$(n-1) + (n-2) + \dots + 1 + 0 = \frac{n(n-1)}{2} \text{ copies.}$$
+
+Le coût est **quadratique**, alors que $n$ additions suffisent.
+
+**La bonne technique :** garder la **même** liste, et faire avancer un **indice**, qui vaut `0` par défaut.
+
+```python
+def somme_liste(tab, i=0):
+    """Renvoie la somme des elements de tab a partir de l'indice i."""
+    if i == len(tab):                             # CAS DE BASE : plus rien a additionner
+        return 0
+    else:
+        return tab[i] + somme_liste(tab, i + 1)   # APPEL RECURSIF, COMBINER
+```
+
+L’utilisateur appelle toujours `somme_liste([4, -1, 2])`. Rien n’est recopié : le coût devient **linéaire**. Le variant est maintenant `len(tab) - i`, le nombre d’éléments qui restent à additionner.
+
+<span class="routine">▷ Je prédis.</span> Pour une liste de `900` éléments, combien d’éléments la version avec `tab[1:]` recopie-t-elle ? Et la version avec l’indice ?
+
+??? verifie "Je vérifie"
+
+    $\frac{900 \times 899}{2} = 404\,550$, contre **aucun**. Si la liste est deux fois plus longue, la première version met environ quatre fois plus de temps, la seconde deux fois plus.
+
+!!! remarque "Remarque"
+
+    Il en va de même pour une chaîne : `s[1:]` et `s[1:-1]` la recopient. Une tranche n’est pourtant pas toujours un défaut : dans le tri fusion (chapitre 7), la liste sera coupée **en deux** à chaque appel, il y aura donc peu de niveaux d’appels, et les tranches n’augmenteront pas l’ordre de grandeur du coût.
 
 ## Récursif ou itératif ?
 

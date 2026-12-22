@@ -66,7 +66,9 @@ Ce fil rouge — « garder pour ne pas refaire » — va traverser tout le chapi
 <span class="retouract">↺ Retour sur l'activité.</span> Le « carnet » imaginé dans l’activité était exactement ce dictionnaire : avec lui, `fibo(6)` ne demande plus que $5$ additions au lieu de $12$, et `fibo(40)` seulement $39$.
 
 ```python
-def fibo(n, memo={}):
+def fibo(n, memo=None):
+    if memo is None:                                     # INITIALISER (premier appel) : carnet neuf
+        memo = {}
     if n <= 1:                                           # CAS DE BASE
         return n
     if n in memo:                                        # VERIFIER : deja calcule, on lit le carnet
@@ -76,9 +78,9 @@ def fibo(n, memo={}):
     return resultat                                      # RENVOYER
 ```
 
-Les commentaires en majuscules nomment les temps de toute fonction mémoïsée, toujours les mêmes : `CAS DE BASE` ; `VERIFIER` si le résultat est déjà dans le carnet ; sinon `APPEL RECURSIF` ; puis `METTRE A JOUR` le carnet avant de `RENVOYER`.
+Les commentaires en majuscules nomment les temps de toute fonction mémoïsée, toujours les mêmes : `INITIALISER` le carnet au premier appel ; `CAS DE BASE` ; `VERIFIER` si le résultat est déjà dans le carnet ; sinon `APPEL RECURSIF` ; puis `METTRE A JOUR` le carnet avant de `RENVOYER`.
 
-<span class="routine">▷ Je prédis.</span> Dans une session neuve, on appelle `fibo(5)`. Que contient ensuite le carnet `memo` ?
+<span class="routine">▷ Je prédis.</span> On appelle `fibo(5)`. Que contient le carnet `memo` à la fin du calcul ?
 
 ??? verifie "Je vérifie"
 
@@ -93,7 +95,7 @@ Arbre de `fibo(5)` *mémoïsé* : les nœuds en pointillés gris `3` et `2`, dé
 
 !!! remarque "Remarque"
 
-    Le paramètre <span id="lex-pymemo11" class="ancre"></span>`memo={}` par défaut est pratique mais c’est un **piège classique** : en Python, un argument par défaut mutable est **partagé** entre tous les appels (voir le chapitre 1). Ici cela nous arrange (le carnet survit d’un appel à l’autre), mais dans un autre contexte cela cause des bugs sournois. Une version plus sûre passe le dictionnaire explicitement, ou l’initialise à `None`.
+    Pourquoi <span id="lex-pymemo11" class="ancre"></span>`memo=None`, et pas `memo={}` ? C’est le **piège classique** du chapitre 1 : en Python, une valeur par défaut modifiable est créée une seule fois, puis **partagée** entre tous les appels. Pour `fibo`, le résultat resterait juste, car $F_k$ ne change jamais. Mais pour le rendu de monnaie, étudié plus bas, un carnet rempli avec un jeu de pièces serait relu avec un autre jeu : le résultat pourrait être **faux**, sans aucun message d’erreur.
 
 <span id="cours-11-1" class="ancre"></span>
 

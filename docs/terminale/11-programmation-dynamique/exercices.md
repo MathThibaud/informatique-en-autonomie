@@ -63,7 +63,7 @@ def fibo(n):
 
 <span class="essentiel">• essentiel</span>
 
-<span class="run" title="À programmer et tester sur machine">▶</span>  Recopier la fonction `fibo` et la transformer en une fonction **mémoïsée** `fibo_memo(n, memo=None)` qui utilise un dictionnaire `memo` (créé vide au premier appel, quand `memo` vaut `None`, comme dans la version sûre du cours) pour ne calculer chaque $F_k$ qu’une seule fois. Vérifier que `fibo_memo(50)` vaut `12586269025` et s’obtient instantanément.
+<span class="run" title="À programmer et tester sur machine">▶</span>  Recopier la fonction `fibo` et la transformer en une fonction **mémoïsée** `fibo_memo(n, memo=None)` qui utilise un dictionnaire `memo` (créé vide au premier appel, quand `memo` vaut `None`, comme dans le cours) pour ne calculer chaque $F_k$ qu’une seule fois. Vérifier que `fibo_memo(50)` vaut `12586269025` et s’obtient instantanément.
 
 ??? pouce "Coup de pouce"
 

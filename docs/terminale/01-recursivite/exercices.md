@@ -574,6 +574,23 @@ Dans cet exercice, une chaîne (par exemple un brin d’ADN écrit avec les lett
 
     <span class="erreurfreq">▷ Erreur fréquente.</span> Écrire `if tab[0] > maximum(tab[1:])`, puis `return maximum(tab[1:])` : le résultat est juste, mais chaque niveau lance deux fois le même appel, et le coût devient exponentiel (plus de $1\,000$ appels pour une liste croissante de $10$ éléments). On range le résultat de l’appel dans une variable.
 
+    *Autre méthode* (avec un indice, moins coûteuse) : les deux fonctions ci-dessus sont correctes, mais `tab[1:]` recopie la liste à chaque appel, d’où un coût quadratique. En gardant la même liste et en faisant avancer un indice, le coût devient linéaire.
+
+    ```python
+    def somme_liste(tab, i=0):
+        if i == len(tab) - 1:                 # CAS DE BASE : dernier element
+            return tab[i]
+        return tab[i] + somme_liste(tab, i + 1)  # APPEL RECURSIF, COMBINER
+
+    def maximum(tab, i=0):
+        if i == len(tab) - 1:                 # CAS DE BASE : dernier element
+            return tab[i]
+        m = maximum(tab, i + 1)               # APPEL RECURSIF : maximum de la suite
+        if tab[i] > m:                        # COMBINER : comparer tab[i] a m
+            return tab[i]
+        return m
+    ```
+
 ### <span class="stars" title="Niveau 2 sur 3">★★</span> <span class="exo-num">Exercice 18</span> — Recherche dans un tableau <span class="ia ia-orange" title="IA en appui : déboguer, reformuler, vérifier ; la réponse finale est la vôtre"></span> { #ex-01-18 }
 
 <span class="run" title="À programmer et tester sur machine">▶</span>  Écrire une fonction récursive `appartient(v, t, i)` qui renvoie `True` si la valeur `v` apparaît dans le tableau `t` à partir de l’indice `i` (inclus), et `False` sinon. On suppose $0 \leqslant \texttt{i} \leqslant \texttt{len(t)}$.
